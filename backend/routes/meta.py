@@ -9,9 +9,11 @@ def schema():
     if not os.path.exists(DUCKDB_PATH):
         return {"error": f"DB not found at {DUCKDB_PATH}"}
     con = duckdb.connect(DUCKDB_PATH, read_only=True)
-    cols = con.execute("DESCRIBE fact_apbd_v").fetchall()
-    con.close()
+    try:
+        rows = con.execute("DESCRIBE fact_apbd_v").fetchall()
+    finally:
+        con.close()
     return {
         "view": "fact_apbd_v",
-        "columns": [{"name": c[0], "type": c[1]} for c in cols],
+        "columns": [{"name": r[0], "type": r[1]} for r in rows],
     }
