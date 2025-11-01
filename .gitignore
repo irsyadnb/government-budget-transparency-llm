@@ -1,0 +1,27 @@
+@'
+# venv and bytecode
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# env and local config
+.env
+*.env
+
+# data and generated artifacts
+warehouse/*.duckdb
+warehouse/*.bak
+data_csv/*.csv
+knowledge/embeddings/
+knowledge/*.index
+*.parquet
+
+# editor junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+'@ | Out-File -Encoding UTF8 .gitignore

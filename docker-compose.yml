@@ -1,0 +1,25 @@
+version: "3.9"
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    volumes:
+      - ./warehouse:/app/warehouse
+      - ./knowledge:/app/knowledge
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  etl:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["python", "scripts/ingest_duckdb_from_these_csvs.py"]
+    volumes:
+      - ./data_csv:/app/data_csv:ro
+      - ./warehouse:/app/warehouse
+    env_file:
+      - .env
