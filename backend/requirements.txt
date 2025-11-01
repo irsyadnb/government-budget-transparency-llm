@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+pandas
+duckdb
+orjson
+python-dotenv
+structlog
