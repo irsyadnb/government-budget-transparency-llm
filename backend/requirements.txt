@@ -6,3 +6,4 @@ duckdb
 orjson
 python-dotenv
 structlog
+rank-bm25

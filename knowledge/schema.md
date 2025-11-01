@@ -1,4 +1,5 @@
 # schema.md
+# keywords: kolom, tabel, view, year, jenis, provinsi, kabkota, account_key, value_idr
 
 ## fact_apbd_v
 | column | type |
