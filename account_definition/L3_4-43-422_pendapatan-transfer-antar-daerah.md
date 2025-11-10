@@ -4,11 +4,12 @@ kategori_utama: "Pendapatan"
 hierarki:
   l1_kode: "4"
   l1_nama: "Pendapatan"
-  l2_kode: "41"
-  l2_nama: "PAD"
+  l2_kode: "43"
+  l2_nama: "Pendapatan Lainnya"
   l3_kode: null
   l3_nama: null
-nilai_di_basis_data: "414. Lain-Lain PAD yang Sah"
+nilai_di_basis_data: "422. Pendapatan Transfer Antar Daerah"
+kode_unik: "4.43.422"
 status_definisi: "implisit"
 kualitas_data:
   kelengkapan_sumber: "sedang"

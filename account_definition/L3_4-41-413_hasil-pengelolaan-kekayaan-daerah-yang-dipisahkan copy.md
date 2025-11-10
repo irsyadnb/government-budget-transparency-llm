@@ -9,6 +9,7 @@ hierarki:
   l3_kode: null
   l3_nama: null
 nilai_di_basis_data: "414. Lain-Lain PAD yang Sah"
+kode_unik: "4.41.414"
 status_definisi: "implisit"
 kualitas_data:
   kelengkapan_sumber: "sedang"

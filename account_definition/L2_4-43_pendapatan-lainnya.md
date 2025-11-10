@@ -9,6 +9,7 @@ hierarki:
   l3_kode: null
   l3_nama: null
 nilai_di_basis_data: "43. Pendapatan Lainnya"
+kode_unik: "4.43"
 status_definisi: "eksplisit"
 alias:
   - lain-lain Pendapatan Daerah yang sah

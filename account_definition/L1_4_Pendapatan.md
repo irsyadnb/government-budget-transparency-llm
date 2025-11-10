@@ -9,6 +9,7 @@ hierarki:
   l3_kode: null
   l3_nama: null
 nilai_di_basis_data: "4. Pendapatan"
+kode_unik: "4"
 status_definisi: "eksplisit"
 alias:
   - pendapatan daerah

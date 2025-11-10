@@ -9,6 +9,7 @@ hierarki:
   l3_kode: null
   l3_nama: null
 nilai_di_basis_data: "432. Dana Darurat"
+kode_unik: "4.43.432"
 status_definisi: "eksplisit"
 kualitas_data:
   kelengkapan_sumber: "rendah"

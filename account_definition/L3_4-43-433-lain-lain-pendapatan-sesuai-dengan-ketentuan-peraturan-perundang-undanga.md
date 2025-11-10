@@ -9,6 +9,7 @@ hierarki:
   l3_kode: null
   l3_nama: null
 nilai_di_basis_data: "433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan"
+kode_unik: "4.43.433"
 status_definisi: "implisit"
 kualitas_data:
   kelengkapan_sumber: "rendah"

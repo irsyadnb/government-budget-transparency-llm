@@ -9,6 +9,7 @@ hierarki:
   l3_kode: null
   l3_nama: null
 nilai_di_basis_data: "412. Retribusi Daerah"
+kode_unik: "4.41.412"
 status_definisi: "eksplisit"
 kualitas_data:
   kelengkapan_sumber: "tinggi"

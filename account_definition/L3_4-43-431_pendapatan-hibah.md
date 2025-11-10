@@ -9,6 +9,7 @@ hierarki:
   l3_kode: null
   l3_nama: null
 nilai_di_basis_data: "431. Pendapatan Hibah"
+kode_unik: "4.43.431"
 status_definisi: "eksplisit"
 kualitas_data:
   kelengkapan_sumber: "tinggi"
