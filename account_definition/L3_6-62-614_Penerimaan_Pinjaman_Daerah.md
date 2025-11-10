@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Penerimaan Pinjaman Daerah"
   l3_kode: "614"
   l3_nama: "Penerimaan Pinjaman Daerah"
+nilai_di_basis_data: "614. Penerimaan Pinjaman Daerah"
 kode_unik: "6.62.614"
 status_definisi: "eksplisit"
 kualitas_data:

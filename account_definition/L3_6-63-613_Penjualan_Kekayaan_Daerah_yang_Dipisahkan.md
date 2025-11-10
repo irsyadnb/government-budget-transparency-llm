@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "SiLPA TA Sebelumnya"
   l3_kode: "613"
   l3_nama: "Penjualan Kekayaan Daerah yang Dipisahkan"
+nilai_di_basis_data: "613. Penjualan Kekayaan Daerah yang Dipisahkan"
 kode_unik: "6.63.613"
 status_definisi: "eksplisit"
 kualitas_data:

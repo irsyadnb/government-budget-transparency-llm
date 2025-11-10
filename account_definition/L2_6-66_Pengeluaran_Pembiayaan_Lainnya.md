@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Pengeluaran Pembiayaan Lainnya"
   l3_kode: null
   l3_nama: null
+nilai_di_basis_data: "66. Pengeluaran Pembiayaan Lainnya"
 kode_unik: "6.66"
 status_definisi: "implisit"
 kualitas_data:

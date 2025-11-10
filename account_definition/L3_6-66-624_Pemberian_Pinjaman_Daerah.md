@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Penyertaan Modal"
   l3_kode: "624"
   l3_nama: "Pemberian Pinjaman Daerah"
+nilai_di_basis_data: "624. Pemberian Pinjaman Daerah"
 kode_unik: "6.66.624"
 status_definisi: "eksplisit"
 kualitas_data:

@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Pembayaran Pokok Utang"
   l3_kode: null
   l3_nama: null
+nilai_di_basis_data: "65. Pembayaran Pokok Utang"
 kode_unik: "6.65"
 status_definisi: "eksplisit"
 kualitas_data:

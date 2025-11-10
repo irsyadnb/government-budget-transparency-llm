@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Penyertaan Modal"
   l3_kode: "622"
   l3_nama: "Penyertaan Modal Daerah"
+nilai_di_basis_data: "622. Penyertaan Modal Daerah"
 kode_unik: "6.64.622"
 status_definisi: "eksplisit"
 kualitas_data:

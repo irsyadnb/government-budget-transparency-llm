@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Penerimaan Pembiayaan Lainnya"
   l3_kode: "615"
   l3_nama: "Penerimaan Kembali Pemberian Pinjaman Daerah"
+nilai_di_basis_data: "615. Penerimaan Kembali Pemberian Pinjaman Daerah"
 kode_unik: "6.63.615"
 status_definisi: "eksplisit"
 kualitas_data:

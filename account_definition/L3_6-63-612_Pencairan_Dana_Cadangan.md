@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "SiLPA TA Sebelumnya"
   l3_kode: "612"
   l3_nama: "Pencairan Dana Cadangan"
+nilai_di_basis_data: "612. Pencairan Dana Cadangan"
 kode_unik: "6.63.612"
 status_definisi: "eksplisit"
 kualitas_data:

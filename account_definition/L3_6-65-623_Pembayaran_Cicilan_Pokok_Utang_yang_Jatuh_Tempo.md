@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Pembayaran Pokok Utang"
   l3_kode: "623"
   l3_nama: "Pembayaran Cicilan Pokok Utang yang Jatuh Tempo"
+nilai_di_basis_data: "623. Pembayaran Cicilan Pokok Utang yang Jatuh Tempo"
 kode_unik: "6.65.623"
 status_definisi: "eksplisit"
 kualitas_data:

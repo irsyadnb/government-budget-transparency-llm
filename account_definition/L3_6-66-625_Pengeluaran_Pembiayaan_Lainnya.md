@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Pengeluaran Pembiayaan Lainnya"
   l3_kode: "625"
   l3_nama: "Pengeluaran Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan"
+nilai_di_basis_data: "625. Pengeluaran Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan"
 kode_unik: "6.66.625"
 status_definisi: "implisit"
 kualitas_data:

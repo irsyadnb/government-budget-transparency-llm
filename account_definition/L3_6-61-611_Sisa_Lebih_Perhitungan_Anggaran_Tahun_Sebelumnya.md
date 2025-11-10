@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "SiLPA TA Sebelumnya"
   l3_kode: "611"
   l3_nama: "Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya"
+nilai_di_basis_data: "611. Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya"
 kode_unik: "6.61.611"
 status_definisi: "eksplisit"
 kualitas_data:

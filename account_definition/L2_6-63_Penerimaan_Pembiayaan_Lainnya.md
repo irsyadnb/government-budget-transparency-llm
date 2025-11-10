@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Penerimaan Pembiayaan Lainnya"
   l3_kode: null
   l3_nama: null
+nilai_di_basis_data: "63. Penerimaan Pembiayaan Lainnya"
 kode_unik: "6.63"
 status_definisi: "implisit"
 kualitas_data:

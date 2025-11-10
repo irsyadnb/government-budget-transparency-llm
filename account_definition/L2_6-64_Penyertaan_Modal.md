@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Penyertaan Modal"
   l3_kode: null
   l3_nama: null
+nilai_di_basis_data: "64. Penyertaan Modal"
 kode_unik: "6.64"
 status_definisi: "eksplisit"
 kualitas_data:

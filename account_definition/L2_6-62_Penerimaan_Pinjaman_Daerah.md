@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Penerimaan Pinjaman Daerah"
   l3_kode: null
   l3_nama: null
+nilai_di_basis_data: "62. Penerimaan Pinjaman Daerah"
 kode_unik: "6.62"
 status_definisi: "eksplisit"
 kualitas_data:

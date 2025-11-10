@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Penerimaan Pembiayaan Lainnya"
   l3_kode: "616"
   l3_nama: "Penerimaan Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan"
+nilai_di_basis_data: "616. Penerimaan Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan"
 kode_unik: "6.63.616"
 status_definisi: "implisit"
 kualitas_data:

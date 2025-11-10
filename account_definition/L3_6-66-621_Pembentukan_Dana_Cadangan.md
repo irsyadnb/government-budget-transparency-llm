@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Penerimaan Pinjaman Daerah"
   l3_kode: "621"
   l3_nama: "Pembentukan Dana Cadangan"
+nilai_di_basis_data: "621. Pembentukan Dana Cadangan"
 kode_unik: "6.66.621"
 status_definisi: "eksplisit"
 kualitas_data:

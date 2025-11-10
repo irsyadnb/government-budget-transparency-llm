@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "SiLPA TA Sebelumnya"
   l3_kode: null
   l3_nama: null
+nilai_di_basis_data: "61. SiLPA TA Sebelumnya"
 kode_unik: "6.61"
 status_definisi: "eksplisit"
 kualitas_data:

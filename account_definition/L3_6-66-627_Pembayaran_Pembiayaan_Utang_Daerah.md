@@ -8,6 +8,7 @@ hierarki:
   l2_nama: "Pembayaran Pokok Utang"
   l3_kode: "627"
   l3_nama: "Pembayaran Pembiayaan Utang Daerah"
+nilai_di_basis_data: "627. Pembayaran Pembiayaan Utang Daerah"
 kode_unik: "6.66.627"
 status_definisi: "eksplisit"
 kualitas_data:
