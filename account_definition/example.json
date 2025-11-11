@@ -1,0 +1,83 @@
+{
+    "id": "APBD:{{versi_dokumen_terbaru}}:{{kode_unik}}",
+    "kode_unik": "{{kode_unik}}",
+    "level": "{{1}}",
+    "kategori": "{{Pendapatan|Belanja|Pembiayaan}}",
+    "hierarki": {
+        "L1": {
+            "kode": "{{L1_kode}}",
+            "nama": "{{L1_nama}}"
+        },
+        "L2": {
+            "kode": "{{L2_kode}}",
+            "nama": "{{L2_nama}}"
+        },
+        "L3": {
+            "kode": "{{L3_kode|''}}",
+            "nama": "{{L3_nama|''}}"
+        }
+    },
+    "relasi": {
+        "jalur": "{{L1_kode}} {{L1_nama}} › {{L2_kode}} {{L2_nama}} › {{L3_kode}} {{L3_nama}}",
+        "induk": {
+            "kode": "{{kode_induk|''}}",
+            "nama": "{{nama_induk|''}}"
+        },
+        "anak": []
+    },
+    "status_definisi": "{{eksplisit|implisit|tidak_ada}}",
+    "alias": [
+        "{{...}}"
+    ],
+    "istilah_awam": [],
+    "keywords": [],
+    "nilai_di_basis_data": "{{label/kode di DB bila ada}}",
+    "ringkasan_singkat": "{{≤3 kalimat}}",
+    "definisi_bersih": "{{1 paragraf faktual berbasis kutipan}}",
+    "cakupan": {
+        "termasuk": [
+            "{{...}}"
+        ],
+        "tidak_termasuk": [
+            "{{...}}"
+        ]
+    },
+    "contoh_umum": [
+        "{{...}}"
+    ],
+    "sumber": [
+        {
+            "id": "S1",
+            "dokumen": "{{nama_dokumen}}",
+            "tahun": "{{tahun}}",
+            "halaman": "{{hal}}",
+            "bagian": "{{pasal/bab/judul|''}}",
+            "tautan": "{{url|''}}",
+            "kutipan": "{{potongan verbatim ringkas 1–3 kalimat}}"
+        }
+    ],
+    "konflik_dokumen": [
+        {
+            "sumber": "[S?]",
+            "ringkas": "{{inti konflik}}"
+        }
+    ],
+    "ketidakjelasan_tercatat": [
+        "{{...}}"
+    ],
+    "qa": {
+        "kelengkapan_sumber": "{{rendah|sedang|tinggi}}",
+        "konsistensi": "{{rendah|sedang|tinggi}}",
+        "komentar": "{{opsional}}",
+        "confidence": "{{0.0}}"
+    },
+    "versi": "{{versi_dokumen_terbaru}}",
+    "provenance": {
+        "dokumen_utama": "{{dok prioritas}}",
+        "dibuat_oleh": "{{inisial}}",
+        "dibuat_pada": "{{timestamp_iso}}",
+        "diperbarui_pada": "{{timestamp_iso}}",
+        "checksum_kutipan": ""
+    },
+    "embed_text": "{{kode_unik}} - {{hierarki.L3.nama || hierarki.L2.nama || hierarki.L1.nama}}. {{definisi_bersih}} Termasuk: {{join(cakupan.termasuk,'; ')}}. Tidak termasuk: {{join(cakupan.tidak_termasuk,'; ')}}. Alias: {{join(alias,'; ')}}. Istilah awam: {{join(istilah_awam,'; ')}}. Hierarki: {{hierarki.L1.kode}} {{hierarki.L1.nama}} › {{hierarki.L2.kode}} {{hierarki.L2.nama}} › {{hierarki.L3.kode}} {{hierarki.L3.nama}}. Sumber: {{ringkas 'DokumenTahun:Hal' dari sumber}}."
+}
