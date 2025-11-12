@@ -47,3 +47,28 @@ Pembayaran Pokok Utang adalah pengeluaran pembiayaan yang digunakan untuk meluna
 - Dianggarkan berdasarkan jumlah jatuh tempo per perjanjian.
 - Jika kurang, mendahului perubahan APBD, ditampung di perubahan atau LRA.
 - Termasuk pembayaran pokok pinjaman, obligasi, sukuk.
+
+-----
+Akun: 65. Pembayaran Pokok Utang (Kategori: Pembiayaan)
+
+Definisi:
+Pembayaran Pokok Utang adalah pengeluaran pembiayaan yang digunakan untuk melunasi kewajiban pokok pinjaman daerah yang jatuh tempo. PP 12/2019 memberikan dasar hukum pembayaran utang daerah, sementara Permendagri 15/2024 menjabarkan pencatatannya dalam struktur APBD. Hanya pokok pinjaman yang termasuk di dalamnya, bukan bunga.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pembayaran Pokok Utang?
+Pembayaran cicilan pokok utang
+Melunasi kewajiban pokok pinjaman
+Utang jatuh tempo
+Prioritas utama kewajiban Pemerintah Daerah
+Perbedaan pembayaran pokok utang dan bunga utang
+Bunga utang masuk akun apa?
+Pembayaran pokok pinjaman
+Pembayaran pokok obligasi
+Pembayaran pokok sukuk
+Anggaran tidak cukup untuk bayar utang
+Pelampauan pembayaran mendahului perubahan APBD
+Perubahan Perkada
+Ditampung dalam LRA
+Pengeluaran Pembiayaan
+PP 12 2019 Pasal 77
+-----

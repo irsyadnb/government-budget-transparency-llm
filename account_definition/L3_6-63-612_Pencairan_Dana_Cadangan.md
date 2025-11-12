@@ -62,3 +62,26 @@ Pencairan Dana Cadangan merupakan penggunaan dana yang telah dialokasikan pada t
 - **Peruntukan**: Dana yang dicairkan digunakan untuk mendanai kegiatan yang telah ditetapkan dalam Perda tersebut (misal: pembangunan infrastruktur, pembayaran pokok utang).
 - **Penganggaran**: Dana yang dicairkan dianggarkan di SKPD pengguna dana cadangan tersebut.
 - **Pengecualian**: Bunga atau hasil investasi dari dana cadangan yang masih tersimpan *tidak* termasuk dalam akun Pencairan Dana Cadangan, melainkan dicatat sebagai Lain-lain PAD yang Sah.
+
+-----
+Akun: 612. Pencairan Dana Cadangan (Kategori: Pembiayaan)
+
+Definisi:
+Pencairan Dana Cadangan merupakan penggunaan dana yang telah dialokasikan pada tahun-tahun sebelumnya untuk kegiatan yang memerlukan pembiayaan besar. PP 12/2019 memberikan dasar hukum pembentukan dan penggunaannya, sedangkan Permendagri 15/2024 mencatatnya sebagai penerimaan pembiayaan. Pencairan dilakukan setelah ditetapkan dalam Perda.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pencairan Dana Cadangan?
+Definisi Dana Cadangan
+Dana Cadangan adalah penerimaan pembiayaan
+Penggunaan Dana Cadangan
+Pencairan Dana Cadangan dari rekening dana cadangan ke RKUD
+Rekening Kas Umum Daerah
+Perda tentang pembentukan dana cadangan
+Dana cadangan untuk infrastruktur
+Dana cadangan untuk pembayaran pokok utang
+Bunga dana cadangan masuk akun apa?
+Hasil pengelolaan dana cadangan masuk PAD
+Perbedaan Dana Cadangan dan Dana Abadi Daerah
+Apa itu Dana Abadi Daerah?
+Penganggaran SKPD pengguna dana cadangan
+-----

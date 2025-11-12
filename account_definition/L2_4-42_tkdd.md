@@ -55,3 +55,41 @@ TKD (APBN→Daerah) pada praktiknya mencakup DBH (termasuk DBH CHT/SDA), DAU (ba
 - Pemetaan kueri: “DBH, DAU, DAK, Otsus, Keistimewaan, Insentif Fiskal” → 421; “bagi hasil provinsi ke kab/kota, bantuan keuangan provinsi/kab/kota” → 422.
 - Dana Desa adalah pendapatan desa (APBDes), sehingga **jangan** dimasukkan ke agregat pendapatan APBD provinsi/kab/kota dalam penyusunan SQL.
 - Perubahan nomenklatur: hindari kode dinonaktifkan (mis. “Dana Perimbangan”); gunakan nomenklatur aktif Permendagri 15/2024 untuk tahun berjalan agar hasil agregasi dan viz konsisten lintas daerah/TA.
+
+-----
+Akun: 42. TKDD (Kategori: Pendapatan)
+
+Definisi:
+TKDD mencakup seluruh pendapatan transfer ke daerah: (i) Transfer Pemerintah Pusat/“TKD” dari APBN (DBH, DAU, DAK, Dana Otonomi Khusus, Dana Keistimewaan, dan Dana Insentif Fiskal), serta (ii) Transfer antar-daerah (bagi hasil antardaerah dan bantuan keuangan). Pada level L3, kelompok ini dipecah minimal menjadi 421 (Transfer Pemerintah Pusat) dan 422 (Transfer Antar Daerah). Untuk pemetaan kueri, istilah seperti “DAU/DAK/DBH/CHT/Otsus/Keistimewaan/Insentif Fiskal” diarahkan ke 421, sedangkan “bagi hasil provinsi ke kab/kota” atau “bantuan keuangan provinsi/kab/kota” diarahkan ke 422.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu TKDD?
+Apa itu TKD?
+Pendapatan Transfer
+Transfer ke Daerah
+Dana dari APBN
+Transfer Pemerintah Pusat (421)
+Transfer Antar Daerah (422)
+DBH (Dana Bagi Hasil)
+DAU (Dana Alokasi Umum)
+DAK (Dana Alokasi Khusus)
+DAK Fisik
+DAK Non-Fisik
+Dana Otonomi Khusus (Otsus)
+Dana Keistimewaan
+Dana Insentif Fiskal (DIF)
+DBH CHT (Cukai Hasil Tembakau)
+DBH SDA (Sumber Daya Alam)
+Bagi hasil antardaerah
+Bantuan keuangan antardaerah
+Bagi hasil provinsi ke kab/kota
+Bantuan keuangan provinsi/kab/kota
+Perbedaan PAD dan Pendapatan Transfer
+Apakah hibah termasuk TKDD?
+Apakah Dana Desa termasuk TKDD?
+Dana Desa adalah pendapatan APBDes
+Dana Perimbangan (nomenklatur lama/dinonaktifkan)
+PP 12 2019 Pasal 34
+UU 1 2022 TKD
+Permendagri 15 2024 Pendapatan Transfer
+-----

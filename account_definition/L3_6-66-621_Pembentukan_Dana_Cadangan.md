@@ -67,3 +67,29 @@ Pembentukan Dana Cadangan adalah pengeluaran pembiayaan yang digunakan untuk men
 - **Waktu Penganggaran**: Tidak dapat dilakukan pada Perubahan APBD.
 - **Sumber Dana (Pengecualian)**: Sumber dana pembentukan adalah penyisihan Penerimaan Daerah, *kecuali* DAK, Pinjaman Daerah, dan penerimaan lain yang sudah di-*earmark*.
 - **Tujuan**: Untuk mendanai kegiatan multi-tahun (seperti infrastruktur) atau kebutuhan lain (seperti Pilkada, pembayaran pokok obligasi/sukuk).
+
+-----
+Akun: 621. Pembentukan Dana Cadangan (Kategori: Pembiayaan)
+
+Definisi:
+Pembentukan Dana Cadangan adalah pengeluaran pembiayaan yang digunakan untuk menyisihkan sebagian anggaran guna mendanai kegiatan besar di masa mendatang. PP 12/2019 memberikan dasar pembentukan dana cadangan, sementara Permendagri 15/2024 mencatatnya sebagai pengeluaran pembiayaan. Tujuannya untuk menjaga kesinambungan keuangan daerah.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pembentukan Dana Cadangan?
+Menyisihkan anggaran
+Tujuan dana cadangan
+Dana cadangan untuk pembangunan prasarana
+Dana cadangan untuk infrastruktur multi-tahun
+Dana cadangan untuk pembayaran pokok obligasi
+Dana cadangan untuk pembayaran pokok sukuk
+Dana cadangan untuk Pilkada
+Perda tentang pembentukan Dana Cadangan
+Kapan Perda Dana Cadangan ditetapkan?
+Apakah pembentukan dana cadangan bisa di Perubahan APBD?
+Sumber dana pembentukan dana cadangan
+Penyisihan atas Penerimaan Daerah
+Pengecualian sumber dana cadangan
+DAK tidak bisa untuk dana cadangan
+Pinjaman Daerah tidak bisa untuk dana cadangan
+Perbedaan Pembentukan Dana Cadangan (Pengeluaran) vs Pencairan Dana Cadangan (Penerimaan)
+-----

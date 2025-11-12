@@ -97,3 +97,46 @@ Istilah lama “dana perimbangan” dalam PP 12/2019 berkorespondensi dengan str
 - DBH mencakup DBH Pajak (PPh, PBB, CHT), DBH SDA (kehutanan, minerba, migas, panas bumi, perikanan), serta DBH Sawit; pilih sub-pos sesuai penyebutan sumber.  
 - DAU dipisah menjadi bagian yang ditentukan penggunaannya dan yang tidak; DAK dipisah Fisik/Non-Fisik/Hibah ke Daerah.  
 - Dana Otsus/DTI Papua, Dana Otsus Aceh, Dana Keistimewaan DIY, dan Dana Desa mengikuti ketentuan khusus di regulasi sektoral; jangan diklasifikasikan sebagai PAD.  
+
+-----
+Akun: 421. Pendapatan Transfer Pemerintah Pusat (Kategori: Pendapatan)
+
+Definisi:
+Pendapatan Transfer Pemerintah Pusat adalah TKD yang bersumber dari APBN dan disalurkan ke daerah untuk mendanai urusan pemerintahan daerah. Komponennya meliputi DBH, DAU, DAK (Fisik dan Non-Fisik), Dana Otonomi Khusus (termasuk Dana Tambahan Infrastruktur), Dana Keistimewaan, Dana Desa, serta Dana Insentif Fiskal. Alokasi TKD ditetapkan setiap tahun dalam UU APBN dan dirinci menurut provinsi/kabupaten/kota melalui Peraturan Presiden, dengan rujukan resmi juga tersedia pada portal Kementerian Keuangan.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pendapatan Transfer Pemerintah Pusat?
+Apa itu TKD (Transfer ke Daerah)?
+Sumber pendapatan dari APBN
+Dana Bagi Hasil (DBH)
+Dana Alokasi Umum (DAU)
+Dana Alokasi Khusus (DAK)
+Dana Otonomi Khusus (Otsus)
+Dana Keistimewaan (DIY)
+Dana Desa
+Dana Insentif Fiskal (DIF)
+Dana Insentif Daerah (DID)
+Dana Perimbangan (istilah lama)
+DAU masuk akun apa?
+DBH Pajak (PPh, PBB, CHT/Cukai Hasil Tembakau)
+DBH Sumber Daya Alam (SDA)
+DBH Kehutanan
+DBH Mineral dan Batubara (Minerba)
+DBH Minyak bumi dan Gas bumi (Migas)
+DBH Panas Bumi
+DBH Perikanan
+DBH Sawit
+DAU yang tidak ditentukan penggunaannya
+DAU yang ditentukan penggunaannya (earmarked)
+DAK Fisik
+DAK Non Fisik (Contoh: BOK, BOS)
+Hibah kepada Daerah (bagian DAK)
+Dana Tambahan Infrastruktur (DTI) Papua
+Dana Otsus Aceh
+Dana Keistimewaan Daerah Istimewa Yogyakarta
+Alokasi TKD (UU APBN, Perpres)
+Portal Kementerian Keuangan
+UU 1/2022 (HKPD)
+PP 12/2019
+Permendagri 15/2024
+-----

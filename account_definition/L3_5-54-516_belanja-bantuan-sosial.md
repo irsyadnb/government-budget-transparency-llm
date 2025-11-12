@@ -44,3 +44,35 @@ Belanja bantuan sosial mencakup seluruh pengeluaran anggaran berupa pemberian ba
 
 ## 5) Ketentuan & Pengecualian (jika ada)
 - Bantuan sosial setidaknya harus selektif, memenuhi persyaratan penerima bantuan, umumnya bersifat sementara dan tidak terus menerus, dan sesuai tujuan.
+
+-----
+Akun: 516. Belanja Bantuan Sosial (Kategori: Belanja)
+
+Definisi:
+Belanja bantuan sosial mencakup seluruh pengeluaran anggaran berupa pemberian bantuan berupa uang dan atau barang kepada individu, keluarga, kelompok, dan atau masyarakat yang bertujuan untuk melindungi dari kemungkinan terjadinya resiko sosial. Belanja bantuan sosial bersifat selektif dan tidak secara terus menerus.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu belanja bantuan sosial?
+Bansos
+BLT (Bantuan Langsung Tunai)
+Perbedaan belanja hibah dan belanja bantuan sosial
+Bantuan berupa uang
+Bantuan berupa barang
+Siapa penerima bantuan sosial?
+Bantuan untuk individu
+Bantuan untuk keluarga
+Bantuan untuk kelompok masyarakat
+Tujuan bantuan sosial
+Melindungi dari risiko sosial
+Apa itu risiko sosial?
+Bansos bencana alam
+Bansos krisis ekonomi
+Bansos tidak terus menerus
+Bansos bersifat selektif
+Apakah bansos bisa diberikan setiap tahun?
+Bansos berkelanjutan
+Bantuan untuk lembaga nonpemerintahan
+Bantuan untuk hidup secara wajar
+Kerentanan sosial
+Keguncangan sosial
+-----

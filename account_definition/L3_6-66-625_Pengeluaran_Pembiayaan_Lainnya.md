@@ -59,3 +59,21 @@ Pengeluaran Pembiayaan Lainnya meliputi seluruh transaksi yang dikategorikan seb
 ## 5) Ketentuan & Pengecualian (jika ada)
 - **Sifat**: Merupakan akun "catch-all" (keranjang sisa) untuk pengeluaran pembiayaan yang tidak termasuk dalam kategori utama lainnya (Pembentukan Dana Cadangan, Penyertaan Modal, Pembayaran Pokok Utang, Pemberian Pinjaman, Pembentukan DAD).
 - **Syarat**: Harus diamanatkan oleh peraturan perundang-undangan.
+
+-----
+Akun: 625. Pengeluaran Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan (Kategori: Pembiayaan)
+
+Definisi:
+Pengeluaran Pembiayaan Lainnya meliputi seluruh transaksi yang dikategorikan sebagai pembiayaan di luar penyertaan modal, pinjaman, dan pembayaran utang, sepanjang diatur dalam ketentuan perundangan. PP 12/2019 memberikan definisi umum pembiayaan, sedangkan Permendagri 15/2024 mencatat pos ini sebagai kategori terbuka. Biasanya digunakan untuk transaksi keuangan khusus.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pengeluaran Pembiayaan Lainnya?
+Akun keranjang sisa pengeluaran pembiayaan
+Akun catch-all pengeluaran pembiayaan
+Pinjaman melalui BLUD
+Investasi BLUD
+Pengeluaran pembiayaan selain penyertaan modal
+Pengeluaran pembiayaan selain pembayaran pokok utang
+Pengeluaran pembiayaan selain pembentukan DAD
+PP 12 2019 Pasal 82
+-----

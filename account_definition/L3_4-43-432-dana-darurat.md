@@ -34,3 +34,26 @@ Istilah lapangan seperti “bantuan pascabencana APBN” umumnya dipetakan ke ak
 - **Batas penggunaan:** khusus untuk kebutuhan mendesak akibat bencana pada tahap pascabencana (S1 Pasal 48).  
 - **Syarat pengakuan:** diakui sebagai pendapatan daerah saat diterima/ditetapkan sesuai peraturan; tidak diklasifikasikan sebagai PAD atau TKDD reguler (S1 Pasal 46).  
 - **Pemetaan negatif:** jangan gunakan 432 bila sumbernya bukan APBN, bukan konteks pascabencana, atau merupakan bantuan keuangan antardaerah (→ 422) atau hibah tidak mengikat (→ 431).
+
+-----
+Akun: 432. Dana Darurat (Kategori: Pendapatan)
+
+Definisi:
+Dana Darurat adalah dana bersumber APBN yang diberikan kepada daerah pada tahap pascabencana untuk keperluan mendesak yang tidak mampu ditanggulangi dengan APBD. Secara klasifikasi, Dana Darurat merupakan bagian dari “Lain-lain Pendapatan Daerah yang sah” (bukan PAD/TKDD reguler). Pengakuan sebagai pendapatan dilakukan ketika ada penerimaan kas/rekognisi sesuai ketentuan, dan penggunaannya dibatasi pada penanganan dampak bencana.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Dana Darurat?
+Dana bersumber APBN
+Bantuan tahap pascabencana
+Keperluan mendesak akibat bencana
+Dana penanggulangan bencana
+Bantuan yang tidak mampu ditanggulangi APBD
+PP 12/2019 Pasal 48
+Lain-lain Pendapatan Daerah yang sah
+Bukan PAD
+Bukan TKDD reguler
+Beda Dana Darurat (432) dengan Hibah (431)
+Beda Dana Darurat (432) dengan Bantuan Keuangan (422)
+Bantuan pascabencana APBN
+Penanganan dampak bencana
+-----

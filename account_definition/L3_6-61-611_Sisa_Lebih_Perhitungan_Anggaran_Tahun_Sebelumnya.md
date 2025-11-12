@@ -78,3 +78,34 @@ Sisa Lebih Perhitungan Anggaran (SiLPA) merupakan selisih lebih realisasi peneri
 - **Penggunaan SiLPA (Umum)**: SiLPA tahun sebelumnya dapat digunakan untuk mendanai berbagai keperluan di tahun berjalan, seperti menutup defisit, mendanai kewajiban yang belum tersedia anggarannya, atau mendanai program/kegiatan baru/peningkatan capaian kinerja.
 - **SiLPA Earmarked**: Jika SiLPA telah ditentukan penggunaannya (misalnya sisa DAK), maka wajib dianggarkan kembali sesuai peruntukan tersebut dan tidak boleh digunakan untuk menutup defisit.
 - **Optimalisasi SiLPA Non-Earmarked**: [S2] mengarahkan, jika SiLPA tinggi dan kinerja layanan tinggi, SiLPA dapat diinvestasikan atau untuk dana abadi. Jika SiLPA tinggi tapi kinerja layanan rendah, SiLPA diarahkan untuk belanja infrastruktur.
+
+-----
+Akun: 611. Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya (Kategori: Pembiayaan)
+
+Definisi:
+Sisa Lebih Perhitungan Anggaran (SiLPA) merupakan selisih lebih realisasi penerimaan terhadap pengeluaran APBD pada tahun sebelumnya. SiLPA menjadi sumber pembiayaan pada tahun berikutnya untuk menutup defisit atau membiayai program prioritas. PP 12/2019 dan Permendagri 15/2024 menegaskan kedudukannya sebagai penerimaan pembiayaan.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu SiLPA?
+Apa itu SILPA?
+Definisi Sisa Lebih Perhitungan Anggaran
+SiLPA adalah penerimaan pembiayaan
+Sumber SiLPA
+Pelampauan penerimaan PAD
+Pelampauan pendapatan transfer
+Penghematan belanja
+Kewajiban kepada pihak ketiga belum terselesaikan
+Sisa dana akibat tidak tercapainya target kinerja
+Penarikan Sisa Lebih Perhitungan Anggaran BLUD
+SiLPA BLUD
+Penggunaan SiLPA
+SiLPA untuk menutup defisit
+SiLPA untuk dana abadi daerah
+SiLPA diinvestasikan
+SiLPA untuk belanja infrastruktur
+SiLPA Earmarked
+SiLPA yang telah ditentukan penggunaannya
+Sisa DAK
+SiLPA tinggi kinerja layanan tinggi
+SiLPA tinggi kinerja layanan rendah
+-----

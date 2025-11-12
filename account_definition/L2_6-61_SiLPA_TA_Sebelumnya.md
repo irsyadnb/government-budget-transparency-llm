@@ -53,3 +53,33 @@ Sisa Lebih Perhitungan Anggaran (SiLPA) Tahun Sebelumnya merupakan penerimaan pe
 ## 5) Ketentuan & Pengecualian
 - Harus berasal dari hasil audit laporan keuangan tahun sebelumnya.  
 - Tidak termasuk saldo kas proyek tertentu yang belum disahkan.
+
+-----
+Akun: 61. SiLPA TA Sebelumnya (Kategori: Pembiayaan)
+
+Definisi:
+Sisa Lebih Perhitungan Anggaran (SiLPA) Tahun Sebelumnya merupakan penerimaan pembiayaan yang berasal dari kelebihan realisasi pendapatan terhadap belanja tahun lalu. PP 12/2019 menegaskan bahwa SiLPA digunakan untuk menutup defisit atau membiayai kebutuhan daerah pada tahun berikutnya. Permendagri 15/2024 mengatur pengakuan dan pencatatannya sebagai penerimaan pembiayaan daerah.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu SiLPA?
+Apa itu SILPA?
+Sisa Lebih Perhitungan Anggaran
+Selisih lebih realisasi penerimaan dan pengeluaran
+Sumber SiLPA
+Pelampauan penerimaan PAD
+Pelampauan penerimaan pendapatan transfer
+Penghematan belanja
+Kewajiban kepada pihak ketiga belum terselesaikan
+Sisa dana tidak tercapai target kinerja
+Penggunaan SiLPA
+SiLPA untuk menutup defisit
+SiLPA earmarked
+SiLPA yang telah ditentukan penggunaannya
+SiLPA tinggi kinerja layanan tinggi
+SiLPA dapat diinvestasikan
+SiLPA untuk pembentukan Dana Abadi Daerah
+SiLPA tinggi kinerja layanan rendah
+SiLPA untuk belanja infrastruktur
+UU 1 2022 SiLPA
+PP 12 2019 Pasal 71
+-----

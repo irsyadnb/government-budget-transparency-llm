@@ -70,3 +70,35 @@ Belanja pegawai mencakup seluruh kompensasi yang diberikan kepada kepala daerah,
 - Selain belanja pegawai di luar tunjangan guru, belanja pegawai tidak boleh melebihi 30% dari total belanja APBD.
 - Persentase maksimal belanja pegawai dapat disesuaikan melalui keputusan menteri setelah melalui proses koordinasi.
 - Terdapat kewajiban untuk menyesuaikan porsi belanja pegawai apabila melebihi batas 30%, sementara porsi belanja infrastruktur pelayanan publik belum mencapai 40%.
+
+-----
+Akun: 511. Belanja Pegawai (Kategori: Belanja)
+
+Definisi:
+Belanja pegawai mencakup seluruh kompensasi yang diberikan kepada kepala daerah, wakil kepala daerah, pimpinan DPRD, anggota DPRD, dan pegawai ASN. Kompensasi tersebut meliputi gaji, tunjangan, tambahan penghasilan, belanja penerimaan lain, insentif pemungutan pajak daerah dan retribusi daerah, dan honorarium. Belanja pegawai tidak boleh melebihi 30% dari total belanja APBD.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu belanja pegawai?
+Kompensasi ASN
+Gaji dan tunjangan
+Tambahan Penghasilan Pegawai (TPP) ASN
+Belanja penerimaan lainnya pimpinan dan anggota DPRD
+Belanja penerimaan lainnya Kepala Daerah/wakil Kepala Daerah
+Insentif pemungutan pajak daerah
+Insentif pemungutan retribusi daerah
+Honorarium ASN
+Belanja gaji PNS
+Belanja gaji PPPK
+Gaji Kepala Daerah (KDH)
+Gaji Wakil Kepala Daerah (WKDH)
+Tunjangan Pimpinan DPRD
+Tunjangan Anggota DPRD
+Batas belanja pegawai 30% dari total belanja APBD
+UU 1/2022 Pasal 146
+Batas 30% tidak termasuk tunjangan guru (Tamsil, TKG, TPG)
+Penyesuaian batas 30% belanja pegawai (paling lama 5 tahun / TA 2027)
+Larangan belanja pegawai untuk tenaga Non ASN
+PP 12/2019 Pasal 57
+Permendagri 15/2024
+Belanja pegawai dianggarkan di SKPD mana? (Sekda, Setwan, SKPD terkait)
+-----

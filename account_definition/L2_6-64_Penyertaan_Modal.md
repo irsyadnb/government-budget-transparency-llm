@@ -57,3 +57,30 @@ Penyertaan Modal merupakan pengeluaran pembiayaan berupa investasi pemerintah da
 - Tujuan: meningkatkan pendapatan, pertumbuhan ekonomi, kesejahteraan.
 - Untuk PDAM: penambahan modal untuk SDG's air minum.
 - Jumlah tidak melebihi yang ditetapkan; jika tambah, perubahan Perda.
+
+-----
+Akun: 64. Penyertaan Modal (Kategori: Pembiayaan)
+
+Definisi:
+Penyertaan Modal merupakan pengeluaran pembiayaan berupa investasi pemerintah daerah ke dalam BUMD atau badan usaha lainnya. PP 12/2019 dan Permendagri 15/2024 menjelaskan bahwa penyertaan ini dilakukan untuk memperoleh manfaat ekonomi, sosial, dan/atau pelayanan publik. Pengalokasiannya harus diatur melalui Peraturan Daerah.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Penyertaan Modal?
+Investasi pemerintah daerah
+Pengeluaran pembiayaan
+Investasi pemda ke BUMD
+Investasi pemda ke BUMN
+Penyertaan modal BUMD perbankan
+Memenuhi modal inti BUMD
+Penambahan modal PDAM
+Penerusan pinjaman ke BUMD
+Dasar hukum Perda Penyertaan Modal
+Syarat penyertaan modal
+Apakah penyertaan modal bisa di Perubahan APBD?
+Tujuan penyertaan modal
+Analisis investasi penyertaan modal
+Manfaat ekonomi dan sosial
+Penerusan pinjaman dari hasil obligasi/sukuk
+PP 12 2019 Penyertaan Modal
+Permendagri 15 2024 Penyertaan Modal
+-----

@@ -77,3 +77,33 @@ kualitas_data:
 - Pinjaman daerah dilakukan untuk pengelolaan kas, infrastruktur, portofolio utang, atau penerusan ke BUMD, dengan persetujuan DPRD kecuali pinjaman kas.
 - Pembayaran kewajiban pembiayaan utang daerah menjadi prioritas, dianggarkan hingga selesai, dengan sanksi jika tidak dianggarkan.
 - Pembiayaan daerah dikelola oleh kepala SKPKD melalui RKUD, dengan penatausahaan terpisah.
+
+-----
+Akun: 6. Pembiayaan (Kategori: Pembiayaan)
+
+Definisi:
+Pembiayaan Daerah adalah setiap penerimaan yang perlu dibayar kembali dan/atau pengeluaran yang akan diterima kembali, baik pada tahun anggaran berkenaan maupun tahun berikutnya, untuk menutup defisit atau memanfaatkan surplus APBD. Pembiayaan ini mencakup penerimaan seperti SiLPA, pencairan dana cadangan, pinjaman daerah, dan pengeluaran seperti penyertaan modal, pembayaran utang, serta pembentukan dana cadangan. Tujuannya mendukung keberlanjutan fiskal daerah melalui harmonisasi dengan kebijakan pusat, termasuk batas defisit dan utang.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pembiayaan Daerah?
+Definisi pembiayaan PP 12 2019
+Penerimaan yang perlu dibayar kembali
+Pengeluaran yang akan diterima kembali
+Menutup defisit APBD
+Memanfaatkan surplus APBD
+Penerimaan Pembiayaan
+Pengeluaran Pembiayaan
+Pembiayaan Utang Daerah
+Pinjaman Daerah
+Obligasi Daerah
+Sukuk Daerah
+SiLPA (Sisa Lebih Perhitungan Anggaran)
+Pencairan Dana Cadangan
+Penyertaan Modal Daerah
+Pembayaran Pokok Utang
+Pembentukan Dana Cadangan
+Pembiayaan neto
+Batas defisit 3% PDB
+Batas utang 60% PDB
+Klasifikasi Anggaran
+-----

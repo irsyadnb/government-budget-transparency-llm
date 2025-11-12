@@ -85,3 +85,32 @@ Pemetaan cepat: “kapitasi JKN FKTP” → 433; “klaim layanan kesehatan (non
 - **Panas bumi:** minimal 50% bonus produksi dialokasikan untuk masyarakat sekitar PLTP (ketentuan penggunaan).
 - **Kekhususan wilayah:** kontribusi “sumber lain yang sah dan tidak mengikat” hanya untuk Provinsi Bali; bonus tandatangan/produksi migas hanya untuk Aceh.
 - **Pemetaan negatif:** jangan memetakan DBH pajak/SDA nasional ke 433; jangan memetakan dividen BUMD ke 433 (→ 413).
+
+-----
+Akun: 433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan (Kategori: Pendapatan)
+
+Definisi:
+“Lain-lain pendapatan sesuai ketentuan peraturan perundang-undangan” adalah pos pendapatan di luar PAD dan TKDD reguler yang secara eksplisit diamanatkan oleh regulasi sektoral/khusus. Contoh utama mencakup kapitasi JKN FKTP, klaim layanan kesehatan nonkapitasi, pembagian keuntungan IUPK (porsi ke daerah), bonus produksi panas bumi, bonus tandatangan/produksi migas (khusus Aceh), serta penerimaan khusus seperti lumpsum PKP2B Generasi 1 dan dividen hasil divestasi saham IUP/IUPK sesuai ketentuan. Beberapa butir bersifat daerah/komoditas-spesifik (mis. Bali, Aceh, panas bumi) sehingga pemetaan akun harus memeriksa sumber hukum dan kondisi pemicu pada dokumen sumber.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan?
+Pendapatan Dana Kapitasi JKN pada FKTP
+Dana Kapitasi JKN masuk akun apa?
+Pendapatan Klaim Pelayanan Kesehatan/Nonkapitasi
+Pendapatan nonkapitasi JKN
+Pendapatan Bagi Hasil Pemegang IUPK (Mineral Logam dan Batubara)
+Bagi hasil IUPK 6% untuk daerah
+Keuntungan bersih IUPK (1,5% prov, 2,5% kab/kota penghasil, 2% kab/kota lain)
+Pendapatan Bonus Produksi Panas Bumi
+Earmarking bonus panas bumi (≥50% masyarakat sekitar PLTP)
+Pendapatan Bonus Tandatangan (Pemerintah Aceh)
+Pendapatan Bonus Produksi (Pemerintah Aceh)
+Bonus migas Aceh (Production Sharing Contract)
+Pendapatan Pembayaran Tetap (Lumpsum Payment) PKP2B Generasi 1
+Pendapatan Divestasi Saham pada Pemegang IUP dan IUPK (PMA)
+Kontribusi dari Sumber Lain yang Sah dan Tidak Mengikat (Provinsi Bali)
+UU 15/2023 (Bali)
+Pendapatan yang diamanatkan regulasi sektoral
+Pendapatan di luar PAD dan TKDD reguler
+Permendagri 15/2024
+-----

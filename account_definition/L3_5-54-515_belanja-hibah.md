@@ -42,3 +42,36 @@ Belanja hibah mencakup seluruh pengeluaran anggaran untuk memberikan bantuan ber
 
 ## 5) Ketentuan & Pengecualian (jika ada)
 - Antara lain, belanja hibah setidaknya harus berperuntukan spesifik, bersifat tidak wajib, bersifat tidak mengikat, dan umumnya tidak boleh berulang antar tahun anggaran.
+
+-----
+Akun: 515. Belanja Hibah (Kategori: Belanja)
+
+Definisi:
+Belanja hibah mencakup seluruh pengeluaran anggaran untuk memberikan bantuan berupa uang, barang, dan atau jasa untuk menunjang peningkatan penyelenggaraan urusan pemerintahan yang menjadi kewenangan daerah.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu belanja hibah?
+Perbedaan hibah dan bansos
+Siapa penerima belanja hibah?
+Hibah ke Pemerintah Pusat
+Hibah ke Pemerintah Daerah lainnya
+Hibah ke BUMN
+Hibah ke BUMD
+Hibah ke badan dan lembaga
+Hibah ke organisasi kemasyarakatan berbadan hukum
+Hibah ke ormas
+Hibah ke partai politik
+Hibah ke BUMDesa
+Hibah ke koperasi
+Hibah ke UMKM
+Hibah berupa uang
+Hibah berupa barang
+Hibah berupa jasa
+Sifat belanja hibah
+Hibah bersifat tidak wajib
+Hibah tidak mengikat
+Hibah tidak terus menerus
+Apakah hibah boleh berulang setiap tahun?
+Asas pemberian hibah (keadilan, kepatutan, rasionalitas, manfaat)
+Pencapaian sasaran program dan kegiatan pemda
+-----

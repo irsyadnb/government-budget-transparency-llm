@@ -64,3 +64,35 @@ APBD berfungsi sebagai identitas akuntansi tahunan yang menyatukan target dan re
 - Klasifikasi dan kodefikasi mengikuti Permendagri berjalan; gunakan hanya objek/subrincian yang **aktif** pada tahun analisis.
 - Dana Desa bukan Pendapatan Daerah; perlakuannya berbeda dari TKD (Transfer ke Daerah) yang masuk ke APBD.
 - Saat memetakan kueri “APBD total”, gabungkan komponen pendapatan dan belanja sesuai kebutuhan analisis, namun laporan keseimbangan anggaran harus memperlakukan pembiayaan secara terpisah.
+
+-----
+Akun: APBD (Kategori: APBD)
+
+Definisi:
+APBD adalah rencana keuangan tahunan pemerintah daerah yang ditetapkan dengan Perda dan menjadi satu kesatuan yang memuat Pendapatan, Belanja, dan Pembiayaan. Semua penerimaan dan pengeluaran daerah dalam bentuk uang dianggarkan secara bruto dalam APBD, dengan klasifikasi dan kodefikasi yang mengikuti ketentuan pemutakhiran nomenklatur. Pada kueri, permintaan agregat “APBD” harus dipetakan ke komponen 4 (Pendapatan), 5 (Belanja), dan 6 (Pembiayaan) sesuai kebutuhan analisis, sambil menjaga batas tegas antara pendapatan vs pembiayaan agar tidak terjadi penghitungan ganda.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu APBD?
+Definisi APBD
+Rencana keuangan tahunan daerah
+Anggaran Pendapatan dan Belanja Daerah
+Komponen APBD
+Pendapatan (4)
+Belanja (5)
+Pembiayaan (6)
+Penerimaan Daerah
+Pengeluaran Daerah
+Perbedaan Pendapatan dan Pembiayaan
+Anggaran bruto
+Penerimaan uang melalui Rekening Kas Umum Daerah (RKUD)
+Penerimaan tidak melalui RKUD
+Mekanisme intersep
+Pengesahan pendapatan
+BOSP (Bantuan Operasional Satuan Pendidikan)
+BOK (Bantuan Operasional Kesehatan) Puskesmas
+Dana Desa (DD)
+Dana Kapitasi
+Apakah Dana Desa termasuk APBD Pemda?
+PP 12 2019 APBD
+UU 1 2022 APBD
+-----

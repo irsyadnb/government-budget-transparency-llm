@@ -51,3 +51,26 @@ Belanja tidak terduga mencakup seluruh pengeluaran anggaran atas beban APBD untu
 
 ## 5) Ketentuan & Pengecualian (jika ada)
 - 
+
+-----
+Akun: 531. Belanja Tidak Terduga (Kategori: Belanja)
+
+Definisi:
+Belanja tidak terduga mencakup seluruh pengeluaran anggaran atas beban APBD untuk keperluan-keperluan darurat.
+
+Istilah Terkait & Pertanyaan Pengguna:
+BTT
+Apa itu Belanja Tidak Terduga?
+Apa itu BTT?
+Anggaran keperluan darurat
+Anggaran keperluan mendesak
+Belanja yang tidak dapat diprediksi
+Pengeluaran anggaran keadaan darurat
+Pengembalian atas kelebihan pembayaran penerimaan
+Bantuan sosial yang tidak dapat direncanakan
+Dana darurat APBD
+Indeks Risiko Bencana Indonesia (IRBI)
+Penggunaan BTT jika anggaran tidak cukup
+Penjadwalan ulang capaian program
+Memanfaatkan kas yang tersedia
+-----

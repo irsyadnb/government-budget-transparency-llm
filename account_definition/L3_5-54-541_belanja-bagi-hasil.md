@@ -46,3 +46,23 @@ Belanja bagi hasil adalah pengeluaran transfer pemerintah daerah kepada daerah l
 ## 5) Ketentuan & Pengecualian (jika ada)
 - Penganggaran mengikuti ketentuan peraturan perundang-undangan terkait proporsi/objek pendapatan yang dibagihasilkan.  
 - Penempatan akun pada perangkat daerah pengelola keuangan sesuai pedoman klasifikasi, kodefikasi, dan nomenklatur yang berlaku.
+
+-----
+Akun: 541. Belanja Bagi Hasil (Kategori: Belanja)
+
+Definisi:
+Belanja bagi hasil adalah pengeluaran transfer pemerintah daerah kepada daerah lain sebagai pembagian atas pendapatan daerah tertentu sesuai ketentuan peraturan perundang-undangan. Pos ini merupakan salah satu jenis “belanja transfer” di APBD. Penganggaran belanja bagi hasil dilaksanakan sesuai ketentuan yang berlaku mengenai hubungan keuangan antardaerah.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu belanja bagi hasil?
+Belanja transfer
+Pengeluaran transfer pemerintah daerah
+Pembagian atas pendapatan daerah
+Hubungan keuangan antardaerah
+Perbedaan belanja bagi hasil dan belanja bantuan keuangan
+Apa itu belanja transfer?
+Belanja bagi hasil provinsi ke kabupaten/kota
+Belanja bagi hasil kabupaten/kota ke desa
+PP 12 2019 Pasal 66
+Permendagri 15 2024 Belanja Transfer
+-----

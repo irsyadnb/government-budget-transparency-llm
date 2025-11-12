@@ -121,3 +121,11 @@ Opsen PKB/BBNKB/MBLB berlaku efektif 5 Januari 2025 (Permendagri 15/2024) dan ha
 - Opsen: PKB 66%, BBNKB 66%, MBLB 25%; dipungut bersamaan dan efektif 5 Jan 2025 (Pasal 81–84; Permendagri 15/2024).
 - Bagi hasil: PBBKB 70%, PAP 50% (80% jika sumber air tunggal kab/kota), Pajak Rokok 70% (Pasal 85).
 - Penggunaan diarahkan untuk PKB & Opsen PKB, PBJT Tenaga Listrik, Pajak Rokok, PAT diselaraskan dengan layanan publik (Pasal 86).
+
+-----
+Akun: 411. Pajak Daerah (Kategori: Pendapatan)
+
+Definisi: Pajak Daerah adalah kontribusi wajib kepada Daerah yang bersifat memaksa, tanpa imbalan langsung, untuk keperluan Daerah sebesar-besarnya kemakmuran rakyat. Jenis pajak ditetapkan dalam UU 1/2022 dan dibagi menurut kewenangan provinsi serta kabupaten/kota; pemungutan mengikuti skema penetapan kepala daerah atau perhitungan sendiri (self-assessment) sesuai jenisnya. Hanya jenis pada Pasal 4 yang boleh dipungut; terdapat opsen, bagi hasil, dan sebagian penerimaan diarahkan penggunaannya, dengan ketentuan efektif dan penandaan dibimbing Permendagri 15/2024.
+
+Istilah Terkait & Pertanyaan Pengguna: Apa itu Pajak Daerah? Jenis pajak daerah provinsi Jenis pajak daerah kabupaten/kota PKB (Pajak Kendaraan Bermotor) BBNKB (Bea Balik Nama Kendaraan Bermotor) PAB (Pajak Alat Berat) PBBKB (Pajak Bahan Bakar Kendaraan Bermotor) PAP (Pajak Air Permukaan) Pajak Rokok PBB-P2 (Pajak Bumi dan Bangunan Perdesaan dan Perkotaan) BPHTB (Bea Perolehan Hak atas Tanah dan Bangunan) PBJT (Pajak Barang dan Jasa Tertentu) Pajak Reklame PAT (Pajak Air Tanah) Pajak MBLB (Pajak Mineral Bukan Logam dan Batuan) Pajak Sarang Burung Walet Apa itu Opsen Pajak? Opsen PKB Opsen BBNKB Opsen Pajak MBLB Tarif Opsen PKB 66% Tarif Opsen BBNKB 66% Tarif Opsen Pajak MBLB 25% Kapan opsen pajak berlaku? (5 Januari 2025) UU 1/2022 (HKPD) PP 35/2023 Permendagri 15/2024 Kontribusi wajib Bersifat memaksa Tanpa imbalan langsung Pemungutan penetapan Kepala Daerah (official assessment) Pemungutan perhitungan sendiri (self-assessment) SKPD (surat ketetapan pajak daerah) SPPT (surat pemberitahuan pajak terutang) SPTPD (surat pemberitahuan pajak daerah) Wajib Pajak (WP) Bagi hasil PBBKB Bagi hasil PAP Bagi hasil Pajak Rokok Earmarking pajak Penggunaan diarahkan (earmarked) Pasal 4 UU 1/2022 Pasal 81 UU 1/2022 (Opsen) Pasal 85 UU 1/2022 (Bagi Hasil) Pasal 86 UU 1/2022 (Penggunaan Diarahkan)
+-----

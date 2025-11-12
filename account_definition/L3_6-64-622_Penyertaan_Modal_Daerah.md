@@ -57,3 +57,27 @@ Penyertaan Modal Daerah adalah pengeluaran pembiayaan berupa investasi pemerinta
 - **Waktu Penetapan**: Perda Penyertaan Modal harus ditetapkan *sebelum* persetujuan bersama atas Rancangan APBD.
 - **Waktu Penganggaran**: Tidak dapat dianggarkan pada Perubahan APBD.
 - **Perbedaan Kunci**: Akun ini adalah **pengeluaran** untuk investasi. Ini berbeda dengan **Hasil Pengelolaan** (dividen) yang merupakan **PAD**, dan **Hasil Penjualan** (divestasi) yang merupakan **Penerimaan Pembiayaan**.
+
+-----
+Akun: 622. Penyertaan Modal Daerah (Kategori: Pembiayaan)
+
+Definisi:
+Penyertaan Modal Daerah adalah pengeluaran pembiayaan berupa investasi pemerintah daerah ke dalam BUMD atau badan usaha lainnya. PP 12/2019 dan Permendagri 15/2024 menetapkan bahwa penyertaan ini bertujuan meningkatkan aset dan penerimaan daerah. Transaksi ini harus ditetapkan melalui Perda.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Penyertaan Modal Daerah?
+Investasi pemerintah daerah
+Investasi pemda ke BUMD
+Investasi pemda ke BUMN
+Menambah modal BUMD
+Memperkuat struktur permodalan BUMD
+Penyertaan modal Bank Daerah
+Syarat penyertaan modal daerah
+Perda tentang Penyertaan Modal
+Kapan Perda penyertaan modal ditetapkan?
+Apakah penyertaan modal bisa dianggarkan di Perubahan APBD?
+Perbedaan Penyertaan Modal vs Hasil Pengelolaan Kekayaan Daerah
+Penyertaan Modal adalah pengeluaran pembiayaan
+Hasil pengelolaan (dividen) adalah PAD
+Hasil penjualan (divestasi) adalah penerimaan pembiayaan
+-----

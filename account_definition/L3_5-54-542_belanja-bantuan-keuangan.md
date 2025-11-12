@@ -59,3 +59,31 @@ Belanja bantuan keuangan adalah transfer dari pemerintah daerah kepada daerah la
 - Prioritas penganggaran setelah memenuhi belanja urusan wajib/pilihan dan mandatory spending.  
 - Bantuan keuangan khusus dapat mensyaratkan dana pendamping pada APBD/Anggaran Desa penerima.  
 - Penempatan akun pada SKPKD sesuai pedoman klasifikasi, kodefikasi, dan nomenklatur yang berlaku.
+
+-----
+Akun: 542. Belanja Bantuan Keuangan (Kategori: Belanja)
+
+Definisi:
+Belanja bantuan keuangan adalah transfer dari pemerintah daerah kepada daerah lain dan/atau desa untuk kerja sama daerah, pemerataan peningkatan kemampuan keuangan, dan/atau tujuan khusus lainnya. Bantuan keuangan dapat bersifat umum atau khusus; untuk yang khusus, peruntukan ditetapkan oleh pemberi bantuan. Penganggaran dilakukan setelah memprioritaskan belanja urusan wajib/pilihan dan alokasi yang diwajibkan peraturan perundang-undangan.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu belanja bantuan keuangan?
+Belanja transfer
+Perbedaan belanja bagi hasil dan belanja bantuan keuangan
+Bantuan keuangan antar-Daerah
+Bantuan keuangan ke desa
+Bantuan keuangan antar-daerah provinsi
+Bantuan keuangan antar-daerah kabupaten/kota
+Bantuan keuangan provinsi ke kabupaten/kota
+Bantuan keuangan kabupaten/kota ke provinsi
+Bantuan keuangan ke desa
+Bantuan keuangan bersifat umum
+Bantuan keuangan bersifat khusus
+Tujuan belanja bantuan keuangan
+Kerja sama daerah
+Pemerataan peningkatan kemampuan keuangan
+Dana pendamping
+Hubungan keuangan antar daerah
+Alokasi belanja yang diwajibkan
+Prioritas setelah belanja urusan wajib dan pilihan
+-----

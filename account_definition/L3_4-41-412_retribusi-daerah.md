@@ -104,3 +104,48 @@ Kategori Jasa Umum/Jasa Usaha/Perizinan Tertentu berfungsi sebagai payung klasif
 - Formula baku: terutang = tingkat penggunaan × tarif; tarif bisa seragam/bervariasi per golongan; peninjauan maksimal tiap 3 tahun (Pasal 90–93).
 - Subjek/Wajib Retribusi adalah pengguna/penikmat layanan atau penerima izin (Pasal 87 ayat (3)–(4)).
 - Ketentuan lanjutan ditetapkan dengan/berdasarkan Peraturan Pemerintah (Pasal 89).
+
+-----
+Akun: 412. Retribusi Daerah (Kategori: Pendapatan)
+
+Definisi:
+Retribusi Daerah adalah pungutan sebagai pembayaran atas jasa atau pemberian izin tertentu yang khusus disediakan/diberikan oleh Pemerintah Daerah. Jenisnya meliputi Retribusi Jasa Umum, Retribusi Jasa Usaha, dan Retribusi Perizinan Tertentu; objeknya adalah penyediaan/pelayanan barang/jasa serta pemberian izin oleh Pemda, dengan wajib retribusi adalah pengguna/penikmat layanan atau penerima izin. Terutang dihitung sebagai tingkat penggunaan jasa × tarif; tarif dapat berbeda per golongan, ditinjau paling lama tiap 3 tahun, dan jenis Jasa Umum dapat tidak dipungut bila potensi kecil atau untuk kebijakan layanan cuma-cuma.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Retribusi Daerah?
+Perbedaan Pajak dan Retribusi
+Jenis-jenis retribusi
+Retribusi Jasa Umum
+Retribusi Jasa Usaha
+Retribusi Perizinan Tertentu
+Objek Retribusi
+Wajib Retribusi
+Tarif Retribusi
+Tingkat penggunaan jasa
+UU 1/2022 (HKPD)
+Pasal 87 UU 1/2022 (Jenis Retribusi)
+Pasal 88 UU 1/2022 (Contoh Objek Retribusi)
+Pasal 90 UU 1/2022 (Formula tarif)
+Contoh Retribusi Jasa Umum
+Retribusi pelayanan kesehatan
+Retribusi pelayanan kebersihan (retribusi sampah)
+Retribusi pelayanan parkir di tepi jalan umum
+Retribusi pelayanan pasar
+Contoh Retribusi Jasa Usaha
+Retribusi tempat kegiatan usaha (pasar grosir, pertokoan)
+Retribusi tempat pelelangan ikan
+Retribusi tempat khusus parkir (di luar badan jalan)
+Retribusi tempat penginapan (vila, pesanggrahan)
+Retribusi rumah pemotongan hewan
+Retribusi tempat rekreasi dan olahraga
+Retribusi pemanfaatan aset Daerah
+Contoh Retribusi Perizinan Tertentu
+Retribusi Persetujuan Bangunan Gedung (PBG)
+Retribusi Izin Mendirikan Bangunan (IMB)
+Retribusi penggunaan tenaga kerja asing (TKA)
+Retribusi pengelolaan pertambangan rakyat
+Kapan tarif retribusi ditinjau? (paling lama 3 tahun)
+Layanan cuma-cuma (gratis)
+Permendagri 15/2024
+PP 12/2019
+-----

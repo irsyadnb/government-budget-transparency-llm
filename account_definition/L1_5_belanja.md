@@ -41,3 +41,24 @@ Belanja mencakup seluruh kewajiban pemerintah daerah yang diakui dan mengurangi 
 
 ## 5) Ketentuan & Pengecualian (jika ada)
 - 
+
+-----
+Akun: 5. Belanja (Kategori: Belanja)
+
+Definisi:
+Belanja mencakup seluruh kewajiban pemerintah daerah yang diakui dan mengurangi nilai kekayaan bersih dalam sebuah tahun anggaran. Belanja daerah terdiri atas belanja operasi, modal, tidak terduga, dan transfer.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Belanja Daerah?
+Total Belanja APBD
+Definisi Belanja Daerah PP 12/2019
+Kewajiban Pemerintah Daerah
+Pengurang nilai kekayaan bersih
+Klasifikasi Belanja Daerah
+Belanja Operasi
+Belanja Modal
+Belanja Tidak Terduga
+Belanja Transfer
+PP 12 2019 Pasal 55
+Belanja untuk mendanai pelaksanaan urusan pemerintah
+-----

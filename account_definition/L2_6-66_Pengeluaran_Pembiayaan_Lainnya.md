@@ -48,3 +48,21 @@ Pengeluaran Pembiayaan Lainnya merupakan pos pengeluaran pembiayaan di luar peny
 - Tidak dari luar negeri langsung.
 - Persetujuan DPRD untuk pelampauan batas.
 - Prioritas untuk infrastruktur atau refloating.
+
+-----
+Akun: 66. Pengeluaran Pembiayaan Lainnya (Kategori: Pembiayaan)
+
+Definisi:
+Pengeluaran Pembiayaan Lainnya merupakan pos pengeluaran pembiayaan di luar penyertaan modal dan pembayaran pokok utang yang sah menurut peraturan perundang-undangan. PP 12/2019 memberi kerangka umum pembiayaan, sedangkan Permendagri 15/2024 membuka ruang untuk transaksi pembiayaan lain yang diatur secara khusus. Pos ini biasanya dipakai untuk transaksi keuangan non-rutin.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pengeluaran Pembiayaan Lainnya?
+Akun keranjang sisa pengeluaran pembiayaan
+Akun catch-all pengeluaran pembiayaan
+Pengeluaran pembiayaan selain penyertaan modal
+Pengeluaran pembiayaan selain pembayaran pokok utang
+Transaksi keuangan non-rutin
+Pinjaman melalui BLUD
+Investasi BLUD
+Pengeluaran Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan
+-----

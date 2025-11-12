@@ -52,3 +52,46 @@ Belanja barang dan jasa mencakup seluruh pengadaan barang dan jasa yang nilai ma
 - Pemerintah daerah wajib menggunakan produk usaha mikro, usaha kecil, dan koperasi dari hasil produksi dalam negeri dengan mengalokasikan 40% dari nilai anggaran belanja barang dan jasa.
 - Pemerintah daerah wajib mengunakan produk dalam negeri paling yang telah memiliki nilai TKDN + BMP paling rendah 40%.
 - Pemerintah daerah wajib memberikan preferensi harga pada belanja barang dan jasa dengan ketentuan diberikan terhadap barang yang memiliki TKDN paling rendah 25%.
+
+-----
+Akun: 512. Belanja Barang dan Jasa (Kategori: Belanja)
+
+Definisi:
+Belanja barang dan jasa mencakup seluruh pengadaan barang dan jasa yang nilai manfaatnya tidak mencapai 12 bulan. Hasil pengadaan barang dan jasa dapat dijual kepada masyarakat atau pihak ketiga.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu belanja barang dan jasa?
+Pengadaan barang/jasa
+Nilai manfaat kurang dari 12 bulan
+Barang/jasa yang akan diserahkan kepada masyarakat
+Barang/jasa yang akan dijual kepada masyarakat
+Belanja barang pakai habis (ATK)
+Belanja bahan/material
+Belanja jasa kantor
+Belanja jasa asuransi
+Belanja perawatan kendaraan bermotor
+Belanja cetak/penggandaan
+Belanja sewa rumah/gedung/gudang/parkir
+Belanja sewa sarana mobilitas (sewa mobil)
+Belanja sewa alat berat
+Belanja makanan dan minuman (mamin)
+Belanja pakaian dinas (PDH, PDU)
+Belanja perjalanan dinas (Perjadin, SPPD)
+Belanja pemeliharaan
+Belanja jasa konsultansi
+Belanja jasa ketersediaan pelayanan (availability payment / AP)
+Belanja beasiswa pendidikan PNS
+Belanja kursus, pelatihan, sosialisasi dan bimbingan teknis PNS (Bimtek)
+Belanja pemberian uang kepada pihak ketiga/masyarakat
+Objek belanja barang
+Objek belanja jasa
+Objek belanja pemeliharaan
+Objek belanja perjalanan dinas
+PP 12/2019 Pasal 59
+Permendagri 15/2024
+Kewajiban 40% produk UMK (Usaha Mikro, Kecil, Koperasi)
+Kewajiban produk dalam negeri (PDN)
+TKDN (Tingkat Komponen Dalam Negeri)
+BMP (Bobot Manfaat Perusahaan)
+Preferensi harga TKDN 25%
+-----

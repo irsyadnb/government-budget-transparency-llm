@@ -74,3 +74,31 @@ Penerimaan Pinjaman Daerah adalah penerimaan dari hasil penarikan pinjaman yang 
 - **Tujuan Pinjaman (Utang)**: Pembiayaan utang daerah hanya dapat digunakan untuk membiayai urusan pemerintahan yang menjadi kewenangan daerah dan dilarang untuk pembiayaan langsung dari luar negeri.
 - **Jaminan**: Pendapatan dan/atau BMD tidak dapat dijadikan jaminan pinjaman daerah.
 - **Persetujuan DPRD**: Nilai bersih maksimal pembiayaan utang daerah harus mendapat persetujuan DPRD saat pembahasan APBD.
+
+-----
+Akun: 614. Penerimaan Pinjaman Daerah (Kategori: Pembiayaan)
+
+Definisi:
+Penerimaan Pinjaman Daerah adalah penerimaan dari hasil penarikan pinjaman yang diterima pemerintah daerah dari pihak lain. PP 12/2019 mengatur bahwa pinjaman harus dibayar kembali sesuai jangka waktu. Permendagri 15/2024 menyebut penerimaan ini sebagai bagian dari pembiayaan daerah.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Penerimaan Pinjaman Daerah?
+Definisi Pinjaman Daerah UU 1 2022
+Sumber pinjaman daerah
+Pinjaman dari Pemerintah Pusat
+Pinjaman dari Pemerintah Daerah lain
+Pinjaman dari lembaga keuangan bank (LKB)
+Pinjaman dari lembaga keuangan bukan bank (LKBB)
+Pinjaman dari masyarakat
+Tujuan pinjaman daerah
+Pinjaman untuk pengelolaan kas
+Pinjaman untuk pembiayaan pembangunan infrastruktur
+Pinjaman untuk pengelolaan portofolio utang
+Pinjaman untuk penerusan pinjaman ke BUMD
+Pinjaman untuk penyertaan modal ke BUMD
+Apakah akun 614 Penerimaan Pinjaman Daerah masih berlaku?
+Akun 614 dinonaktifkan Permendagri 15 2024
+Akun pengganti Penerimaan Pinjaman Daerah
+Penerimaan Pembiayaan Utang Daerah
+Akun 6.61.618
+-----

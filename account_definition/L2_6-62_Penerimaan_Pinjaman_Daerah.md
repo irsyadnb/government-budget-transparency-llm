@@ -52,3 +52,35 @@ Penerimaan Pinjaman Daerah adalah dana yang diterima pemerintah daerah dari lemb
 - Tidak dari luar negeri langsung.
 - Persetujuan DPRD untuk pelampauan batas.
 - Prioritas untuk infrastruktur atau refloating.
+
+-----
+Akun: 62. Penerimaan Pinjaman Daerah (Kategori: Pembiayaan)
+
+Definisi:
+Penerimaan Pinjaman Daerah adalah dana yang diterima pemerintah daerah dari lembaga keuangan atau pihak lain yang wajib dikembalikan. PP 12/2019 dan PMK 102/2018 mengatur prosedur, batasan, dan mekanisme pengelolaan pinjaman daerah. Permendagri 15/2024 menempatkannya sebagai salah satu jenis penerimaan pembiayaan.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Penerimaan Pinjaman Daerah?
+Definisi Pinjaman Daerah UU 1 2022
+Pembiayaan utang Daerah
+Perjanjian pinjaman
+Kewajiban membayar kembali
+Sumber pinjaman daerah
+Pinjaman dari Pemerintah Pusat
+Pinjaman dari Pemerintah Daerah lain
+Pinjaman dari lembaga keuangan bank (LKB)
+Pinjaman dari lembaga keuangan bukan bank (LKBB)
+Pinjaman dari masyarakat
+Tujuan pinjaman daerah
+Pinjaman untuk pengelolaan kas
+Pinjaman untuk pembiayaan pembangunan infrastruktur
+Pinjaman untuk pengelolaan portofolio utang
+Penerusan pinjaman ke BUMD
+Penyertaan modal ke BUMD
+Pinjaman tunai
+Pinjaman kegiatan
+Batas maksimal kumulatif defisit 3% PDB
+Larangan pinjaman dari luar negeri langsung
+Persetujuan DPRD untuk pinjaman
+Akun dinonaktifkan Permendagri 15 2024
+-----

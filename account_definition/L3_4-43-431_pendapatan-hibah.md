@@ -64,3 +64,33 @@ CSR/TJSL korporasi diperlakukan sebagai hibah (selama tidak mengikat dan tanpa k
 - Sumber yang diakui: pusat, pemda lain, kelompok masyarakat/perorangan, badan/organisasi DN/LN; **TJSL/CSR** diakui sebagai pendapatan hibah (S2 hal. 61–62).  
 - Hibah dari pemda lain untuk DOB dapat dicatat sebagai hibah sesuai peruntukan; pastikan tidak termasuk skema bantuan keuangan (S2 hal. 62–63).  
 - **Khusus Jasa Raharja:** prioritas penggunaan untuk operasional kesamsatan dan tim pembina SAMSAT, tetap melalui pos 431 (S2 hal. 62–63).
+
+-----
+Akun: 431. Pendapatan Hibah (Kategori: Pendapatan)
+
+Definisi:
+Pendapatan Hibah adalah bantuan dalam bentuk uang/barang/jasa yang bersifat tidak mengikat dari pemerintah pusat/daerah lain, masyarakat, atau badan/organisasi dalam/luar negeri untuk menunjang penyelenggaraan urusan pemerintahan daerah. Klasifikasi Permendagri mencakup sumber hibah (pusat, pemda lain, kelompok masyarakat/perorangan, badan/organisasi DN/LN) dan mengakui “tanggung jawab sosial dan lingkungan (TJSL/CSR)” sebagai pendapatan hibah. Gunakan akun 431 bila sifatnya hibah (non-binding, tanpa perhitungan timbal-balik); bila berupa transfer antardaerah dengan karakter bantuan keuangan, petakan ke 422.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pendapatan Hibah?
+Bantuan uang, barang, atau jasa
+Sifat hibah: tidak mengikat
+Bantuan tanpa konsekuensi kewajiban
+Bantuan tidak berdasarkan perhitungan tertentu
+Hibah dari Pemerintah Pusat
+Hibah dari Pemerintah Daerah Lainnya
+Hibah dari Kelompok Masyarakat/Perorangan Dalam Negeri
+Hibah dari Badan/Lembaga/Organisasi Dalam Negeri/Luar Negeri
+Pendapatan CSR (Corporate Social Responsibility)
+Pendapatan TJSL (Tanggung Jawab Sosial dan Lingkungan)
+CSR perusahaan masuk akun apa?
+Sumbangan Pihak Ketiga
+Hibah dari PT. Jasa Raharja
+Bantuan operasional kesamsatan
+Bantuan tim pembina SAMSAT
+SWDKLLJ (Sumbangan Wajib Dana Kecelakaan Lalu Lintas Jalan)
+Hibah untuk Daerah Otonomi Baru (DOB)
+Beda hibah (431) dengan Bantuan Keuangan (422)
+PP 12/2019 Pasal 47
+Permendagri 15/2024
+-----

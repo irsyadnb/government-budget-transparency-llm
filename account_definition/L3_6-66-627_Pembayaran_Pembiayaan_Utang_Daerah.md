@@ -62,3 +62,30 @@ Pembayaran Pembiayaan Utang Daerah adalah pengeluaran pembiayaan untuk melunasi 
 - **Pengecualian (Bunga/Imbalan)**: Pembayaran **bunga** pinjaman atau **imbalan** sukuk *tidak* termasuk di akun ini. Bunga pinjaman dianggarkan pada Belanja Bunga (akun 5.1.03), dan Imbalan Sukuk Daerah pada Belanja Imbalan (akun 5.1.07).
 - **Pengecualian (Denda)**: Denda keterlambatan pembayaran pokok utang dibebankan pada Belanja Tidak Terduga (BTT).
 - **Mekanisme Pelunasan**: Pelunasan utang dapat berupa pembayaran cicilan pokok pinjaman yang jatuh tempo atau melalui pembelian kembali obligasi/sukuk oleh Pemda.
+
+-----
+Akun: 627. Pembayaran Pembiayaan Utang Daerah (Kategori: Pembiayaan)
+
+Definisi:
+Pembayaran Pembiayaan Utang Daerah adalah pengeluaran pembiayaan untuk melunasi kewajiban pembiayaan yang telah jatuh tempo, baik pinjaman dalam negeri maupun luar negeri. PP 12/2019 mendefinisikan utang daerah sebagai kewajiban yang harus dibayar pemerintah daerah. Permendagri 15/2024 menegaskan pembayaran ini sebagai salah satu pengeluaran pembiayaan utama dalam struktur APBD.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pembayaran Pembiayaan Utang Daerah?
+Akun 627
+Pembayaran Cicilan Pokok Pinjaman Daerah
+Pembelian Kembali Obligasi
+Pembelian Kembali Sukuk
+Pelunasan pokok utang
+Pelunasan obligasi daerah
+Pelunasan sukuk daerah
+Akun 623 dinonaktifkan
+Akun pengganti 623 Pembayaran Cicilan Pokok Utang
+Prioritas utama pembayaran kewajiban Pemda
+Perbedaan pembayaran pokok utang dan bunga utang
+Bunga utang masuk akun apa?
+Belanja Bunga (5.1.03)
+Imbalan sukuk masuk akun apa?
+Belanja Imbalan (5.1.07)
+Denda keterlambatan bayar utang masuk akun apa?
+Belanja Tidak Terduga (BTT)
+-----

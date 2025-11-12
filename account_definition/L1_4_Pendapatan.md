@@ -66,3 +66,45 @@ kualitas_data:
 - Dana Desa bukan pendapatan APBD pemda; hindari memasukkannya sebagai 42 pada level daerah, kecuali jika konteks kueri adalah pendapatan desa.
 - Pendapatan BLUD dibukukan sebagai bagian PAD (objek pada 414) sesuai PP 12/2019; pastikan tidak dihitung ganda dengan pendapatan induk SKPD.
 - Perubahan nomenklatur per TA mengikuti Permendagri berjalan; gunakan hanya kode/objek yang berstatus aktif untuk tahun analisis.
+
+-----
+Akun: 4. Pendapatan (Kategori: Pendapatan)
+
+Definisi:
+“Pendapatan” (L1=4) mencakup semua penerimaan uang ke RKUD yang tidak perlu dibayar kembali dan diakui sebagai penambah ekuitas, yang secara klasifikasi terdiri dari 41 (PAD), 42 (Transfer/TKD), dan 43 (Pendapatan Lainnya). Definisi umum dan struktur klasifikasi diatur di PP 12/2019 dan dirinci tata kelolanya per TA pada Permendagri 15/2024, sementara definisi yuridis ringkas termuat di UU 1/2022. Pemetaan kueri: pajak/retribusi/BLUD → 41; DAU/DAK/DBH/Dana Insentif Fiskal → 42; hibah/CSR/TSL, dana darurat, dan penerimaan sektoral khusus (mis. bonus panas bumi, IUPK) → 43.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pendapatan Daerah?
+Total Pendapatan APBD
+Definisi Pendapatan PP 12/2019
+Penerimaan uang melalui Rekening Kas Umum Daerah (RKUD)
+Penerimaan yang tidak perlu dibayar kembali
+Penambah ekuitas
+Penambah nilai kekayaan bersih
+Klasifikasi Pendapatan
+Pendapatan Asli Daerah (PAD) - 41
+Pendapatan Transfer (TKDD/TKD) - 42
+Lain-lain Pendapatan Daerah yang sah - 43
+Pajak Daerah
+Retribusi Daerah
+DAU (Dana Alokasi Umum)
+DAK (Dana Alokasi Khusus)
+DBH (Dana Bagi Hasil)
+Dana Insentif Fiskal
+Hibah (431)
+CSR / TSL
+Dana Darurat (432)
+Bonus produksi panas bumi
+Bagi hasil IUPK
+Pendapatan BLUD (bagian dari 414)
+BOSP (Bantuan Operasional Satuan Pendidikan)
+BOK (Bantuan Operasional Kesehatan) Puskesmas
+Dana Kapitasi
+Penerimaan tidak melalui RKUD
+Mekanisme intersep
+Pengesahan pendapatan
+Apakah pinjaman termasuk pendapatan?
+Apakah Dana Desa pendapatan Pemda?
+PP 12 2019 Pasal 28
+UU 1 2022 Definisi Pendapatan
+-----

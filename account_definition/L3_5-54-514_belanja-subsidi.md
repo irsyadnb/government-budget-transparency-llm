@@ -48,3 +48,33 @@ Belanja subsidi digunakan supaya harga jual produksi atau jasa BUMN, BUMD, dan B
 
 ## 5) Ketentuan & Pengecualian (jika ada)
 - Khusus untuk daerah destinasi pariwisata nasional (Provinsi Sulawesi Tenggara, Kabupaten Wakatobi, Kota Kendari, Kota Bau-Bau, Provinsi Kalimantan Timur, Kota Balikpapan, Provinsi Sulawesi Selatan, Kota Makassar, Kabupaten Tana Toraja, Provinsi SUmatera Barat, dan Kabupaten Mentawai), terdapat permintaan untuk menyediakan belanja subsidi tiket penerbangan untuk mendukung akses penerbangan.
+
+-----
+Akun: 514. Belanja Subsidi (Kategori: Belanja)
+
+Definisi:
+Belanja subsidi digunakan supaya harga jual produksi atau jasa BUMN, BUMD, dan BUMS dapat terjangkau oleh masyarakat dan sesuai dengan ketentuan perundang-undangan.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu belanja subsidi?
+Siapa penerima belanja subsidi?
+Belanja subsidi BUMN
+Belanja subsidi BUMD
+Belanja subsidi BUMS
+Harga jual terjangkau oleh masyarakat
+Public Service Obligation (PSO)
+Subsidi lembaga keuangan
+Subsidi lembaga non keuangan
+Subsidi bunga
+Bantuan uang muka
+Subsidi harga kebutuhan pokok
+Subsidi biaya operasional
+Subsidi SPAM (sistem penyediaan air minum)
+Subsidi PDAM
+Subsidi bunga kredit
+Subsidi tiket penerbangan
+Subsidi destinasi pariwisata nasional
+Subsidi tiket Wakatobi
+Subsidi tiket Mentawai
+Pemeriksaan subsidi oleh kantor akuntan publik
+-----

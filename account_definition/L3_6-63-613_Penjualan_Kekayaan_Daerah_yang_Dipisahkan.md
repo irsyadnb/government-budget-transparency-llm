@@ -60,3 +60,22 @@ Penjualan Kekayaan Daerah yang Dipisahkan merupakan penerimaan pembiayaan dari h
 - **Perbedaan Kunci**: Akun ini (Penerimaan Pembiayaan) adalah untuk **penjualan** aset yang dipisahkan (misal: jual saham BUMD). Ini berbeda dengan **Hasil Pengelolaan** Kekayaan Daerah yang Dipisahkan (misal: dividen dari saham BUMD) yang dicatat sebagai **Pendapatan Asli Daerah (PAD)**.
 - **Pencatatan**: Dicatat berdasarkan bukti penerimaan yang sah.
 - **Regulasi**: Pelaksanaannya harus mematuhi peraturan perundang-undangan yang mengatur tentang penjualan kekayaan daerah.
+
+-----
+Akun: 613. Penjualan Kekayaan Daerah yang Dipisahkan (Kategori: Pembiayaan)
+
+Definisi:
+Penjualan Kekayaan Daerah yang Dipisahkan merupakan penerimaan pembiayaan dari hasil penjualan penyertaan modal pemerintah daerah pada BUMD atau entitas lain. PP 12/2019 menempatkannya dalam kategori pembiayaan daerah. Permendagri 15/2024 mengatur bahwa hasil penjualan tersebut dicatat sebagai penerimaan pembiayaan lainnya.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu penjualan kekayaan daerah yang dipisahkan?
+Jual saham BUMD
+Penjualan penyertaan modal pemerintah daerah
+Penerimaan pembiayaan dari BUMD
+Penerimaan pembiayaan dari BUMN
+Perbedaan Penjualan Kekayaan Daerah Dipisahkan vs Hasil Pengelolaan Kekayaan Daerah Dipisahkan
+Dividen BUMD masuk akun apa?
+Hasil penjualan kekayaan daerah yang dipisahkan adalah penerimaan pembiayaan
+Hasil pengelolaan kekayaan daerah yang dipisahkan adalah PAD
+PP 12 2019 Pasal 73
+-----

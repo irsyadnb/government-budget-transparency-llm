@@ -54,3 +54,20 @@ Penerimaan Pembiayaan Lainnya mencakup penerimaan yang tidak termasuk dalam kate
 ## 5) Ketentuan & Pengecualian (jika ada)
 - **Sifat**: Merupakan akun "catch-all" (keranjang sisa) untuk penerimaan pembiayaan yang tidak termasuk dalam 5 kategori utama lainnya (SiLPA, Dana Cadangan, Penjualan Kekayaan, Pinjaman, Penerimaan Kembali Piutang).
 - **Syarat**: Harus diamanatkan oleh peraturan perundang-undangan.
+
+-----
+Akun: 616. Penerimaan Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan (Kategori: Pembiayaan)
+
+Definisi:
+Penerimaan Pembiayaan Lainnya mencakup penerimaan yang tidak termasuk dalam kategori SiLPA atau pinjaman, namun sah menurut peraturan perundang-undangan. PP 12/2019 memberikan dasar umum bahwa pembiayaan adalah penerimaan yang perlu dibayar kembali atau pengeluaran yang akan diterima kembali. Permendagri 15/2024 menjadikannya pos terbuka untuk penerimaan selain yang telah ditentukan.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Penerimaan Pembiayaan Lainnya?
+Akun keranjang sisa pembiayaan
+Akun catch-all penerimaan pembiayaan
+Penerimaan Kembali Pinjaman melalui BLUD
+Divestasi BLUD
+Penerimaan pembiayaan selain SiLPA, Dana Cadangan, Pinjaman
+Penerimaan pembiayaan yang diamanatkan peraturan perundang-undangan
+PP 12 2019 Pasal 76
+-----

@@ -65,3 +65,27 @@ Penerimaan Kembali Pemberian Pinjaman Daerah adalah pengembalian dana dari pihak
 - **Fokus Akun**: Akun ini khusus untuk mencatat **pengembalian pokok pinjaman** (piutang) yang dimiliki Pemda.
 - **Pengecualian (Pendapatan Bunga)**: Pendapatan bunga yang diterima dari pemberian pinjaman tersebut *tidak* dicatat di akun ini, melainkan dicatat sebagai **Lain-lain PAD yang Sah**.
 - **Pembeda**: Harus dibedakan dengan "Penerimaan Pinjaman Daerah" (Utang), yang merupakan *penerimaan utang baru* oleh Pemda.
+
+-----
+Akun: 615. Penerimaan Kembali Pemberian Pinjaman Daerah (Kategori: Pembiayaan)
+
+Definisi:
+Penerimaan Kembali Pemberian Pinjaman Daerah adalah pengembalian dana dari pihak yang sebelumnya menerima pinjaman dari pemerintah daerah. PP 12/2019 menempatkan transaksi semacam ini dalam kategori pembiayaan. Permendagri 15/2024 mencatat penerimaan kembali pinjaman sebagai bagian dari penerimaan pembiayaan lainnya.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Penerimaan Kembali Pemberian Pinjaman Daerah?
+Pengembalian pinjaman dari BUMD
+Pengembalian pinjaman dari BUMN
+Pengembalian pinjaman dari Pemerintah Pusat
+Pengembalian pinjaman dari Pemerintah Daerah Lain
+Pengembalian pinjaman dari Koperasi
+Pengembalian pinjaman dari Masyarakat
+Penerimaan Kembali Dana Bergulir BLUD
+Pengembalian pokok pinjaman
+Penerimaan piutang Pemda
+Perbedaan Penerimaan Kembali Pemberian Pinjaman (615) vs Penerimaan Pinjaman Daerah (614)
+Bunga atas pemberian pinjaman masuk akun apa?
+Pendapatan bunga pinjaman dicatat di Lain-lain PAD yang Sah
+PP 12 2019 Pasal 75
+Penerimaan Pembiayaan
+-----

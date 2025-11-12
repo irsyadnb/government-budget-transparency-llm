@@ -75,3 +75,31 @@ Pemberian Pinjaman Daerah merupakan pengeluaran pembiayaan berupa penyaluran dan
 - **Perbedaan Kunci (Utang)**: Akun ini adalah Pemda *memberi* pinjaman (aset/piutang). Ini kebalikan dari "Penerimaan Pinjaman Daerah" di mana Pemda *menerima* pinjaman (kewajiban/utang).
 - **Perbedaan Kunci (Bunga)**: Akun ini hanya untuk **pokok pinjaman** yang diberikan. Penerimaan **bunga** atas pinjaman ini dicatat sebagai **Lain-lain PAD yang Sah**.
 - **Perbedaan Kunci (Penyertaan Modal)**: Berbeda dengan penyertaan modal, di mana Pemda menjadi pemilik (saham). Pemberian pinjaman adalah piutang dengan hak memperoleh bunga dan pengembalian pokok.
+
+-----
+Akun: 624. Pemberian Pinjaman Daerah (Kategori: Pembiayaan)
+
+Definisi:
+Pemberian Pinjaman Daerah merupakan pengeluaran pembiayaan berupa penyaluran dana dari pemerintah daerah kepada pihak lain yang wajib dikembalikan. PP 12/2019 menempatkannya sebagai bagian dari pembiayaan daerah. Permendagri 15/2024 mencatat pemberian pinjaman sebagai salah satu bentuk pengeluaran pembiayaan.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pemberian Pinjaman Daerah?
+Pemda memberi pinjaman
+Investasi Pemda dalam bentuk piutang
+Pengeluaran pembiayaan yang akan diterima kembali
+Pemberian Pinjaman Daerah kepada Pemerintah Pusat
+Pemberian Pinjaman Daerah kepada Pemerintah Daerah Lainnya
+Pemberian Pinjaman Daerah kepada BUMD
+Pemberian Pinjaman Daerah kepada BUMN
+Pemberian Pinjaman Daerah kepada Koperasi
+Pemberian Pinjaman Daerah kepada Masyarakat
+Pemberian Pinjaman-Dana Bergulir melalui BLUD
+Penerusan pinjaman ke BUMD
+Syarat pemberian pinjaman daerah
+Persetujuan DPRD untuk pemberian pinjaman
+Perbedaan Pemberian Pinjaman vs Penerimaan Pinjaman
+Perbedaan Pemberian Pinjaman vs Penyertaan Modal
+Bunga atas pemberian pinjaman masuk akun apa?
+Bunga pinjaman Pemda masuk Lain-lain PAD yang Sah
+PP 12 2019 Pasal 81
+-----

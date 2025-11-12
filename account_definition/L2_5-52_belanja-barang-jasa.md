@@ -52,3 +52,43 @@ Belanja barang dan jasa mencakup seluruh pengadaan barang dan jasa yang nilai ma
 - Pemerintah daerah wajib menggunakan produk usaha mikro, usaha kecil, dan koperasi dari hasil produksi dalam negeri dengan mengalokasikan 40% dari nilai anggaran belanja barang dan jasa serta belanja modal diluar belanja modal tanah.
 - Pemerintah daerah wajib mengunakan produk dalam negeri paling yang telah memiliki nilai TKDN + BMP paling rendah 40%.
 - Pemerintah daerah wajib memberikan preferensi harga pada belanja barang dan jasa dengan ketentuan diberikan terhadap barang yang memiliki TKDN paling rendah 25%.
+
+-----
+Akun: 52. Belanja Barang Jasa (Kategori: Belanja)
+
+Definisi:
+Belanja barang dan jasa mencakup seluruh pengadaan barang dan jasa yang nilai manfaatnya tidak mencapai 12 bulan. Hasil pengadaan barang dan jasa dapat dijual kepada masyarakat atau pihak ketiga.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Belanja barang
+Belanja jasa
+Pengadaan barang
+Pengadaan jasa
+Pengadaan barang dan jasa
+Nilai manfaat kurang dari 12 bulan
+Barang yang akan diserahkan kepada masyarakat
+Barang yang akan dijual kepada masyarakat
+Belanja barang pakai habis
+Bahan/material
+Jasa kantor
+Jasa asuransi
+Perawatan kendaraan bermotor
+Cetak/penggandaan
+Sewa rumah/gedung/gudang/parkir
+Sewa sarana mobilitas
+Sewa alat berat
+Makanan dan minuman
+Pakaian dinas
+Pakaian kerja
+Perjalanan dinas
+Perjalanan dinas pindah tugas
+Pemulangan pegawai
+Pemeliharaan
+Jasa konsultansi
+Jasa ketersediaan pelayanan (availability payment)
+Belanja beasiswa pendidikan PNS
+Belanja kursus, pelatihan, sosialisasi, bimbingan teknis PNS
+Kewajiban 40% produk usaha mikro kecil koperasi
+Kewajiban 40% produk dalam negeri (TKDN + BMP)
+Preferensi harga TKDN 25%
+-----

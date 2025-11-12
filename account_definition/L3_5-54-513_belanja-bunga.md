@@ -45,3 +45,27 @@ Belanja bunga mencakup seluruh pengeluaran anggaran untuk membayar bunga utang d
 
 ## 5) Ketentuan & Pengecualian (jika ada)
 -
+
+-----
+Akun: 513. Belanja Bunga (Kategori: Belanja)
+
+Definisi:
+Belanja bunga mencakup seluruh pengeluaran anggaran untuk membayar bunga utang daerah. Belanja bunga termasuk sebagai salah satu jenis belanja operasi dan bersifat wajib.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu belanja bunga?
+Pembayaran bunga utang daerah
+Belanja bunga utang pinjaman
+Belanja bunga utang obligasi daerah
+Belanja pembayaran imbalan sukuk daerah
+Pembayaran bunga atas kewajiban pokok utang
+Perjanjian pinjaman
+Belanja operasi
+Belanja wajib
+Dianggarkan pada SKPKD
+Pembayaran bunga jatuh tempo
+Bunga pinjaman luar negeri yang diteruspinjamkan
+Bunga hibah luar negeri yang diteruspinjamkan
+PP 12/2019 Pasal 60
+Permendagri 15/2024
+-----

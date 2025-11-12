@@ -52,3 +52,28 @@ Pada praktik penganggaran terbaru, objek 433 sering memuat butir sektoral yang d
 - Pemetaan kueri: “hibah/CSR/TSL” → 431; “dana darurat APBN pascabencana” → 432; “bonus panas bumi/IUPK/dividen divestasi/kontribusi sah tak mengikat” → 433.
 - Hibah yang mengikat atau menimbulkan kewajiban balasan tidak diklasifikasikan sebagai 431; cek ketentuan khusus sebelum pemetaan.
 - Gunakan nomenklatur aktif pada Permendagri 15/2024; butir dinonaktifkan jangan dipakai sebagai kode objek dalam output SQL/Vega-Lite.
+
+-----
+Akun: 43. Pendapatan Lainnya (Kategori: Pendapatan)
+
+Definisi:
+Kelompok “Pendapatan Lainnya” menampung penerimaan di luar PAD (41x) dan TKDD (42x), yang pada level L3 terdiri dari 431 (Hibah), 432 (Dana Darurat), dan 433 (Lain-lain Pendapatan sesuai ketentuan peraturan perundang-undangan). Sumbernya meliputi bantuan/hibah yang tidak mengikat, dana darurat pascabencana dari APBN, serta penerimaan khusus yang secara eksplisit diperintahkan regulasi sektoral (mis. bonus produksi panas bumi, bagi hasil IUPK, dll). Untuk pemetaan kueri: kata kunci “hibah/CSR/TSL” → 431; “dana darurat bencana” → 432; “bonus produksi panas bumi/IUPK/kontribusi sah tak mengikat/pendapatan khusus sektoral” → 433.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pendapatan Lainnya?
+Perbedaan PAD, TKDD, dan Pendapatan Lainnya
+Pendapatan Hibah (431)
+Dana Darurat (432)
+Lain-lain Pendapatan sesuai ketentuan (433)
+Pendapatan CSR
+Pendapatan TSL (Tanggung Jawab Sosial dan Lingkungan)
+Dana darurat bencana dari APBN
+Dana darurat pascabencana
+Bonus produksi panas bumi
+Bagi hasil pemegang IUPK
+Dividen divestasi
+Kontribusi sah tak mengikat
+Pendapatan khusus sektoral
+Perbedaan 414 (Lain-lain PAD) dan 43x (Pendapatan Lainnya)
+PP 12 2019 Pasal 46
+-----

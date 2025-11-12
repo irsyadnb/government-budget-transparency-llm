@@ -45,3 +45,22 @@ Penerimaan Pembiayaan Lainnya mencakup penerimaan di luar SiLPA dan pinjaman yan
 - Harus sesuai ketentuan peraturan perundang-undangan.
 - Untuk hal-hal yang tidak termasuk dalam kategori penerimaan pembiayaan lain.
 - Prioritas penggunaan untuk menutup defisit atau pengeluaran prioritas.
+
+-----
+Akun: 63. Penerimaan Pembiayaan Lainnya (Kategori: Pembiayaan)
+
+Definisi:
+Penerimaan Pembiayaan Lainnya mencakup penerimaan di luar SiLPA dan pinjaman yang sah menurut peraturan. PP 12/2019 menjelaskan karakter umum pembiayaan, sedangkan Permendagri 15/2024 membuka ruang untuk penerimaan pembiayaan lainnya sesuai ketentuan perundang-undangan. Pos ini biasanya menampung transaksi keuangan khusus.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Penerimaan Pembiayaan Lainnya?
+Akun keranjang sisa penerimaan pembiayaan
+Akun catch-all penerimaan pembiayaan
+Penerimaan pembiayaan selain SiLPA
+Penerimaan pembiayaan selain pinjaman
+Penerimaan Kembali Pinjaman melalui BLUD
+Divestasi BLUD
+Penerimaan Pembiayaan lainnya sesuai dengan ketentuan peraturan perundang-undangan
+PP 12 2019 Pasal 76
+Permendagri 15 2024 Penerimaan Pembiayaan Lainnya
+-----

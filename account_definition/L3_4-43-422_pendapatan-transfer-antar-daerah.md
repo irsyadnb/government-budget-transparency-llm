@@ -9,52 +9,108 @@ hierarki:
   l3_kode: null
   l3_nama: null
 nilai_di_basis_data: "422. Pendapatan Transfer Antar Daerah"
-kode_unik: "4.43.422"
 status_definisi: "implisit"
 kualitas_data:
-  kelengkapan_sumber: "sedang"
+  kelengkapan_sumber: "tinggi"
   konsistensi: "tinggi"
 ---
 
 ## 1) Ringkasan 3 kalimat (maks)
-Kelompok 414 menampung penerimaan PAD di luar pajak, retribusi, dan hasil pengelolaan kekayaan daerah yang dipisahkan, mencakup hasil pemanfaatan/penjualan BMD yang tidak dipisahkan, jasa giro/bunga, denda, selisih kurs, BLUD, pengembalian, hingga penerimaan karena putusan pengadilan. PP 12/2019 memberikan daftar dasar a–p, sementara Permendagri 15/2024 menegaskan pengelompokan objek dan memperkenalkan objek baru seperti Pungutan bagi Wisatawan Asing (kontekstual Bali) serta hasil pengelolaan Dana Abadi Daerah (DAD) dan Dana Cadangan. Untuk kueri, frasa seperti “jasa giro”, “denda pajak/retribusi”, “selisih kurs”, “pendapatan BLUD”, “pungutan wisatawan asing”, atau “hasil pengelolaan DAD” dipetakan ke 414.
+
+Pendapatan Transfer Antar Daerah adalah penerimaan yang berasal dari pemerintah daerah lain, terdiri atas Pendapatan Bagi Hasil dan Bantuan Keuangan. Bagi hasil untuk kabupaten/kota yang bersumber dari provinsi mencakup bagian dari penerimaan PBBKB, PAP, dan Pajak Rokok sesuai pengaturan Perda provinsi. Bantuan keuangan dapat bersifat umum (pemerataan/kerja sama) atau khusus (tujuan tertentu) dan dianggarkan pada APBD penerima sesuai belanja bantuan pada APBD pemberi.
 
 ## 2) Daftar Sumber (beri ID)
+
 - [S1] PP_12_2019 (Pengelolaan Keuangan Daerah)
-- [S2] PERMENDAGRI_15_2024 (Pedoman Penyusunan APBD) — pembatasan kategori (bukan daftar 414)
+- [S2] PERMENDAGRI_15_2024 (Pedoman Penyusunan APBD)
 
 ## 3) Kutipan Verbatim per Sumber
 
-**[S1] PP_12_2019 — Pasal 31 ayat (4)**  
-> Lain-lain pendapatan asli Daerah yang sah sebagaimana dimaksud pada ayat (1) huruf d terdiri atas:  
-> a. hasil penjualan BMD yang tidak dipisahkan;  
-> b. hasil pemanfaatan BMD yang tidak dipisahkan;  
-> c. hasil kerja sama daerah;  
-> d. jasa giro;  
-> e. hasil pengelolaan dana bergulir;  
-> f. pendapatan bunga;  
-> g. penerimaan atas tuntutan ganti kerugian Keuangan Daerah;  
-> h. penerimaan komisi, potongan, atau bentuk lain sebagai akibat penjualan, tukar-menukar, hibah, asuransi, dan/atau pengadaan barang dan jasa termasuk penerimaan atau penerimaan lain sebagai akibat penyimpanan uang pada bank, penerimaan dari hasil pemanfaatan barang daerah atau dari kegiatan lainnya merupakan Pendapatan Daerah;  
-> i. penerimaan keuntungan dari selisih nilai tukar rupiah terhadap mata uang asing;  
-> j. pendapatan denda atas keterlambatan pelaksanaan pekerjaan;  
-> k. pendapatan denda pajak daerah;  
-> l. pendapatan denda retribusi daerah;  
-> m. pendapatan hasil eksekusi atas jaminan;  
-> n. pendapatan dari pengembalian;  
-> o. pendapatan dari BLUD; dan  
-> p. pendapatan lainnya sesuai dengan ketentuan peraturan perundang-undangan.
+**[S1] PP_12_2019 — Pasal 31 ayat (2)**
 
-**[S2] PERMENDAGRI_15_2024 — hal. 33–34 (pengelompokan & objek baru)**  
-> a. Lain-lain PAD yang sah merupakan penerimaan daerah selain pajak daerah, retribusi daerah, dan hasil pengelolaan kekayaan daerah yang dipisahkan.  
-> b. Lain-lain PAD yang sah diurai kedalam objek yang terdiri atas: 1) Hasil Penjualan dan Hasil Selisih Lebih Tukar Menukar; 2) Hasil Kerja Sama Daerah; Jasa Giro; 3) Hasil Pengelolaan Dana Bergulir; Pendapatan Bunga; 4) Penerimaan atas Tuntutan Ganti Kerugian Keuangan Daerah; 5) Penerimaan Komisi, Potongan, atau Bentuk Lain; 6) Penerimaan Keuntungan dari Selisih Nilai Tukar Rupiah terhadap Mata Uang Asing; 7) Pendapatan Denda atas Keterlambatan Pelaksanaan Pekerjaan; 8) Pendapatan Denda Pajak Daerah dan Retribusi Daerah, serta Denda Pemanfaatan BMD yang tidak Dipisahkan; 9) Pendapatan Denda atas Pelanggaran Perda; 10) Pendapatan Hasil Eksekusi atas Jaminan; 11) Pendapatan dari Pengembalian; 12) Pendapatan BLUD; 13) Pendapatan Dana Kapitasi JKN pada Fasilitas Kesehatan Tingkat Pertama (FKTP); 14) Pendapatan Berdasarkan Putusan Pengadilan (Inkracht); 15) Pendapatan Zakat, Infaq, Shadaqah, dan Wakaf; 16) Pendapatan Hasil Pelaksanaan Perjanjian/Kontrak; dan 17) Pendapatan Lainnya Sesuai Dengan Ketentuan Peraturan Perundang-Undangan.  
-> c. Selain itu, terdapat penambahan uraian objek baru yaitu Pungutan bagi Wisatawan Asing dan hasil pengelolaan DAD dengan penjelasan: 1) Pungutan bagi Wisatawan Asing merupakan sumber pendanaan yang diterima Provinsi Bali selain pendanaan sesuai dengan ketentuan peraturan perundang-undangan yang berdasarkan Pasal 8 ayat (3) huruf (a) Undang-Undang Nomor 15 Tahun 2023 tentang Provinsi Bali; 2) Hasil pengelolaan DAD: a) merupakan sumber penerimaan dari pengelolaan Dana Abadi yang diinvestasikan bebas dari risiko penerimaan yang dikelola oleh BUD atau BLUD serta menjadi pendapatan daerah berdasarkan Pasal 165 ayat (3) Undang-Undang Nomor 1 Tahun 2022; b) hasil pengelolaan DAD dimanfaatkan untuk meningkatkan dan/atau memperluas pelayanan publik yang menjadi prioritas daerah; c) hasil pengelolaan DAD ditujukan untuk: memperoleh manfaat ekonomi, manfaat sosial, dan/atau manfaat lainnya yang ditetapkan sebelumnya; memberikan sumbangan kepada penerimaan daerah; dan menyelenggarakan kemanfaatan umum lintas generasi; d) dalam hal terdapat surplus hasil pengelolaan DAD, dapat digunakan pada TA berikutnya sesuai dengan ketentuan peraturan perundang-undangan; e) surplus hasil pengelolaan DAD dapat digunakan untuk: menambah pokok DAD; dan/atau pemanfaatan lainnya sesuai kebutuhan dan prioritas Daerah, setelah terpenuhinya target dari tujuan pemanfaatan; f) penggunaan DAD dapat diperhitungkan sebagai bagian pemenuhan Belanja Wajib sesuai dengan ketentuan peraturan perundang-undangan.
+> Transfer antar-daerah sebagaimana dimaksud pada ayat (1) huruf b terdiri atas:
+> a. pendapatan bagi hasil; dan
+> b. bantuan keuangan.
+
+**[S1] PP_12_2019 — Pasal 44**
+
+> Pendapatan bagi hasil sebagaimana dimaksud dalam Pasal 34 ayat (3) huruf a merupakan dana yang bersumber dari Pendapatan Daerah yang dialokasikan kepada Daerah lain berdasarkan angka persentase tertentu sesuai dengan ketentuan peraturan perundang-undangan.
+
+**[S1] PP_12_2019 — Pasal 45**
+
+> (1) Bantuan keuangan sebagaimana dimaksud dalam Pasal 34 ayal (3) huruf b merupakan dana yang diterima dari Daerah lainnya baik dalam rangka kerja sama daerah, pemerataan peningkatan kemampuan keuangan, dan/atau tujuan tertentu lainnya.
+
+**[S2] PERMENDAGRI_15_2024 — hal. 35**
+
+> 2. Pendapatan Transfer Antar Daerah  
+>    a. Pendapatan Bagi Hasil  
+>    b. Bantuan Keuangan
+
+**[S2] PERMENDAGRI_15_2024 — hal. 35–36 (Transfer Antar Daerah)**
+
+> 3.3.2.2.1 Pendapatan Bagi Hasil  
+> a. Pendapatan bagi hasil merupakan dana yang bersumber dari pendapatan daerah yang dialokasikan kepada pemerintah daerah lain berdasarkan angka persentase tertentu sesuai dengan ketentuan peraturan perundang-undangan.  
+> b. Pendapatan bagi hasil kabupaten/kota yang bersumber dari bagi hasil pajak provinsi meliputi:
+>
+> 1. hasil penerimaan PBBKB;
+> 2. hasil penerimaan PAP; dan
+> 3. hasil penerimaan Pajak Rokok,  
+>    memedomani Perda provinsi mengenai bagi hasil kepada kabupaten/kota.  
+>    c. Pendapatan kabupaten/kota yang bersumber dari Bagi Hasil Pajak Daerah pemerintah daerah provinsi didasarkan pada penganggaran belanja bagi hasil pajak daerah dalam APBD pemerintah daerah provinsi TA 2025.  
+>    f. Penggunaan hasil penerimaan pajak rokok bagian kabupaten/kota, dialokasikan paling sedikit 50% (lima puluh persen) untuk mendanai pelayanan kesehatan untuk masyarakat dan penegakan hukum. Penggunaan pajak rokok mengikuti ketentuan penggunaan hasil penerimaan pajak daerah untuk kegiatan yang telah ditentukan.
+
+> 3.3.2.2.2 Pendapatan Bantuan Keuangan  
+> a. Pendapatan bantuan keuangan merupakan dana yang diterima dari Pemerintah daerah lainnya baik dalam rangka kerja sama daerah, pemerataan peningkatan kemampuan keuangan, dan/atau tujuan tertentu lainnya, dari pemerintah daerah provinsi atau pemerintah daerah kabupaten/kota lainnya.  
+> b. Pendapatan bantuan keuangan yang berasal dari provinsi dan/atau kabupaten/kota, terdiri atas:
+>
+> 1. pendapatan bantuan keuangan umum yang merupakan dana yang diterima dari daerah lainnya dalam rangka kerja sama daerah atau pemerataan peningkatan kemampuan keuangan.
+> 2. pendapatan bantuan keuangan khusus yang merupakan dana yang diterima dari daerah lainnya untuk tujuan tertentu.  
+>    c. Pendapatan bantuan keuangan tersebut dianggarkan dalam APBD penerima pendapatan bantuan keuangan berdasarkan pada ketentuan peraturan perundang-undangan, yaitu:
+> 3. bantuan keuangan umum dari daerah provinsi;
+> 4. bantuan keuangan khusus dari daerah provinsi;
+> 5. bantuan keuangan umum dari daerah kabupaten/kota; dan
+> 6. bantuan keuangan khusus dari daerah kabupaten/kota.  
+>    d. Penganggaran pendapatan bantuan keuangan harus berdasarkan pada belanja bantuan keuangan yang tercantum dalam Perda mengenai APBD pemberi bantuan keuangan dimaksud.
 
 ## 4) Ringkasan Terkait (bukan definisi langsung)
-414 bukan pajak (411), bukan retribusi (412), dan bukan hasil kekayaan yang dipisahkan (413); gunakan 414 untuk bunga/jasa giro, denda pajak/retribusi/pekerjaan, selisih kurs, BLUD, pengembalian, komisi/potongan, putusan pengadilan, ZISWAF, maupun objek baru (pungutan wisatawan asing, hasil pengelolaan DAD/Dana Cadangan). Kueri “pajak rokok bagi hasil”, “DAU/DAK/DBH”, atau “hibah” tidak termasuk 414 (itu 42x atau 431). Banyak istilah lapangan beririsan (mis. “denda retribusi parkir”) tetap diklasifikasikan ke 414 karena sifatnya pendapatan denda, bukan retribusinya.
+
+Istilah “bagi hasil provinsi ke kab/kota” pada akun ini berbeda dengan DBH (pusat-ke-daerah) pada 421; di sini sumbernya adalah Pendapatan Daerah provinsi (PBBKB/PAP/Pajak Rokok) yang dialokasikan ke kabupaten/kota. Bantuan keuangan antardaerah diperlakukan sebagai pendapatan transfer (bukan PAD) dan mengikuti klasifikasi umum vs khusus sesuai asal (provinsi atau kab/kota lain). Perlu kehati-hatian pemetaan karena sebagian COA internal menempatkan akun 422 di kelompok Transfer (TKDD); verifikasi terhadap skema kode organisasi Anda.
 
 ## 5) Ketentuan & Pengecualian (jika ada)
-- “Pendapatan Dana Kapitasi JKN pada FKTP” bertanda nonaktif (*) di Permendagri 15/2024; jangan dipakai untuk klasifikasi 2025 kecuali ada dasar khusus terbaru.  
-- “Pungutan bagi Wisatawan Asing” spesifik konteks Provinsi Bali (UU 15/2023); daerah lain tidak menggunakannya.  
-- “Hasil pengelolaan DAD” dan “Hasil pengelolaan Dana Cadangan” aktif (**) dan termasuk 414; penggunaannya mengikuti ketentuan manfaat/earmarking yang diatur Permendagri 15/2024.  
-- Denda Pajak/ Retribusi dicatat pada 414 (bukan menambah 411/412); pendapatan BLUD juga 414.  
-- Jika suatu penerimaan memiliki dasar hukum transfer (APBN/TKD) atau hibah, jangan diklasifikasikan ke 414.
+
+- Bagi hasil kab/kota dari provinsi terbatas pada PBBKB, PAP, dan Pajak Rokok serta mengikuti Perda provinsi tentang bagi hasil.
+- Minimal 50% bagian Pajak Rokok kab/kota dialokasikan untuk pelayanan kesehatan dan penegakan hukum sesuai ketentuan penggunaan yang diarahkan.
+- Bantuan keuangan harus dianggarkan pada APBD penerima dan didasarkan pada belanja bantuan keuangan di APBD pemberi; bedakan bantuan umum (pemerataan/kerja sama) vs khusus (tujuan tertentu).
+
+-----
+Akun: 422. Pendapatan Transfer Antar Daerah (Kategori: Pendapatan)
+
+Definisi:
+Pendapatan Transfer Antar Daerah adalah penerimaan yang berasal dari pemerintah daerah lain, terdiri atas Pendapatan Bagi Hasil dan Bantuan Keuangan. Bagi hasil untuk kabupaten/kota yang bersumber dari provinsi mencakup bagian dari penerimaan PBBKB, PAP, dan Pajak Rokok sesuai pengaturan Perda provinsi. Bantuan keuangan dapat bersifat umum (pemerataan/kerja sama) atau khusus (tujuan tertentu) dan dianggarkan pada APBD penerima sesuai belanja bantuan pada APBD pemberi.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Pendapatan Transfer Antar Daerah?
+Transfer antar-daerah
+Pendapatan Bagi Hasil (antar daerah)
+Bantuan Keuangan (antar daerah)
+Bagi hasil dari provinsi ke kabupaten/kota
+Bagi hasil PBBKB
+Bagi hasil PAP (Pajak Air Permukaan)
+Bagi hasil Pajak Rokok
+Perda provinsi tentang bagi hasil
+Belanja bagi hasil pajak (di APBD pemberi)
+Earmarking Pajak Rokok (50% kesehatan/penegakan hukum)
+Bantuan Keuangan Umum (BKU)
+Bantuan Keuangan Khusus (BKK)
+Bantuan keuangan dari provinsi
+Bantuan keuangan dari kabupaten/kota lain
+Bantuan rangka kerja sama daerah
+Bantuan pemerataan kemampuan keuangan
+Bantuan tujuan tertentu
+Belanja bantuan keuangan (di APBD pemberi)
+Penerimaan dari pemerintah daerah lain
+PP 12/2019 Pasal 31
+PP 12/2019 Pasal 44
+PP 12/2019 Pasal 45
+Permendagri 15/2024
+-----

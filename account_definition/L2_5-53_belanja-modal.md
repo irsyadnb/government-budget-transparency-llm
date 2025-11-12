@@ -69,3 +69,34 @@ Belanja modal mencakup seluruh pengeluaran anggaran untuk perolehan seluruh aset
 
 ## 5) Ketentuan & Pengecualian (jika ada)
 - Pemerintah daerah wajib menggunakan produk usaha mikro, usaha kecil, dan koperasi dari hasil produksi dalam negeri dengan mengalokasikan 40% dari nilai anggaran belanja barang dan jasa serta belanja modal diluar belanja modal tanah.
+
+-----
+Akun: 53. Belanja Modal (Kategori: Belanja)
+
+Definisi:
+Belanja modal mencakup seluruh pengeluaran anggaran untuk perolehan seluruh aset (baik barang maupun jasa) yang memberi manfaat lebih dari 12 bulan. Antara lain, belanja modal mencakup belanja tanah, peralatan, mesin, kendaraan bermotor, alat elektronik, inventaris kantor, bangunan, gedung, jalan, irigasi, jaringan, serta jasa konsultasi nonkonstruksi untuk pengadaan atau pengembangan sistem informasi atau aplikasi.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu belanja modal?
+Capex (Capital Expenditure)
+Perbedaan belanja modal dan belanja barang jasa
+Manfaat lebih dari 12 bulan
+Pengadaan aset tetap
+Batas minimal kapitalisasi aset
+Harga beli aset
+Belanja modal tanah
+Belanja modal peralatan dan mesin
+Belanja modal kendaraan bermotor
+Belanja modal alat elektronik
+Belanja modal inventaris kantor
+Belanja modal bangunan dan gedung
+Belanja modal jalan, irigasi, dan jaringan
+Belanja modal aset tetap lainnya
+Belanja modal aset lainnya
+Belanja modal jasa konsultansi nonkonstruksi
+Belanja modal pengembangan sistem informasi
+Belanja modal aplikasi
+Alokasi 40% produk usaha mikro/kecil/koperasi
+PP 12 2019 Pasal 64
+Permendagri 15 2024 hal 97
+-----

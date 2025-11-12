@@ -36,3 +36,26 @@ Belanja lainnya mencakup seluruh jenis belanja selain belanja pegawai, belanja b
 
 ## 5) Ketentuan & Pengecualian (jika ada)
 - 
+
+-----
+Akun: 54. Belanja Lainnya (Kategori: Belanja)
+
+Definisi:
+Belanja lainnya mencakup seluruh jenis belanja selain belanja pegawai, belanja barang dan jasa, serta belanja modal. Istilah belanja lainnya tidak dipakai di perundang-undangan dan hanya digunakan pada dataset.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu Belanja Lainnya?
+Klasifikasi Belanja Daerah
+Belanja selain pegawai, barang jasa, modal
+Belanja Operasi
+Belanja Modal
+Belanja Tidak Terduga
+Belanja Transfer
+Belanja Bagi Hasil
+Belanja Bantuan Keuangan
+Belanja Bunga
+Belanja Subsidi
+Belanja Hibah
+Belanja Bantuan Sosial (Bansos)
+PP 12 2019 Pasal 55
+-----

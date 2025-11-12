@@ -63,3 +63,28 @@ Pembayaran Cicilan Pokok Utang merupakan pengeluaran pembiayaan untuk melunasi k
 - **Prioritas**: Pembayaran pokok utang yang jatuh tempo merupakan prioritas utama kewajiban Pemda.
 - **Pengecualian (Bunga)**: Akun ini *hanya* untuk **pokok utang**. Pembayaran **bunga utang** dianggarkan pada **Belanja Operasi** (akun Belanja Bunga).
 - **Pengecualian (Denda)**: Denda keterlambatan pembayaran pokok utang dibebankan pada Belanja Tidak Terduga (BTT).
+
+-----
+Akun: 623. Pembayaran Cicilan Pokok Utang yang Jatuh Tempo (Kategori: Pembiayaan)
+
+Definisi:
+Pembayaran Cicilan Pokok Utang merupakan pengeluaran pembiayaan untuk melunasi kewajiban pokok pinjaman daerah yang jatuh tempo pada tahun berjalan. PP 12/2019 menjelaskan definisi utang daerah dan kewajiban pembayarannya. Permendagri 15/2024 menegaskan pencatatannya pada pengeluaran pembiayaan.
+
+Istilah Terkait & Pertanyaan Pengguna:
+Apa itu pembayaran pokok utang?
+Pembayaran cicilan pokok utang
+Akun untuk melunasi pokok pinjaman
+Perbedaan pembayaran pokok utang dan bunga utang
+Bunga utang masuk akun apa?
+Belanja Bunga (Belanja Operasi)
+Denda keterlambatan bayar utang masuk akun apa?
+Belanja Tidak Terduga (BTT)
+Pembayaran pokok utang adalah prioritas utama
+Akun 623 dinonaktifkan
+Akun pengganti 623 Pembayaran Pokok Utang
+Akun 6.62.627 Pembayaran Pembiayaan Utang Daerah
+Pembayaran Pinjaman dari Pemerintah Pusat
+Pembayaran Pinjaman dari LKB
+Pengeluaran Pembiayaan
+PP 12 2019 Pasal 77
+-----
