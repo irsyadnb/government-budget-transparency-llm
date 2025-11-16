@@ -8,22 +8,23 @@
 #     1) Membersihkan typo dan ambiguitas kueri pengguna.
 #     2) Mengecek apakah permintaan bisa dipenuhi oleh prototipe visualisasi APBD.
 #     3) Menghasilkan intent JSON dengan struktur longgar (lax) namun terkontrol.
-#     4) Memberikan:
-#          (a) teks yang akan di-embed untuk RAG (`retrieval_embedding_text`),
-#          (b) hint retrieval singkat (`retrieval_hint`).
-# - Menggunakan dokumen aturan + skema intent dari:
-#     ./external_knowledge/intent_normalizer_context.md
+#     4) Menyiapkan teks untuk satu kali RAG akun APBD:
+#          (a) `retrieval_embedding_text` → teks ORIGINAL/TERNORMALISASI dari pengguna
+#              yang relevan dengan akun (tanpa sinonim/ekspansi).
+#          (b) `retrieval_hint` → ringkasan singkat (berbasis apa yang pengguna minta)
+#              untuk membantu LLM pemilih akun.
+#
+# Prinsip penting:
+# - JANGAN menghalusinasikan apa yang ingin dicari:
+#   - Jangan menambah istilah akun atau sinonim yang tidak muncul di kueri (setelah koreksi typo).
+#   - `retrieval_embedding_text` harus berupa kata/frasa dari kueri pengguna sendiri,
+#     hanya boleh dirapikan ejaannya.
 #
 # Aturan penolakan:
-# - Query yang di luar scope sistem → harus `feasible = false`.
-# - Query terlalu ambigu → harus `feasible = false`.
-# - Query terlalu sedikit konteks (tidak jelas tahun/wilayah/measure) → harus `feasible = false`.
+# - Query di luar scope APBD → `feasible = false`.
+# - Query terlalu ambigu → `feasible = false`.
+# - Query terlalu sedikit konteks → `feasible = false`.
 # - Jika `feasible = false`, wajib memberikan alasan di `reason_if_rejected`.
-#
-# Cara pakai (tidak langsung):
-#   - Biasanya dipanggil oleh:
-#       - orchestrator.py
-#       - intent_normalizer_test.py
 #
 # Prasyarat:
 #   pip install google-genai python-dotenv
@@ -34,7 +35,7 @@ import json
 import os
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from dotenv import load_dotenv
 from google import genai
@@ -44,13 +45,9 @@ def _load_rules_md() -> str:
     """
     Membaca dokumen aturan intent normalizer dari:
       ./external_knowledge/intent_normalizer_context.md
-
-    Lokasi project diasumsikan:
-      ./backend/intent_normalizer.py
-      ./external_knowledge/intent_normalizer_context.md
     """
     this_file = Path(__file__).resolve()
-    project_root = this_file.parent  # naik dari ./backend → root
+    project_root = this_file.parent  # ./backend → root
     rules_path = project_root / "external_knowledge" / "intent_normalizer_context.md"
 
     if not rules_path.exists():
@@ -65,20 +62,13 @@ class IntentNormalizer:
     """
     Pembungkus pemanggilan Gemini untuk normalisasi intent.
 
-    Input:
-    - user_query (string bahasa alami)
-
-    Output:
-    - intent (dict) sesuai skema di intent_normalizer_context.md, dengan jaminan tambahan:
-      - Memiliki field:
-        - query_original
-        - query_normalized
-        - feasible (bool)
-        - reason_if_rejected (string, boleh kosong jika feasible = true)
-        - retrieval_embedding_text (string; tidak boleh kosong)
-        - retrieval_hint (string; tidak boleh kosong)
-      - Jika intent terlalu kosong/ambigu:
-        - dipaksa menjadi feasible = false dengan alasan generik.
+    Output intent (dict) dijamin minimal memiliki:
+    - query_original (str)
+    - query_normalized (str)
+    - feasible (bool)
+    - reason_if_rejected (str; boleh kosong jika feasible = true)
+    - retrieval_embedding_text (str; non-kosong, berisi frasa dari kueri)
+    - retrieval_hint (str; non-kosong, ringkasan fokus akun)
     """
 
     def __init__(self, model_name: str = "gemini-2.5-flash-lite"):
@@ -103,12 +93,8 @@ class IntentNormalizer:
           - scope sistem
           - kriteria penerimaan/penolakan
           - skema JSON intent
-          - contoh accepted/rejected
+          - cara mengisi retrieval_* (tanpa sinonim/ekspansi)
         - blok khusus yang menandai kueri pengguna.
-
-        Instruksi eksplisit:
-        - hanya mengembalikan satu JSON object,
-        - tidak membungkus dalam markdown/backticks.
         """
         bridge = """
 ==============================
@@ -119,6 +105,14 @@ Di bawah ini adalah kueri asli dari pengguna. Gunakan dokumen aturan di atas
 sebagai referensi. Bersihkan typo/ambiguitas seperlunya, tetapkan apakah
 permintaan DIDUKUNG atau DITOLAK oleh prototipe, dan kembalikan SATU objek
 JSON yang valid mengikuti skema intent yang sudah didefinisikan.
+
+Ingat:
+- RAG HANYA untuk mencari akun Pendapatan/Belanja/Pembiayaan (level 1/2/3)
+  yang paling relevan dengan konsep yang diminta.
+- `retrieval_embedding_text` hanya boleh memuat kata/frasa yang berasal dari
+  kueri (setelah perbaikan typo). Jangan menambah sinonim baru.
+- `retrieval_hint` boleh merangkum measure yang disebut pengguna, tetapi
+  tetap berdasarkan kata/frasa dari kueri (tanpa mengarang akun baru).
 
 Kueri:
 """
@@ -138,8 +132,10 @@ Jika permintaan tidak bisa dipenuhi, set:
 - isi `reason_if_rejected` dengan alasan yang jelas.
 
 Selalu isi:
-- `retrieval_embedding_text` (teks yang akan di-embed untuk RAG),
-- `retrieval_hint` (ringkasan singkat untuk retrieval).
+- `retrieval_embedding_text` (teks untuk di-embed pada vector store akun,
+  berisi kata/frasa dari kueri),
+- `retrieval_hint` (ringkasan singkat fokus akun/konsep fiskal, masih
+  berbasis kata/frasa kueri).
 
 JSON:
 """
@@ -147,11 +143,7 @@ JSON:
 
     def _extract_json(self, raw_text: str) -> Dict[str, Any]:
         """
-        Mencoba mengekstrak JSON dari teks balasan LLM.
-
-        - Menghapus backticks jika LLM masih nekat mengirim ```json ... ```
-        - Mengambil substring dari '{' pertama sampai '}' terakhir
-        - Melempar ValueError jika gagal parse
+        Ekstrak JSON dari teks balasan LLM.
         """
         text = raw_text.strip()
 
@@ -161,18 +153,16 @@ JSON:
             if text.endswith("```"):
                 text = text[: -3].strip()
 
-        # Ambil dari { pertama sampai } terakhir sebagai JSON candidate
         start = text.find("{")
         end = text.rfind("}")
         if start == -1 or end == -1 or end <= start:
             raise ValueError(f"Tidak ditemukan JSON yang valid dalam respons LLM: {text!r}")
 
         json_str = text[start : end + 1]
-
         return json.loads(json_str)
 
     # ------------------------------------------------------------------
-    # POST-PROCESSING: memastikan intent konsisten dengan prototipe
+    # POST-PROCESSING
     # ------------------------------------------------------------------
 
     @staticmethod
@@ -186,18 +176,9 @@ JSON:
             return d[key]
         return val
 
-    @staticmethod
-    def _get_nested(d: Dict[str, Any], path: List[str], default: Any = None) -> Any:
-        cur = d
-        for k in path:
-            if not isinstance(cur, dict) or k not in cur:
-                return default
-            cur = cur[k]
-        return cur
-
     def _is_too_vague(self, intent: Dict[str, Any]) -> bool:
         """
-        Heuristik minimum: intent dianggap terlalu kabur/jarang isi jika:
+        Intent dianggap terlalu kabur jika:
         - measures kosong
         - dan tidak ada region eksplisit
         - dan tidak ada from_year/to_year
@@ -224,128 +205,125 @@ JSON:
 
     def _build_retrieval_fallbacks(self, intent: Dict[str, Any]) -> None:
         """
-        Jika LLM tidak mengisi retrieval_embedding_text / retrieval_hint,
-        kita isi fallback sederhana berdasarkan field lain.
+        Jika LLM tidak mengisi retrieval_embedding_text / retrieval_hint:
 
         - retrieval_embedding_text:
-          - prefer query_normalized, fallback ke query_original.
+          - gunakan frasa/istilah dari kueri pengguna (query_normalized),
+            khususnya bagian yang terkait measures.
+          - tidak boleh menambah sinonim/istilah baru.
         - retrieval_hint:
-          - kumpulan measures, account_hints, regions, dan rentang tahun yang diringkas.
+          - ringkasan measures yang disebut pengguna (berbasis name/hints),
+            tetap menggunakan kata dari kueri.
         """
         qe = self._ensure_string(intent, "query_original", "")
         qn = self._ensure_string(intent, "query_normalized", qe or "")
 
+        measures = intent.get("measures") or []
+
+        # Kumpulkan name + account_hints sebagai kandidat frasa dari kueri
+        # (diasumsikan LLM mengisinya dari kueri, bukan dari halusinasi).
+        phrase_tokens: List[str] = []
+        for m in measures:
+            if not isinstance(m, dict):
+                continue
+            name = m.get("name")
+            if isinstance(name, str) and name.strip():
+                phrase_tokens.append(name.strip())
+            hints = m.get("account_hints") or []
+            for h in hints:
+                if isinstance(h, str) and h.strip():
+                    phrase_tokens.append(h.strip())
+
+        # Jika tidak ada apa pun di measures, gunakan query_normalized sebagai fallback.
+        if not phrase_tokens:
+            phrase_tokens.append(qn)
+
+        # Hilangkan duplikasi sambil mempertahankan urutan
+        def uniq(seq: List[str]) -> List[str]:
+            seen = set()
+            out = []
+            for s in seq:
+                if s not in seen:
+                    seen.add(s)
+                    out.append(s)
+            return out
+
+        phrase_tokens = uniq([p for p in phrase_tokens if p])
+
         # retrieval_embedding_text
         emb_text = intent.get("retrieval_embedding_text")
         if not isinstance(emb_text, str) or not emb_text.strip():
-            # Gunakan query_normalized + beberapa kata kunci penting
-            parts = [qn]
-
-            # Tambah nama measures dan hints akun
-            measures = intent.get("measures") or []
-            for m in measures:
-                if not isinstance(m, dict):
-                    continue
-                name = m.get("name")
-                if name:
-                    parts.append(str(name))
-                hints = m.get("account_hints") or []
-                for h in hints:
-                    parts.append(str(h))
-
-            # Tambah informasi wilayah & tahun (kalimat kecil)
-            time = intent.get("time") or {}
-            from_year = time.get("from_year")
-            to_year = time.get("to_year")
-            regions = intent.get("regions") or {}
-            inc_pulau = regions.get("include_pulau") or []
-            inc_prov = regions.get("include_provinsi") or []
-            inc_nama = regions.get("include_namapemda") or []
-
-            if from_year or to_year:
-                parts.append(f"periode {from_year or ''}-{to_year or ''}")
-            if inc_pulau:
-                parts.append("pulau: " + ", ".join(map(str, inc_pulau)))
-            if inc_prov:
-                parts.append("provinsi: " + ", ".join(map(str, inc_prov)))
-            if inc_nama:
-                parts.append("pemda: " + ", ".join(map(str, inc_nama)))
-
-            emb_text = " ; ".join(p for p in parts if p)
+            # Format pendek: frasa-frasa dipisah titik koma
+            # Contoh: "belanja pegawai; belanja modal; pendapatan"
+            emb_text = "; ".join(phrase_tokens) if phrase_tokens else (qn or qe or "")
             intent["retrieval_embedding_text"] = emb_text
 
         # retrieval_hint
         hint = intent.get("retrieval_hint")
         if not isinstance(hint, str) or not hint.strip():
-            measures = intent.get("measures") or []
-            time = intent.get("time") or {}
-            from_year = time.get("from_year")
-            to_year = time.get("to_year")
-            regions = intent.get("regions") or {}
-            inc_pulau = regions.get("include_pulau") or []
-            inc_prov = regions.get("include_provinsi") or []
-            level = regions.get("level")
+            # Ringkasan: "measures: belanja pegawai, belanja modal, pendapatan"
+            measure_names: List[str] = []
+            for m in measures:
+                if not isinstance(m, dict):
+                    continue
+                name = m.get("name")
+                if isinstance(name, str) and name.strip():
+                    measure_names.append(name.strip())
+            measure_names = uniq(measure_names)
 
-            measure_names = [str(m.get("name")) for m in measures if isinstance(m, dict) and m.get("name")]
-            parts_hint = []
             if measure_names:
-                parts_hint.append("measures: " + ", ".join(measure_names))
-            if from_year or to_year:
-                parts_hint.append(f"years: {from_year or ''}-{to_year or ''}")
-            if inc_pulau:
-                parts_hint.append("pulau: " + ", ".join(map(str, inc_pulau)))
-            if inc_prov:
-                parts_hint.append("provinsi: " + ", ".join(map(str, inc_prov)))
-            if level:
-                parts_hint.append(f"region_level: {level}")
+                hint = "measures: " + ", ".join(measure_names)
+            else:
+                hint = qn or qe or ""
 
-            intent["retrieval_hint"] = " | ".join(parts_hint) if parts_hint else qn
+            intent["retrieval_hint"] = hint
+
+        # Hard guarantee terakhir
+        if not intent.get("retrieval_embedding_text"):
+            intent["retrieval_embedding_text"] = qn or qe or ""
+        if not intent.get("retrieval_hint"):
+            intent["retrieval_hint"] = qn or qe or ""
 
     def _postprocess_intent(self, intent: Dict[str, Any]) -> Dict[str, Any]:
         """
-        Memberi jaminan minimal agar intent:
-        - Memiliki field 'feasible' (bool).
-        - Menolak query yang terlalu kabur dengan alasan generik.
-        - Selalu punya retrieval_embedding_text dan retrieval_hint non-kosong.
-        - Jika feasible = false dan alasan kosong → isi alasan default.
+        Jaminan akhir:
+        - feasible pasti bool
+        - intent terlalu kabur → feasible=false + alasannya
+        - retrieval_embedding_text / retrieval_hint selalu terisi
         """
         if not isinstance(intent, dict):
             raise ValueError(f"Respons LLM bukan JSON object: {intent!r}")
 
-        # Pastikan field dasar ada dan bertipe benar
         self._ensure_string(intent, "query_original", "")
         self._ensure_string(intent, "query_normalized", intent["query_original"])
 
         feasible = intent.get("feasible")
         if not isinstance(feasible, bool):
-            # Jika LLM tidak memberi nilai boolean, treat sebagai false
             feasible = False
             intent["feasible"] = False
 
         reason = self._ensure_string(intent, "reason_if_rejected", "")
 
-        # Deteksi intent terlalu kabur meskipun LLM bilang feasible = true
+        # Tolak jika terlalu kabur walaupun LLM bilang feasible
         if feasible and self._is_too_vague(intent):
             feasible = False
             intent["feasible"] = False
-            reason = reason or "Query terlalu umum/ambigu dan tidak menyebut waktu, wilayah, atau jenis nilai APBD yang jelas."
+            if not reason.strip():
+                reason = (
+                    "Query terlalu umum/ambigu dan tidak menyebut waktu, wilayah, "
+                    "atau jenis nilai APBD yang jelas."
+                )
             intent["reason_if_rejected"] = reason
 
-        # Jika feasible = false tapi alasan kosong → isi alasan default
+        # Jika feasible=false dan alasan kosong → isi default
         if not feasible and not reason.strip():
             intent["reason_if_rejected"] = (
-                "Query tidak dapat dipenuhi oleh prototipe (di luar ruang lingkup APBD, terlalu ambigu, atau "
-                "terlalu sedikit konteks tentang tahun/wilayah/akun)."
+                "Query tidak dapat dipenuhi oleh prototipe (di luar ruang lingkup APBD, terlalu ambigu, "
+                "atau terlalu sedikit konteks tentang tahun/wilayah/akun)."
             )
 
-        # Bangun fallback retrieval_* jika belum diisi
+        # Bangun retrieval_* jika belum diisi atau kosong
         self._build_retrieval_fallbacks(intent)
-
-        # Pastikan retrieval_* non-kosong (hard guarantee)
-        if not intent.get("retrieval_embedding_text"):
-            intent["retrieval_embedding_text"] = intent.get("query_normalized") or intent.get("query_original") or ""
-        if not intent.get("retrieval_hint"):
-            intent["retrieval_hint"] = intent.get("query_normalized") or intent.get("query_original") or ""
 
         return intent
 
@@ -360,12 +338,7 @@ JSON:
         - Menyusun prompt
         - Memanggil Gemini
         - Meng-parse JSON intent
-        - Post-processing:
-          - penolakan query yang terlalu kabur,
-          - pengisian retrieval_embedding_text dan retrieval_hint.
-
-        Jika terjadi error parsing JSON:
-        - Melempar Exception agar caller (orchestrator/test) bisa menangani.
+        - Post-processing
         """
         prompt = self._build_prompt(user_query=user_query)
 
@@ -384,7 +357,7 @@ JSON:
                     if hasattr(p, "text") and p.text:
                         parts.append(p.text)
                 raw_text = "\n".join(parts).strip()
-            except Exception as e:  # pragma: no cover - defensive
+            except Exception as e:  # pragma: no cover
                 raise RuntimeError(f"Tidak bisa mengekstrak teks dari respons Gemini: {e}")
 
         intent = self._extract_json(raw_text)

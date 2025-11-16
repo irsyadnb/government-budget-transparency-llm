@@ -4,11 +4,16 @@ Dokumen ini menjadi konteks utama bagi model untuk:
 - membersihkan kueri pengguna (typo, ambiguitas ringan),
 - mengecek apakah permintaan bisa dipenuhi oleh **prototipe** visualisasi APBD,
 - mengekstrak niat (intent) ke dalam struktur JSON yang longgar (lax) namun terkontrol,
-- menyiapkan:
-  - `retrieval_embedding_text` → teks yang akan di-embed untuk RAG akun APBD,
-  - `retrieval_hint` → ringkasan singkat untuk membantu retrieval.
+- menyiapkan teks untuk **satu kali RAG akun APBD**:
+  - `retrieval_embedding_text` → teks yang akan di-embed ke vector store akun,
+    berisi **kata/frasa dari kueri pengguna sendiri** (setelah koreksi typo),
+  - `retrieval_hint` → ringkasan singkat fokus akun/konsep fiskal untuk membantu LLM
+    pemilih akun, tetap berbasis kata/frasa dari kueri.
 
-Model hanya bertugas memproduksi objek JSON intent yang konsisten dan memutuskan apakah query **diterima** atau **ditolak** berdasarkan batasan prototipe.
+Prinsip kunci:  
+> Jangan menghalusinasikan apa yang ingin dicari.  
+> Semua istilah yang dipakai untuk retrieval harus benar-benar datang dari kueri pengguna
+> (setelah perbaikan typo dan perapian bahasa), bukan hasil ekspansi atau tebak-tebakan.
 
 ---
 
@@ -31,118 +36,119 @@ Sistem visualisasi ini bekerja di atas data APBD yang sudah disiapkan dalam data
 ### 1.2 Dimensi yang Didukung
 
 - Waktu:
-  - `tahun` (contoh: 2005, 2010, 2024).
-  - Rentang tahun kasar yang wajar: kira-kira 2005 sampai 2025.
+  - `tahun` (kira-kira 2005–2025).
 - Wilayah:
-  - `pulau` (contoh: 'Jawa', 'Sumatera', 'Kalimantan', dll.).
-  - `provinsi` (contoh: 'Provinsi Jawa Barat', 'Provinsi Aceh').
-  - `namapemda_std` (nama kabupaten/kota/provinsi).
+  - `pulau` (Jawa, Sumatera, dst.),
+  - `provinsi`,
+  - `namapemda_std` (kabupaten/kota/provinsi).
 - Jenis nilai:
   - `jenis` ('Anggaran' atau 'Realisasi').
 - Akun APBD:
-  - `account_key` dan struktur akun (Pendapatan, Belanja, Pembiayaan) dikelola oleh dimensi akun.
-  - Mapping detail akun (misalnya "Belanja Pegawai", "Belanja Modal", "PAD", "Pendapatan Transfer") akan ditentukan oleh tahap RAG dan SQL planner, **bukan** oleh intent normalizer.
+  - Pendapatan (4),
+  - Belanja (5),
+  - Pembiayaan (6),
+  - level 1/2/3 (mis. `4. Pendapatan`, `41. PAD`, `411. Pajak Daerah`, dst.).
 
 ---
 
-## 2. Kueri yang DIDUKUNG prototipe
+## 2. Peran RAG dan Retrieval Field (tanpa halusinasi)
 
-Prototipe ini membatasi kompleksitas sebagai berikut:
+RAG digunakan **sekali** per kueri untuk:
 
-- Hanya satu “cerita analitik” per kueri:
-  - Masih boleh memiliki beberapa metrik (contoh: Belanja Pegawai dan Belanja Modal) selama masih satu fokus analisis.
-- Hanya **satu kali** RAG untuk akun APBD:
-  - Semua akun yang dibutuhkan harus bisa di-cover oleh satu retrieval.
-- Hanya **satu kali** pemanggilan pembuat SQL (query planner):
-  - Boleh menghasilkan beberapa SQL sekaligus, tetapi semuanya diputuskan dalam satu langkah.
-- Hanya **satu kali** pemanggilan tahap visualisasi + summarization:
-  - Boleh menghasilkan beberapa chart dari kumpulan hasil SQL yang sama.
+- Mengambil beberapa akun APBD (level 1/2/3) yang paling relevan dengan **istilah yang diucapkan pengguna**,
+  misalnya:
+  - “gaji PNS” → definisi akun yang mengandung konsep gaji pegawai,
+  - “belanja pegawai” → akun `Belanja Pegawai`,
+  - “belanja modal” → akun `Belanja Modal`,
+  - “PAD” → akun pendapatan asli daerah, dst.
 
-### 2.1 Contoh kueri yang DIDUKUNG (harus `feasible = true`)
+RAG **tidak** digunakan untuk:
+- menemukan istilah baru yang tidak diucapkan pengguna,
+- mengembangkan sinonim kreatif,
+- membuat interpretasi jauh ke definisi ekonomi yang tidak diminta.
 
-- Kueri dengan satu fokus analitik dan konteks cukup:
-  - “Pendapatan daerah Jawa Barat 2015–2024 dalam grafik garis.”
-  - “Bandingkan belanja pegawai dan belanja modal provinsi di Pulau Jawa dan Sumatera 2010–2020, tampilkan share per tahun.”
-  - “Top 3 provinsi dengan pendapatan tertinggi di Sumatera tahun 2020, dan berikan tren total pendapatan Sumatera 2015–2020.”
+### 2.1 `retrieval_embedding_text`
 
-- Ciri-ciri:
-  - Menyebut **setidaknya sebagian** dari:
-    - rentang waktu (tahun),
-    - wilayah (pulau / provinsi / kabupaten/kota),
-    - jenis nilai (pendapatan / belanja / pembiayaan),
-    - maksud operasi (bandingkan, share, top-N, tren, growth).
-  - Bisa dijelaskan sebagai satu set operasi agregasi wajar:
-    - `total`, `compare_groups`, `share`, `top_n`, `trend`, `growth`.
+- Akan di-embed dengan model embedding (misalnya `gemini-embedding-001`) dan digunakan untuk
+  query ke vector store akun.
+- Harus berupa **subset atau re-frase ringan** dari `query_normalized`, khususnya bagian
+  yang menyebut konsep keuangan atau akun yang ingin dianalisis.
+- **Dilarang**:
+  - menambah istilah akun baru yang tidak ada di kueri,
+  - menambah sinonim yang tidak muncul di kueri.
 
----
+Contoh bagi kueri:
 
-## 3. Kueri yang HARUS DITOLAK
+> "tolong bandingkan belanja pegawai dan blnja modal serta pendapatan untuk pulau jawa vs sumatra periode 2015-24, ..."
 
-Intent normalizer WAJIB mengembalikan `feasible = false` dan mengisi `reason_if_rejected` jika kueri termasuk salah satu kategori berikut.
+Setelah normalisasi:
 
-### 3.1 Di luar ruang lingkup APBD warehouse
+> "Bandingkan belanja pegawai, belanja modal, dan pendapatan untuk pulau Jawa dan Sumatera periode 2015–2024, ..."
 
-Contoh (wajib ditolak):
+Maka `retrieval_embedding_text` yang baik:
 
-- Meminta data di luar APBD:
-  - “Hitung pengaruh belanja pendidikan terhadap tingkat kemiskinan berdasarkan data BPS.”
-  - “Berapa jumlah pegawai PNS per dinas?”
-- Meminta analisis non-APBD:
-  - “Buat ringkasan lengkap isi PP 12/2019.”
-  - “Jelaskan sejarah otonomi daerah secara umum.”
+- `"belanja pegawai; belanja modal; pendapatan"`
 
-### 3.2 Terlalu ambigu atau terlalu sedikit konteks
+Bukan:
 
-Jika kueri:
+- `"belanja pegawai; gaji PNS; gaji ASN; honorarium; belanja modal; investasi aset tetap; pendapatan daerah; PAD"`  
+  (karena beberapa istilah tidak muncul dalam kueri).
 
-- Tidak menyebutkan:
-  - tahun sama sekali, **dan**
-  - wilayah sama sekali (pulau/provinsi/kab/kota), **dan**
-  - jenis nilai (pendapatan/belanja/pembiayaan) tidak jelas, **dan**
-  - operasi yang diinginkan (hanya “kasih insight dong”),
-- atau hanya berbunyi sangat umum seperti:
-  - “Tolong analisis APBD Indonesia.”
-  - “Kasih insight menarik dari data APBD.”
-  - “Gimana APBD sekarang?”
+### 2.2 `retrieval_hint`
 
-maka:
-
-- Set `feasible = false`.
-- Isi `reason_if_rejected = "Query terlalu umum/ambigu dan tidak menyebut waktu, wilayah, atau jenis nilai APBD yang jelas."` (atau kalimat sejenis).
-
-### 3.3 Mengandung lebih dari satu “bab analitik” yang tidak terkait
-
-Jika kueri mengandung dua atau lebih fokus yang hampir bisa jadi bab terpisah, misalnya:
-
-- “Analisis pendapatan transfer semua provinsi 2010–2024, lalu jelaskan juga definisi Dana Desa dan buat rekomendasi kebijakan untuk Kementerian Keuangan.”
-- “Buat perbandingan belanja infrastruktur antar pulau, dan sekaligus analisis dampaknya terhadap IPM.”
-
-maka:
-
-- Set `feasible = false`.
-- Jelaskan bahwa prototipe hanya mendukung satu fokus analitik APBD per query.
-
-### 3.4 Membutuhkan branching adaptif berdasarkan hasil query
-
-Jika kueri memerlukan langkah:
-- “kalau hasilnya X lakukan Y, kalau tidak lakukan Z” atau iterasi adaptif berdasarkan output data,
-
-misalnya:
-
-- “Jika belanja modal Jawa Barat 2020 lebih dari 10 triliun, bandingkan dengan DKI, kalau tidak bandingkan dengan Jawa Tengah.”
-- “Cari provinsi dengan growth di atas 10%, lalu untuk setiap provinsi buat grafik rinci kabupaten/kota secara terpisah.”
-
-maka:
-
-- Set `feasible = false`.
-- Jelaskan bahwa prototipe tidak mendukung branching adaptif berdasarkan hasil perhitungan.
+- Ringkasan pendek untuk membantu LLM pemilih akun memahami fokus permintaan,
+  **tetap** berdasarkan kata/frasa dari kueri.
+- Biasanya berupa:
+  - `"measures: belanja pegawai, belanja modal, pendapatan"`
+- Boleh menggunakan sedikit struktur (seperti label `measures:`),
+  tetapi tidak boleh memperkenalkan konsep baru yang tidak disebut.
 
 ---
 
-## 4. Struktur JSON Intent (Longgar/Lax)
+## 3. Kueri yang DIDUKUNG prototipe (feasible = true)
 
-Model harus selalu mengembalikan **satu** objek JSON dengan struktur minimal berikut.
-Field boleh diisi `null`, `[]`, atau `""` jika tidak diketahui atau tidak relevan.
+Prototipe ini membatasi kompleksitas:
+
+- Satu “cerita analitik” per kueri:
+  - boleh beberapa measure (misal: belanja pegawai, belanja modal, pendapatan),
+  - selama masih satu fokus.
+- Satu kali RAG akun, satu kali pembuatan SQL, satu kali pembuatan visualisasi.
+
+Contoh kueri yang didukung:
+
+- “Pendapatan daerah Jawa Barat 2015–2024 dalam grafik garis.”
+- “Bandingkan belanja pegawai dan belanja modal provinsi di Pulau Jawa dan Sumatera 2010–2020, tampilkan share per tahun.”
+- “Top 3 provinsi dengan pendapatan tertinggi di Sumatera tahun 2020.”
+
+Ciri:
+
+- Menyebut cukup jelas:
+  - waktu,
+  - wilayah,
+  - jenis nilai (pendapatan/belanja/pembiayaan),
+  - operasi (bandingkan/share/top-N/tren/growth).
+
+---
+
+## 4. Kueri yang HARUS DITOLAK (feasible = false)
+
+Intent normalizer WAJIB mengembalikan `feasible = false` dan mengisi `reason_if_rejected` jika:
+
+1. Di luar ruang lingkup APBD:
+   - minta data BPS, jumlah PNS, dsb.
+2. Terlalu ambigu atau terlalu sedikit konteks:
+   - tidak menyebut tahun, wilayah, jenis nilai, atau operasi,
+   - hanya kalimat seperti “kasih insight APBD”.
+3. Mengandung beberapa “bab analitik” yang tidak terkait:
+   - misalnya minta analisis pendapatan APBD dan sekaligus sejarah kebijakan.
+4. Membutuhkan branching adaptif berdasarkan hasil data:
+   - “kalau X maka Y, kalau tidak maka Z”.
+
+---
+
+## 5. Struktur JSON Intent
+
+Model harus selalu mengembalikan **satu** objek JSON dengan key berikut:
 
 ```jsonc
 {
@@ -163,9 +169,7 @@ Field boleh diisi `null`, `[]`, atau `""` jika tidak diketahui atau tidak releva
       "name": "Belanja Pegawai",
       "measure_type": "belanja",         // "pendapatan" | "belanja" | "pembiayaan" | "unknown"
       "account_hints": [
-        "belanja pegawai",
-        "gaji",
-        "honorarium"
+        "belanja pegawai"
       ]
     }
   ],
@@ -195,12 +199,12 @@ Field boleh diisi `null`, `[]`, atau `""` jika tidak diketahui atau tidak releva
   },
 
   "visualization_hint": {
-    "preferred": ["line", "bar"],        // "line" | "bar" | "stacked_area" | "pie" | dll (hint saja)
-    "comment": "line untuk timeseries per tahun, bar untuk top-3 provinsi"
+    "preferred": ["line", "bar"],
+    "comment": "hint visualisasi, boleh kosong"
   },
 
-  "notes_for_sql_planner": "catatan tambahan yang dapat membantu perencana SQL, boleh kosong",
+  "notes_for_sql_planner": "catatan tambahan, boleh kosong",
 
-  "retrieval_embedding_text": "string non-kosong untuk di-embed",
-  "retrieval_hint": "string non-kosong sebagai ringkasan retrieval"
+  "retrieval_embedding_text": "string non-kosong dari kueri",
+  "retrieval_hint": "string non-kosong, ringkasan fokus akun dari kueri"
 }
