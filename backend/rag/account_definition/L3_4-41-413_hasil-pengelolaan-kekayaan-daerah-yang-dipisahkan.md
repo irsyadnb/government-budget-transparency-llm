@@ -9,6 +9,7 @@ hierarki:
   l3_kode: null
   l3_nama: null
 nilai_di_basis_data: "413. Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan"
+kode_unik: "4.41.413"
 status_definisi: "eksplisit"
 kualitas_data:
   kelengkapan_sumber: "sedang"
