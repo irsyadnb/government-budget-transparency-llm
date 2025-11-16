@@ -1,31 +1,33 @@
 {
-  "query_original": "tolong bandingkan rata-rata kumpulan pajak daerah di seluruh provinsi di sumatera tanpa aceh",
-  "query_normalized": "Bandingkan rata-rata pajak daerah di seluruh provinsi di Sumatera, kecuali Aceh.",
+  "query_original": "pendapatan dair pajak tanah di jabar tahun 2020-25",
+  "query_normalized": "pendapatan daerah pajak tanah di Jawa Barat tahun 2020-2025",
   "feasible": true,
   "reason_if_rejected": "",
-  "time": null,
+  "time": {
+    "from_year": 2020,
+    "to_year": 2025,
+    "raw": "2020-25"
+  },
   "measures": [
     {
-      "name": "Pajak Daerah",
+      "name": "Pendapatan Daerah dari Pajak Tanah",
       "measure_type": "pendapatan",
       "account_hints": [
-        "pajak daerah"
+        "pendapatan",
+        "pajak tanah"
       ]
     }
   ],
   "regions": {
     "level": "provinsi",
-    "include_pulau": [
-      "Sumatera"
+    "include_pulau": [],
+    "include_provinsi": [
+      "Jawa Barat"
     ],
-    "include_provinsi": [],
     "include_namapemda": [],
-    "exclude_provinsi": [
-      "Provinsi Aceh"
-    ]
+    "exclude_provinsi": []
   },
   "operations": [
-    "compare_groups",
     "total"
   ],
   "top_n": null,
@@ -34,13 +36,10 @@
     "region_level": "provinsi"
   },
   "visualization_hint": {
-    "preferred": [
-      "bar",
-      "line"
-    ],
-    "comment": "Rata-rata membutuhkan agregasi, visualisasi batang atau garis cocok untuk perbandingan."
+    "preferred": [],
+    "comment": ""
   },
-  "notes_for_sql_planner": "Perlu menghitung rata-rata 'pajak daerah' untuk setiap provinsi di Sumatera, mengecualikan Aceh. Periode waktu tidak disebutkan, diasumsikan menggunakan data terbaru atau rentang default sistem.",
-  "retrieval_embedding_text": "pajak daerah",
-  "retrieval_hint": "measures: pajak daerah"
+  "notes_for_sql_planner": "Perlu klarifikasi apakah 'pajak tanah' merujuk pada akun spesifik dalam APBD atau merupakan agregasi dari beberapa akun pajak daerah.",
+  "retrieval_embedding_text": "pendapatan; pajak tanah",
+  "retrieval_hint": "measures: pendapatan, pajak tanah"
 }

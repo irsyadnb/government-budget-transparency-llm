@@ -246,6 +246,7 @@ def parse_md_file(path: str) -> Tuple[Dict[str, Any], str, str]:
     level = str(meta.get("level", "") or "")
     hierarki = meta.get("hierarki", {}) or {}
     kode_unik = str(meta.get("kode_unik") or meta.get("nilai_di_basis_data") or "").strip()
+    nilai_di_basis_data =str(meta.get("nilai_di_basis_data") or "")
     status_definisi = str(meta.get("status_definisi", "") or "")
     kualitas = meta.get("kualitas_data", {}) or {}
     versi = str(meta.get("versi_dokumen_terbaru") or kualitas.get("versi") or "").strip()
@@ -269,12 +270,13 @@ def parse_md_file(path: str) -> Tuple[Dict[str, Any], str, str]:
         "level": level,
         "jalur": jalur,
         "kode_unik": kode_unik,
+        "nilai_di_basis_data": nilai_di_basis_data,
         "status_definisi": status_definisi,
         "versi": versi,  # akan diisi default jika kosong (di main)
         "alias_join": "; ".join(alias + variasi),
         "router_hint": (("; ".join(alias + variasi) + " " + jalur).lower()).strip(),
         "hierarki_json": json.dumps(hierarki, ensure_ascii=False),
-        "kualitas_json": json.dumps(kualitas, ensure_ascii=False),
+        "kualitas_json": json.dumps(kualitas, ensure_ascii=False)
     }
     return meta_flat, chunk_to_embed, (yaml_text or "")
 

@@ -1,6 +1,6 @@
 {
-  "query_original": "tolong bandingkan rata-rata kumpulan pajak daerah di seluruh provinsi di sumatera tanpa aceh",
-  "query_normalized": "Bandingkan rata-rata pajak daerah di seluruh provinsi di Sumatera, kecuali Aceh.",
+  "query_original": "pendapatan dair pajak tanah di jabar tahun 2020-25",
+  "query_normalized": "pendapatan daerah pajak tanah di Jawa Barat tahun 2020-2025",
   "selection_strategy": "strict",
   "selected_accounts": [
     {
@@ -10,20 +10,20 @@
       "level": "3",
       "versi": "2025",
       "jalur": "4 Pendapatan › 41 PAD",
-      "nilai_di_basis_data": "4.41.411",
+      "nilai_di_basis_data": "411. Pajak Daerah",
       "role": "primary",
-      "reason": "Akun 'Pajak Daerah' (4.41.411) adalah akun yang paling spesifik dan langsung merepresentasikan 'pajak daerah' yang diminta dalam intent. Akun ini akan digunakan untuk menghitung rata-rata per provinsi."
+      "reason": "Akun ini adalah \"Pajak Daerah\" yang paling sesuai dengan permintaan 'pendapatan dari pajak tanah'. Meskipun tidak secara eksplisit menyebut 'tanah', akun ini mencakup berbagai jenis pajak daerah dan merupakan level yang paling spesifik untuk pajak."
     }
   ],
-  "notes_for_sql_planner": "Perlu menghitung rata-rata 'Pajak Daerah' (4.41.411) untuk setiap provinsi di Sumatera, dengan mengecualikan Provinsi Aceh. Periode waktu tidak disebutkan, diasumsikan menggunakan data terbaru atau rentang default sistem.",
+  "notes_for_sql_planner": "Filter berdasarkan 'Jawa Barat' dan rentang tahun '2020-2025' perlu diterapkan pada hasil query. Akun '4.41.411' mencakup berbagai jenis pajak daerah, dan 'pajak tanah' kemungkinan merupakan bagian dari akun ini. Jika terdapat sub-akun yang lebih spesifik untuk pajak tanah, itu akan lebih ideal, namun dari kandidat yang ada, ini adalah yang paling relevan.",
   "all_candidate_base_ids": [
     "APBD:2025:4.41.411",
     "APBD:2025:4.41",
-    "APBD:2025:4.43.422",
-    "APBD:2025:4.41.412",
     "APBD:2025:4",
+    "APBD:2025:4.43.422",
     "APBD:2025:4.41.414",
-    "APBD:2025:4.42.421",
-    "APBD:2025:4.43.433"
+    "APBD:2025:4.43.433",
+    "APBD:2025:4.43",
+    "APBD:2025:4.41.413"
   ]
 }
