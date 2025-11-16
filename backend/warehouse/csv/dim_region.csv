@@ -1,0 +1,580 @@
+provinsi,namapemda_std,first_year_seen,last_year_seen,pulau
+Provinsi Aceh,Kab. Aceh Barat,2006,2025,Sumatera
+Provinsi Aceh,Kab. Aceh Barat Daya,2005,2025,Sumatera
+Provinsi Aceh,Kab. Aceh Besar,2005,2025,Sumatera
+Provinsi Aceh,Kab. Aceh Jaya,2006,2025,Sumatera
+Provinsi Aceh,Kab. Aceh Selatan,2005,2025,Sumatera
+Provinsi Aceh,Kab. Aceh Singkil,2005,2025,Sumatera
+Provinsi Aceh,Kab. Aceh Tamiang,2005,2025,Sumatera
+Provinsi Aceh,Kab. Aceh Tengah,2005,2025,Sumatera
+Provinsi Aceh,Kab. Aceh Tenggara,2005,2025,Sumatera
+Provinsi Aceh,Kab. Aceh Timur,2005,2025,Sumatera
+Provinsi Aceh,Kab. Aceh Utara,2005,2025,Sumatera
+Provinsi Aceh,Kab. Bener Meriah,2005,2025,Sumatera
+Provinsi Aceh,Kab. Bireuen,2005,2025,Sumatera
+Provinsi Aceh,Kab. Gayo Lues,2006,2025,Sumatera
+Provinsi Aceh,Kab. Nagan Raya,2005,2025,Sumatera
+Provinsi Aceh,Kab. Pidie,2005,2025,Sumatera
+Provinsi Aceh,Kab. Pidie Jaya,2008,2025,Sumatera
+Provinsi Aceh,Kab. Simeulue,2006,2025,Sumatera
+Provinsi Aceh,Kota Banda Aceh,2005,2025,Sumatera
+Provinsi Aceh,Kota Langsa,2005,2025,Sumatera
+Provinsi Aceh,Kota Lhokseumawe,2005,2025,Sumatera
+Provinsi Aceh,Kota Sabang,2005,2025,Sumatera
+Provinsi Aceh,Kota Subulussalam,2008,2025,Sumatera
+Provinsi Aceh,Provinsi Aceh,2005,2025,Sumatera
+Provinsi Bali,Kab. Badung,2005,2025,Bali & Nusra
+Provinsi Bali,Kab. Bangli,2005,2025,Bali & Nusra
+Provinsi Bali,Kab. Buleleng,2005,2025,Bali & Nusra
+Provinsi Bali,Kab. Gianyar,2005,2025,Bali & Nusra
+Provinsi Bali,Kab. Jembrana,2005,2025,Bali & Nusra
+Provinsi Bali,Kab. Karangasem,2005,2025,Bali & Nusra
+Provinsi Bali,Kab. Klungkung,2005,2025,Bali & Nusra
+Provinsi Bali,Kab. Tabanan,2005,2025,Bali & Nusra
+Provinsi Bali,Kota Denpasar,2005,2025,Bali & Nusra
+Provinsi Bali,Provinsi Bali,2005,2025,Bali & Nusra
+Provinsi Bangka Belitung,Kab. Bangka,2005,2025,Sumatera
+Provinsi Bangka Belitung,Kab. Bangka Barat,2005,2025,Sumatera
+Provinsi Bangka Belitung,Kab. Bangka Selatan,2005,2025,Sumatera
+Provinsi Bangka Belitung,Kab. Bangka Tengah,2005,2025,Sumatera
+Provinsi Bangka Belitung,Kab. Belitung,2005,2025,Sumatera
+Provinsi Bangka Belitung,Kab. Belitung Timur,2005,2025,Sumatera
+Provinsi Bangka Belitung,Kota Pangkal Pinang,2005,2025,Sumatera
+Provinsi Bangka Belitung,Provinsi Bangka Belitung,2005,2025,Sumatera
+Provinsi Banten,Kab. Lebak,2005,2025,Jawa
+Provinsi Banten,Kab. Pandeglang,2005,2025,Jawa
+Provinsi Banten,Kab. Serang,2005,2025,Jawa
+Provinsi Banten,Kab. Tangerang,2005,2025,Jawa
+Provinsi Banten,Kota Cilegon,2005,2025,Jawa
+Provinsi Banten,Kota Serang,2009,2025,Jawa
+Provinsi Banten,Kota Tangerang,2005,2025,Jawa
+Provinsi Banten,Kota Tangerang Selatan,2010,2025,Jawa
+Provinsi Banten,Provinsi Banten,2005,2025,Jawa
+Provinsi Bengkulu,Kab. Bengkulu Selatan,2005,2025,Sumatera
+Provinsi Bengkulu,Kab. Bengkulu Tengah,2009,2025,Sumatera
+Provinsi Bengkulu,Kab. Bengkulu Utara,2006,2025,Sumatera
+Provinsi Bengkulu,Kab. Kaur,2005,2025,Sumatera
+Provinsi Bengkulu,Kab. Kepahiang,2005,2025,Sumatera
+Provinsi Bengkulu,Kab. Lebong,2006,2025,Sumatera
+Provinsi Bengkulu,Kab. Mukomuko,2005,2025,Sumatera
+Provinsi Bengkulu,Kab. Rejang Lebong,2005,2025,Sumatera
+Provinsi Bengkulu,Kab. Seluma,2006,2025,Sumatera
+Provinsi Bengkulu,Kota Bengkulu,2005,2025,Sumatera
+Provinsi Bengkulu,Provinsi Bengkulu,2005,2025,Sumatera
+Provinsi DI Yogyakarta,Kab. Bantul,2005,2025,Jawa
+Provinsi DI Yogyakarta,Kab. Gunung Kidul,2005,2025,Jawa
+Provinsi DI Yogyakarta,Kab. Kulon Progo,2005,2025,Jawa
+Provinsi DI Yogyakarta,Kab. Sleman,2005,2025,Jawa
+Provinsi DI Yogyakarta,Kota Yogyakarta,2005,2025,Jawa
+Provinsi DI Yogyakarta,Provinsi DI Yogyakarta,2005,2025,Jawa
+Provinsi DKI Jakarta,Provinsi DKI Jakarta,2005,2025,Jawa
+Provinsi Gorontalo,Kab. Boalemo,2005,2025,Sulawesi
+Provinsi Gorontalo,Kab. Bone Bolango,2005,2025,Sulawesi
+Provinsi Gorontalo,Kab. Gorontalo,2005,2025,Sulawesi
+Provinsi Gorontalo,Kab. Gorontalo Utara,2008,2025,Sulawesi
+Provinsi Gorontalo,Kab. Pohuwato,2005,2025,Sulawesi
+Provinsi Gorontalo,Kota Gorontalo,2005,2025,Sulawesi
+Provinsi Gorontalo,Provinsi Gorontalo,2005,2025,Sulawesi
+Provinsi Jambi,Kab. Batang Hari,2023,2025,Sumatera
+Provinsi Jambi,Kab. Batanghari,2005,2023,Sumatera
+Provinsi Jambi,Kab. Bungo,2005,2025,Sumatera
+Provinsi Jambi,Kab. Kerinci,2005,2025,Sumatera
+Provinsi Jambi,Kab. Merangin,2005,2025,Sumatera
+Provinsi Jambi,Kab. Muaro Jambi,2005,2025,Sumatera
+Provinsi Jambi,Kab. Sarolangun,2005,2025,Sumatera
+Provinsi Jambi,Kab. Tanjung Jabung Barat,2005,2025,Sumatera
+Provinsi Jambi,Kab. Tanjung Jabung Timur,2005,2025,Sumatera
+Provinsi Jambi,Kab. Tebo,2005,2025,Sumatera
+Provinsi Jambi,Kota Jambi,2005,2025,Sumatera
+Provinsi Jambi,Kota Sungai Penuh,2009,2025,Sumatera
+Provinsi Jambi,Provinsi Jambi,2005,2025,Sumatera
+Provinsi Jawa Barat,Kab. Bandung,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Bandung Barat,2008,2025,Jawa
+Provinsi Jawa Barat,Kab. Bekasi,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Bogor,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Ciamis,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Cianjur,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Cirebon,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Garut,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Indramayu,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Karawang,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Kuningan,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Majalengka,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Pangandaran,2014,2025,Jawa
+Provinsi Jawa Barat,Kab. Purwakarta,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Subang,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Sukabumi,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Sumedang,2005,2025,Jawa
+Provinsi Jawa Barat,Kab. Tasikmalaya,2005,2025,Jawa
+Provinsi Jawa Barat,Kota Bandung,2005,2025,Jawa
+Provinsi Jawa Barat,Kota Banjar,2005,2025,Jawa
+Provinsi Jawa Barat,Kota Bekasi,2005,2025,Jawa
+Provinsi Jawa Barat,Kota Bogor,2005,2025,Jawa
+Provinsi Jawa Barat,Kota Cimahi,2005,2025,Jawa
+Provinsi Jawa Barat,Kota Cirebon,2005,2025,Jawa
+Provinsi Jawa Barat,Kota Depok,2005,2025,Jawa
+Provinsi Jawa Barat,Kota Sukabumi,2005,2025,Jawa
+Provinsi Jawa Barat,Kota Tasikmalaya,2005,2025,Jawa
+Provinsi Jawa Barat,Provinsi Jawa Barat,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Banjarnegara,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Banyumas,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Batang,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Blora,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Boyolali,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Brebes,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Cilacap,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Demak,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Grobogan,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Jepara,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Karanganyar,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Kebumen,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Kendal,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Klaten,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Kudus,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Magelang,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Pati,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Pekalongan,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Pemalang,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Purbalingga,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Purworejo,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Rembang,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Semarang,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Sragen,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Sukoharjo,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Tegal,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Temanggung,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Wonogiri,2005,2025,Jawa
+Provinsi Jawa Tengah,Kab. Wonosobo,2005,2025,Jawa
+Provinsi Jawa Tengah,Kota Magelang,2005,2025,Jawa
+Provinsi Jawa Tengah,Kota Pekalongan,2005,2025,Jawa
+Provinsi Jawa Tengah,Kota Salatiga,2005,2025,Jawa
+Provinsi Jawa Tengah,Kota Semarang,2005,2025,Jawa
+Provinsi Jawa Tengah,Kota Surakarta,2005,2025,Jawa
+Provinsi Jawa Tengah,Kota Tegal,2005,2025,Jawa
+Provinsi Jawa Tengah,Provinsi Jawa Tengah,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Bangkalan,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Banyuwangi,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Blitar,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Bojonegoro,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Bondowoso,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Gresik,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Jember,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Jombang,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Kediri,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Lamongan,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Lumajang,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Madiun,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Magetan,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Malang,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Mojokerto,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Nganjuk,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Ngawi,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Pacitan,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Pamekasan,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Pasuruan,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Ponorogo,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Probolinggo,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Sampang,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Sidoarjo,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Situbondo,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Sumenep,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Trenggalek,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Tuban,2005,2025,Jawa
+Provinsi Jawa Timur,Kab. Tulungagung,2005,2025,Jawa
+Provinsi Jawa Timur,Kota Batu,2005,2025,Jawa
+Provinsi Jawa Timur,Kota Blitar,2005,2025,Jawa
+Provinsi Jawa Timur,Kota Kediri,2005,2025,Jawa
+Provinsi Jawa Timur,Kota Madiun,2005,2025,Jawa
+Provinsi Jawa Timur,Kota Malang,2005,2025,Jawa
+Provinsi Jawa Timur,Kota Mojokerto,2005,2025,Jawa
+Provinsi Jawa Timur,Kota Pasuruan,2005,2025,Jawa
+Provinsi Jawa Timur,Kota Probolinggo,2005,2025,Jawa
+Provinsi Jawa Timur,Kota Surabaya,2005,2025,Jawa
+Provinsi Jawa Timur,Provinsi Jawa Timur,2005,2025,Jawa
+Provinsi Kalimantan Barat,Kab. Bengkayang,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Kapuas Hulu,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Kayong Utara,2008,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Ketapang,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Kubu Raya,2009,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Landak,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Melawi,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Mempawah,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Sambas,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Sanggau,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Sekadau,2006,2025,Kalimantan
+Provinsi Kalimantan Barat,Kab. Sintang,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Kota Pontianak,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Kota Singkawang,2005,2025,Kalimantan
+Provinsi Kalimantan Barat,Provinsi Kalimantan Barat,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Balangan,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Banjar,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Barito Kuala,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Hulu Sungai Selatan,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Hulu Sungai Tengah,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Hulu Sungai Utara,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Kotabaru,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Tabalong,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Tanah Bumbu,2007,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Tanah Laut,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kab. Tapin,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kota Banjarbaru,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Kota Banjarmasin,2005,2025,Kalimantan
+Provinsi Kalimantan Selatan,Provinsi Kalimantan Selatan,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Barito Selatan,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Barito Timur,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Barito Utara,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Gunung Mas,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Kapuas,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Katingan,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Kotawaringin Barat,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Kotawaringin Timur,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Lamandau,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Murung Raya,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Pulang Pisau,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Seruyan,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kab. Sukamara,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Kota Palangkaraya,2005,2025,Kalimantan
+Provinsi Kalimantan Tengah,Provinsi Kalimantan Tengah,2005,2025,Kalimantan
+Provinsi Kalimantan Timur,Kab. Berau,2006,2025,Kalimantan
+Provinsi Kalimantan Timur,Kab. Kutai Barat,2005,2025,Kalimantan
+Provinsi Kalimantan Timur,Kab. Kutai Kartanegara,2005,2025,Kalimantan
+Provinsi Kalimantan Timur,Kab. Kutai Timur,2006,2025,Kalimantan
+Provinsi Kalimantan Timur,Kab. Mahakam Ulu,2014,2025,Kalimantan
+Provinsi Kalimantan Timur,Kab. Paser,2005,2025,Kalimantan
+Provinsi Kalimantan Timur,Kab. Penajam Paser Utara,2005,2025,Kalimantan
+Provinsi Kalimantan Timur,Kota Balikpapan,2005,2025,Kalimantan
+Provinsi Kalimantan Timur,Kota Bontang,2005,2025,Kalimantan
+Provinsi Kalimantan Timur,Kota Samarinda,2005,2025,Kalimantan
+Provinsi Kalimantan Timur,Provinsi Kalimantan Timur,2005,2025,Kalimantan
+Provinsi Kalimantan Utara,Kab. Bulungan,2005,2025,Kalimantan
+Provinsi Kalimantan Utara,Kab. Malinau,2005,2025,Kalimantan
+Provinsi Kalimantan Utara,Kab. Nunukan,2005,2025,Kalimantan
+Provinsi Kalimantan Utara,Kab. Tana Tidung,2009,2025,Kalimantan
+Provinsi Kalimantan Utara,Kota Tarakan,2006,2025,Kalimantan
+Provinsi Kalimantan Utara,Provinsi Kalimantan Utara,2014,2025,Kalimantan
+Provinsi Kepulauan Riau,Kab. Bintan,2005,2025,Sumatera
+Provinsi Kepulauan Riau,Kab. Karimun,2005,2025,Sumatera
+Provinsi Kepulauan Riau,Kab. Kepulauan Anambas,2009,2025,Sumatera
+Provinsi Kepulauan Riau,Kab. Lingga,2006,2025,Sumatera
+Provinsi Kepulauan Riau,Kab. Natuna,2005,2025,Sumatera
+Provinsi Kepulauan Riau,Kota Batam,2005,2025,Sumatera
+Provinsi Kepulauan Riau,Kota Tanjung Pinang,2005,2025,Sumatera
+Provinsi Kepulauan Riau,Provinsi Kepulauan Riau,2005,2025,Sumatera
+Provinsi Lampung,Kab. Lampung Barat,2005,2025,Sumatera
+Provinsi Lampung,Kab. Lampung Selatan,2005,2025,Sumatera
+Provinsi Lampung,Kab. Lampung Tengah,2005,2025,Sumatera
+Provinsi Lampung,Kab. Lampung Timur,2006,2025,Sumatera
+Provinsi Lampung,Kab. Lampung Utara,2005,2025,Sumatera
+Provinsi Lampung,Kab. Mesuji,2010,2025,Sumatera
+Provinsi Lampung,Kab. Pesawaran,2009,2025,Sumatera
+Provinsi Lampung,Kab. Pesisir Barat,2014,2025,Sumatera
+Provinsi Lampung,Kab. Pringsewu,2010,2025,Sumatera
+Provinsi Lampung,Kab. Tanggamus,2005,2025,Sumatera
+Provinsi Lampung,Kab. Tulang Bawang,2005,2025,Sumatera
+Provinsi Lampung,Kab. Tulang Bawang Barat,2010,2025,Sumatera
+Provinsi Lampung,Kab. Way Kanan,2005,2025,Sumatera
+Provinsi Lampung,Kota Bandar Lampung,2005,2025,Sumatera
+Provinsi Lampung,Kota Metro,2005,2025,Sumatera
+Provinsi Lampung,Provinsi Lampung,2005,2025,Sumatera
+Provinsi Maluku,Kab. Buru,2005,2025,Papua & Maluku
+Provinsi Maluku,Kab. Buru Selatan,2009,2025,Papua & Maluku
+Provinsi Maluku,Kab. Kepulauan Aru,2005,2025,Papua & Maluku
+Provinsi Maluku,Kab. Kepulauan Tanimbar,2005,2025,Papua & Maluku
+Provinsi Maluku,Kab. Maluku Barat Daya,2009,2025,Papua & Maluku
+Provinsi Maluku,Kab. Maluku Tengah,2005,2025,Papua & Maluku
+Provinsi Maluku,Kab. Maluku Tenggara,2005,2025,Papua & Maluku
+Provinsi Maluku,Kab. Seram Bagian Barat,2005,2025,Papua & Maluku
+Provinsi Maluku,Kab. Seram Bagian Timur,2005,2025,Papua & Maluku
+Provinsi Maluku,Kota Ambon,2005,2025,Papua & Maluku
+Provinsi Maluku,Kota Tual,2009,2025,Papua & Maluku
+Provinsi Maluku,Provinsi Maluku,2005,2025,Papua & Maluku
+Provinsi Maluku Utara,Kab. Halmahera Barat,2005,2025,Papua & Maluku
+Provinsi Maluku Utara,Kab. Halmahera Selatan,2005,2025,Papua & Maluku
+Provinsi Maluku Utara,Kab. Halmahera Tengah,2005,2025,Papua & Maluku
+Provinsi Maluku Utara,Kab. Halmahera Timur,2005,2025,Papua & Maluku
+Provinsi Maluku Utara,Kab. Halmahera Utara,2005,2025,Papua & Maluku
+Provinsi Maluku Utara,Kab. Kepulauan Sula,2006,2025,Papua & Maluku
+Provinsi Maluku Utara,Kab. Pulau Morotai,2010,2025,Papua & Maluku
+Provinsi Maluku Utara,Kab. Pulau Taliabu,2014,2025,Papua & Maluku
+Provinsi Maluku Utara,Kota Ternate,2005,2025,Papua & Maluku
+Provinsi Maluku Utara,Kota Tidore Kepulauan,2005,2025,Papua & Maluku
+Provinsi Maluku Utara,Provinsi Maluku Utara,2005,2025,Papua & Maluku
+Provinsi Nusa Tenggara Barat,Kab. Bima,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Barat,Kab. Dompu,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Barat,Kab. Lombok Barat,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Barat,Kab. Lombok Tengah,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Barat,Kab. Lombok Timur,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Barat,Kab. Lombok Utara,2009,2025,Bali & Nusra
+Provinsi Nusa Tenggara Barat,Kab. Sumbawa,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Barat,Kab. Sumbawa Barat,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Barat,Kota Bima,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Barat,Kota Mataram,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Barat,Provinsi Nusa Tenggara Barat,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Alor,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Belu,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Ende,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Flores Timur,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Kupang,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Lembata,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Malaka,2014,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Manggarai,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Manggarai Barat,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Manggarai Timur,2009,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Nagekeo,2008,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Ngada,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Rote Ndao,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Sabu Raijua,2010,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Sikka,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Sumba Barat,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Sumba Barat Daya,2008,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Sumba Tengah,2008,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Sumba Timur,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Timor Tengah Selatan,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kab. Timor Tengah Utara,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Kota Kupang,2005,2025,Bali & Nusra
+Provinsi Nusa Tenggara Timur,Provinsi Nusa Tenggara Timur,2005,2025,Bali & Nusra
+Provinsi Papua,Kab. Asmat,2005,2022,Papua & Maluku
+Provinsi Papua,Kab. Biak Numfor,2005,2025,Papua & Maluku
+Provinsi Papua,Kab. Boven Digoel,2005,2022,Papua & Maluku
+Provinsi Papua,Kab. Deiyai,2010,2022,Papua & Maluku
+Provinsi Papua,Kab. Dogiyai,2009,2022,Papua & Maluku
+Provinsi Papua,Kab. Intan Jaya,2010,2022,Papua & Maluku
+Provinsi Papua,Kab. Jayapura,2005,2025,Papua & Maluku
+Provinsi Papua,Kab. Jayawijaya,2005,2022,Papua & Maluku
+Provinsi Papua,Kab. Keerom,2005,2025,Papua & Maluku
+Provinsi Papua,Kab. Kepulauan Yapen,2005,2025,Papua & Maluku
+Provinsi Papua,Kab. Lanny Jaya,2009,2022,Papua & Maluku
+Provinsi Papua,Kab. Mamberamo Raya,2008,2025,Papua & Maluku
+Provinsi Papua,Kab. Mamberamo Tengah,2009,2022,Papua & Maluku
+Provinsi Papua,Kab. Mappi,2005,2022,Papua & Maluku
+Provinsi Papua,Kab. Merauke,2005,2022,Papua & Maluku
+Provinsi Papua,Kab. Mimika,2006,2022,Papua & Maluku
+Provinsi Papua,Kab. Nabire,2005,2022,Papua & Maluku
+Provinsi Papua,Kab. Nduga,2009,2022,Papua & Maluku
+Provinsi Papua,Kab. Paniai,2005,2022,Papua & Maluku
+Provinsi Papua,Kab. Pegunungan Bintang,2006,2022,Papua & Maluku
+Provinsi Papua,Kab. Puncak,2009,2022,Papua & Maluku
+Provinsi Papua,Kab. Puncak Jaya,2005,2022,Papua & Maluku
+Provinsi Papua,Kab. Sarmi,2006,2025,Papua & Maluku
+Provinsi Papua,Kab. Supiori,2005,2025,Papua & Maluku
+Provinsi Papua,Kab. Tolikara,2005,2022,Papua & Maluku
+Provinsi Papua,Kab. Waropen,2005,2025,Papua & Maluku
+Provinsi Papua,Kab. Yahukimo,2005,2022,Papua & Maluku
+Provinsi Papua,Kab. Yalimo,2009,2022,Papua & Maluku
+Provinsi Papua,Kota Jayapura,2005,2025,Papua & Maluku
+Provinsi Papua,Provinsi Papua,2005,2025,Papua & Maluku
+Provinsi Papua Barat,Kab. Fak Fak,2005,2025,Papua & Maluku
+Provinsi Papua Barat,Kab. Kaimana,2005,2025,Papua & Maluku
+Provinsi Papua Barat,Kab. Manokwari,2005,2025,Papua & Maluku
+Provinsi Papua Barat,Kab. Manokwari Selatan,2014,2025,Papua & Maluku
+Provinsi Papua Barat,Kab. Maybrat,2010,2022,Papua & Maluku
+Provinsi Papua Barat,Kab. Pegunungan Arfak,2014,2025,Papua & Maluku
+Provinsi Papua Barat,Kab. Raja Ampat,2005,2022,Papua & Maluku
+Provinsi Papua Barat,Kab. Sorong,2005,2022,Papua & Maluku
+Provinsi Papua Barat,Kab. Sorong Selatan,2005,2022,Papua & Maluku
+Provinsi Papua Barat,Kab. Tambrauw,2010,2022,Papua & Maluku
+Provinsi Papua Barat,Kab. Teluk Bintuni,2006,2025,Papua & Maluku
+Provinsi Papua Barat,Kab. Teluk Wondama,2005,2025,Papua & Maluku
+Provinsi Papua Barat,Kota Sorong,2005,2022,Papua & Maluku
+Provinsi Papua Barat,Provinsi Papua Barat,2005,2025,Papua & Maluku
+Provinsi Papua Barat Daya,Kab. Maybrat,2023,2025,Papua & Maluku
+Provinsi Papua Barat Daya,Kab. Raja Ampat,2023,2025,Papua & Maluku
+Provinsi Papua Barat Daya,Kab. Sorong,2023,2025,Papua & Maluku
+Provinsi Papua Barat Daya,Kab. Sorong Selatan,2023,2025,Papua & Maluku
+Provinsi Papua Barat Daya,Kab. Tambrauw,2023,2025,Papua & Maluku
+Provinsi Papua Barat Daya,Kota Sorong,2023,2025,Papua & Maluku
+Provinsi Papua Barat Daya,Provinsi Papua Barat Daya,2023,2025,Papua & Maluku
+Provinsi Papua Pegunungan,Kab. Jayawijaya,2023,2025,Papua & Maluku
+Provinsi Papua Pegunungan,Kab. Lanny Jaya,2023,2025,Papua & Maluku
+Provinsi Papua Pegunungan,Kab. Mamberamo Tengah,2023,2025,Papua & Maluku
+Provinsi Papua Pegunungan,Kab. Nduga,2023,2025,Papua & Maluku
+Provinsi Papua Pegunungan,Kab. Pegunungan Bintang,2023,2025,Papua & Maluku
+Provinsi Papua Pegunungan,Kab. Tolikara,2023,2025,Papua & Maluku
+Provinsi Papua Pegunungan,Kab. Yahukimo,2023,2025,Papua & Maluku
+Provinsi Papua Pegunungan,Kab. Yalimo,2023,2025,Papua & Maluku
+Provinsi Papua Pegunungan,Provinsi Papua Pegunungan,2023,2025,Papua & Maluku
+Provinsi Papua Selatan,Kab. Asmat,2023,2025,Papua & Maluku
+Provinsi Papua Selatan,Kab. Boven Digoel,2023,2025,Papua & Maluku
+Provinsi Papua Selatan,Kab. Mappi,2023,2025,Papua & Maluku
+Provinsi Papua Selatan,Kab. Merauke,2023,2025,Papua & Maluku
+Provinsi Papua Selatan,Provinsi Papua Selatan,2023,2025,Papua & Maluku
+Provinsi Papua Tengah,Kab. Deiyai,2023,2025,Papua & Maluku
+Provinsi Papua Tengah,Kab. Dogiyai,2023,2025,Papua & Maluku
+Provinsi Papua Tengah,Kab. Intan Jaya,2023,2025,Papua & Maluku
+Provinsi Papua Tengah,Kab. Mimika,2023,2025,Papua & Maluku
+Provinsi Papua Tengah,Kab. Nabire,2023,2025,Papua & Maluku
+Provinsi Papua Tengah,Kab. Paniai,2023,2025,Papua & Maluku
+Provinsi Papua Tengah,Kab. Puncak,2023,2025,Papua & Maluku
+Provinsi Papua Tengah,Kab. Puncak Jaya,2023,2025,Papua & Maluku
+Provinsi Papua Tengah,Provinsi Papua Tengah,2023,2025,Papua & Maluku
+Provinsi Riau,Kab. Bengkalis,2005,2025,Sumatera
+Provinsi Riau,Kab. Indragiri Hilir,2005,2025,Sumatera
+Provinsi Riau,Kab. Indragiri Hulu,2005,2025,Sumatera
+Provinsi Riau,Kab. Kampar,2005,2025,Sumatera
+Provinsi Riau,Kab. Kepulauan Meranti,2010,2025,Sumatera
+Provinsi Riau,Kab. Kuantan Singingi,2005,2025,Sumatera
+Provinsi Riau,Kab. Pelalawan,2005,2025,Sumatera
+Provinsi Riau,Kab. Rokan Hilir,2005,2025,Sumatera
+Provinsi Riau,Kab. Rokan Hulu,2005,2025,Sumatera
+Provinsi Riau,Kab. Siak,2005,2025,Sumatera
+Provinsi Riau,Kota Dumai,2005,2025,Sumatera
+Provinsi Riau,Kota Pekanbaru,2005,2025,Sumatera
+Provinsi Riau,Provinsi Riau,2005,2025,Sumatera
+Provinsi Sulawesi Barat,Kab. Majene,2005,2025,Sulawesi
+Provinsi Sulawesi Barat,Kab. Mamasa,2005,2025,Sulawesi
+Provinsi Sulawesi Barat,Kab. Mamuju,2005,2025,Sulawesi
+Provinsi Sulawesi Barat,Kab. Mamuju Tengah,2014,2025,Sulawesi
+Provinsi Sulawesi Barat,Kab. Pasangkayu,2005,2025,Sulawesi
+Provinsi Sulawesi Barat,Kab. Polewali Mandar,2005,2025,Sulawesi
+Provinsi Sulawesi Barat,Provinsi Sulawesi Barat,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Bantaeng,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Barru,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Bone,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Bulukumba,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Enrekang,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Gowa,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Jeneponto,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Kepulauan Selayar,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Luwu,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Luwu Timur,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Luwu Utara,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Maros,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Pangkajene Kepulauan,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Pinrang,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Sidenreng Rappang,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Sinjai,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Soppeng,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Takalar,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Tana Toraja,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Toraja Utara,2009,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kab. Wajo,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kota Makassar,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kota Palopo,2005,2025,Sulawesi
+Provinsi Sulawesi Selatan,Kota Pare-Pare,2005,2009,Sulawesi
+Provinsi Sulawesi Selatan,Kota Pare-pare,2007,2025,Sulawesi
+Provinsi Sulawesi Selatan,Provinsi Sulawesi Selatan,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Banggai,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Banggai Kepulauan,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Banggai Laut,2014,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Buol,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Donggala,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Morowali,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Morowali Utara,2014,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Parigi Moutong,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Poso,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Sigi,2009,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Tojo Una Una,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Toli-Toli,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Kab. Toli-toli,2007,2007,Sulawesi
+Provinsi Sulawesi Tengah,Kota Palu,2005,2025,Sulawesi
+Provinsi Sulawesi Tengah,Provinsi Sulawesi Tengah,2005,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Bombana,2005,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Buton,2005,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Buton Selatan,2015,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Buton Tengah,2015,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Buton Utara,2008,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Kolaka,2005,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Kolaka Timur,2014,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Kolaka Utara,2005,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Konawe,2005,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Konawe Kepulauan,2014,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Konawe Selatan,2005,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Konawe Utara,2008,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Muna,2005,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Muna Barat,2015,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kab. Wakatobi,2007,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kota Bau-Bau,2005,2009,Sulawesi
+Provinsi Sulawesi Tenggara,Kota Bau-bau,2007,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Kota Kendari,2005,2025,Sulawesi
+Provinsi Sulawesi Tenggara,Provinsi Sulawesi Tenggara,2005,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Bolaang Mongondow,2005,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Bolaang Mongondow Selatan,2009,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Bolaang Mongondow Timur,2009,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Bolaang Mongondow Utara,2008,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Kep. Siau Tagulandang Biaro,2008,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Kepulauan Sangihe,2023,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Kepulauan Talaud,2005,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Minahasa,2005,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Minahasa Selatan,2005,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Minahasa Tenggara,2008,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Minahasa Utara,2006,2025,Sulawesi
+Provinsi Sulawesi Utara,Kab. Sangihe,2005,2023,Sulawesi
+Provinsi Sulawesi Utara,Kota Bitung,2005,2025,Sulawesi
+Provinsi Sulawesi Utara,Kota Kotamobagu,2008,2025,Sulawesi
+Provinsi Sulawesi Utara,Kota Manado,2005,2025,Sulawesi
+Provinsi Sulawesi Utara,Kota Tomohon,2005,2025,Sulawesi
+Provinsi Sulawesi Utara,Provinsi Sulawesi Utara,2005,2025,Sulawesi
+Provinsi Sumatera Barat,Kab. Agam,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Dharmasraya,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Kepulauan Mentawai,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Lima Puluh Kota,2024,2024,Sumatera
+Provinsi Sumatera Barat,Kab. Limapuluh Kota,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Padang Pariaman,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Pasaman,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Pasaman Barat,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Pesisir Selatan,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Sijunjung,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Solok,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Solok Selatan,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kab. Tanah Datar,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kota Bukit Tinggi,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kota Padang,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kota Padang Panjang,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kota Pariaman,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kota Payakumbuh,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kota Sawahlunto,2005,2025,Sumatera
+Provinsi Sumatera Barat,Kota Solok,2005,2025,Sumatera
+Provinsi Sumatera Barat,Provinsi Sumatera Barat,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Banyuasin,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Empat Lawang,2008,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Lahat,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Muara Enim,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Musi Banyuasin,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Musi Rawas,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Musi Rawas Utara,2014,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. OKU Selatan,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. OKU Timur,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Ogan Ilir,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Ogan Komering Ilir,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Ogan Komering Ulu,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kab. Penukal Abab Lematang Ilir,2014,2025,Sumatera
+Provinsi Sumatera Selatan,Kota Lubuk Linggau,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kota Pagar Alam,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kota Palembang,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Kota Prabumulih,2005,2025,Sumatera
+Provinsi Sumatera Selatan,Provinsi Sumatera Selatan,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Asahan,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Batu Bara,2008,2025,sUMATERA
+Provinsi Sumatera Utara,Kab. Dairi,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Deli Serdang,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Humbang Hasundutan,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Karo,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Labuhanbatu,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Labuhanbatu Selatan,2009,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Labuhanbatu Utara,2009,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Langkat,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Mandailing Natal,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Nias,2006,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Nias Barat,2010,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Nias Selatan,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Nias Utara,2010,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Padang Lawas,2009,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Padang Lawas Utara,2009,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Pakpak Bharat,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Samosir,2007,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Serdang Bedagai,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Simalungun,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Tapanuli Selatan,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Tapanuli Tengah,2006,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Tapanuli Utara,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Toba,2023,2025,Sumatera
+Provinsi Sumatera Utara,Kab. Toba Samosir,2005,2023,Sumatera
+Provinsi Sumatera Utara,Kota Binjai,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kota Gunungsitoli,2010,2025,Sumatera
+Provinsi Sumatera Utara,Kota Medan,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kota Padang Sidempuan,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kota Pematang Siantar,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kota Sibolga,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kota Tanjung Balai,2005,2025,Sumatera
+Provinsi Sumatera Utara,Kota Tebing Tinggi,2005,2025,Sumatera
+Provinsi Sumatera Utara,Provinsi Sumatera Utara,2005,2025,Sumatera

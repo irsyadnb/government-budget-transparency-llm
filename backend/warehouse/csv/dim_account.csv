@@ -1,0 +1,35 @@
+level1,level2a,level3a,account_key,label_short,account_depth
+5. Belanja,52. Belanja Barang Jasa,512. Belanja Barang dan Jasa,512. Belanja Barang dan Jasa,Belanja Barang dan Jasa,3
+5. Belanja,53. Belanja Modal,520. Belanja Modal,520. Belanja Modal,Belanja Modal,3
+5. Belanja,51. Belanja Pegawai,511. Belanja Pegawai,511. Belanja Pegawai,Belanja Pegawai,3
+5. Belanja,54. Belanja Lainnya,541. Belanja Bagi Hasil,541. Belanja Bagi Hasil,Belanja Bagi Hasil,3
+5. Belanja,54. Belanja Lainnya,542. Belanja Bantuan Keuangan,542. Belanja Bantuan Keuangan,Belanja Bantuan Keuangan,3
+5. Belanja,54. Belanja Lainnya,516. Belanja Bantuan Sosial,516. Belanja Bantuan Sosial,Belanja Bantuan Sosial,3
+5. Belanja,54. Belanja Lainnya,515. Belanja Hibah,515. Belanja Hibah,Belanja Hibah,3
+5. Belanja,54. Belanja Lainnya,531. Belanja Tidak Terduga,531. Belanja Tidak Terduga,Belanja Tidak Terduga,3
+6. Pembiayaan,61. SiLPA TA Sebelumnya,611. Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya,611. Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya,Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya,3
+6. Pembiayaan,64. Penyertaan Modal,622. Penyertaan Modal Daerah,622. Penyertaan Modal Daerah,Penyertaan Modal Daerah,3
+4. Pendapatan,42. TKDD,421. Pendapatan Transfer Pemerintah Pusat,421. Pendapatan Transfer Pemerintah Pusat,Pendapatan Transfer Pemerintah Pusat,3
+4. Pendapatan,43. Pendapatan Lainnya,422. Pendapatan Transfer Antar Daerah,422. Pendapatan Transfer Antar Daerah,Pendapatan Transfer Antar Daerah,3
+4. Pendapatan,43. Pendapatan Lainnya,431. Pendapatan Hibah,431. Pendapatan Hibah,Pendapatan Hibah,3
+4. Pendapatan,41. PAD,413. Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan,413. Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan,Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan,3
+4. Pendapatan,41. PAD,414. Lain-Lain PAD yang Sah,414. Lain-Lain PAD yang Sah,Lain-Lain PAD yang Sah,3
+4. Pendapatan,41. PAD,411. Pajak Daerah,411. Pajak Daerah,Pajak Daerah,3
+4. Pendapatan,41. PAD,412. Retribusi Daerah,412. Retribusi Daerah,Retribusi Daerah,3
+5. Belanja,54. Belanja Lainnya,514. Belanja Subsidi,514. Belanja Subsidi,Belanja Subsidi,3
+6. Pembiayaan,65. Pembayaran Pokok Utang,623. Pembayaran Cicilan Pokok Utang yang Jatuh Tempo,623. Pembayaran Cicilan Pokok Utang yang Jatuh Tempo,Pembayaran Cicilan Pokok Utang yang Jatuh Tempo,3
+6. Pembiayaan,63. Penerimaan Pembiayaan Lainnya,615. Penerimaan Kembali Pemberian Pinjaman Daerah,615. Penerimaan Kembali Pemberian Pinjaman Daerah,Penerimaan Kembali Pemberian Pinjaman Daerah,3
+4. Pendapatan,43. Pendapatan Lainnya,433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan,433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan,Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan,3
+5. Belanja,54. Belanja Lainnya,513. Belanja Bunga,513. Belanja Bunga,Belanja Bunga,3
+6. Pembiayaan,66. Pengeluaran Pembiayaan Lainnya,625. Pengeluaran Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan,625. Pengeluaran Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan,Pengeluaran Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan,3
+6. Pembiayaan,66. Pengeluaran Pembiayaan Lainnya,624. Pemberian Pinjaman Daerah,624. Pemberian Pinjaman Daerah,Pemberian Pinjaman Daerah,3
+6. Pembiayaan,63. Penerimaan Pembiayaan Lainnya,612. Pencairan Dana Cadangan,612. Pencairan Dana Cadangan,Pencairan Dana Cadangan,3
+6. Pembiayaan,62. Penerimaan Pinjaman Daerah,614. Penerimaan Pinjaman Daerah,614. Penerimaan Pinjaman Daerah,Penerimaan Pinjaman Daerah,3
+6. Pembiayaan,63. Penerimaan Pembiayaan Lainnya,613. Penjualan Kekayaan Daerah yang Dipisahkan,613. Penjualan Kekayaan Daerah yang Dipisahkan,Penjualan Kekayaan Daerah yang Dipisahkan,3
+6. Pembiayaan,66. Pengeluaran Pembiayaan Lainnya,621. Pembentukan Dana Cadangan,621. Pembentukan Dana Cadangan,Pembentukan Dana Cadangan,3
+4. Pendapatan,43. Pendapatan Lainnya,432. Dana Darurat,432. Dana Darurat,Dana Darurat,3
+6. Pembiayaan,63. Penerimaan Pembiayaan Lainnya,616. Penerimaan Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan,616. Penerimaan Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan,Penerimaan Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan,3
+5. Belanja,54. Belanja Lainnya,519. Belanja Lainnya,519. Belanja Lainnya,Belanja Lainnya,3
+6. Pembiayaan,61. SILPA TA Sebelumnya,611. Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya,611. Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya,Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya,3
+6. Pembiayaan,66. Pengeluaran Pembiayaan Lainnya,625. Pengeluaran Pembiayaan Lainnya sesuai dengan Ketentuan Peraturan Perundang-Undangan,625. Pengeluaran Pembiayaan Lainnya sesuai dengan Ketentuan Peraturan Perundang-Undangan,Pengeluaran Pembiayaan Lainnya sesuai dengan Ketentuan Peraturan Perundang-Undangan,3
+6. Pembiayaan,66. Pengeluaran Pembiayaan Lainnya,627. Pembayaran Pembiayaan Utang Daerah,627. Pembayaran Pembiayaan Utang Daerah,Pembayaran Pembiayaan Utang Daerah,3
