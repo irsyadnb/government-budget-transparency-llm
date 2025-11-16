@@ -1,0 +1,46 @@
+{
+  "query_original": "tolong bandingkan rata-rata kumpulan pajak daerah di seluruh provinsi di sumatera tanpa aceh",
+  "query_normalized": "Bandingkan rata-rata pajak daerah di seluruh provinsi di Sumatera, kecuali Aceh.",
+  "feasible": true,
+  "reason_if_rejected": "",
+  "time": null,
+  "measures": [
+    {
+      "name": "Pajak Daerah",
+      "measure_type": "pendapatan",
+      "account_hints": [
+        "pajak daerah"
+      ]
+    }
+  ],
+  "regions": {
+    "level": "provinsi",
+    "include_pulau": [
+      "Sumatera"
+    ],
+    "include_provinsi": [],
+    "include_namapemda": [],
+    "exclude_provinsi": [
+      "Provinsi Aceh"
+    ]
+  },
+  "operations": [
+    "compare_groups",
+    "total"
+  ],
+  "top_n": null,
+  "constraints": {
+    "jenis": null,
+    "region_level": "provinsi"
+  },
+  "visualization_hint": {
+    "preferred": [
+      "bar",
+      "line"
+    ],
+    "comment": "Rata-rata membutuhkan agregasi, visualisasi batang atau garis cocok untuk perbandingan."
+  },
+  "notes_for_sql_planner": "Perlu menghitung rata-rata 'pajak daerah' untuk setiap provinsi di Sumatera, mengecualikan Aceh. Periode waktu tidak disebutkan, diasumsikan menggunakan data terbaru atau rentang default sistem.",
+  "retrieval_embedding_text": "pajak daerah",
+  "retrieval_hint": "measures: pajak daerah"
+}

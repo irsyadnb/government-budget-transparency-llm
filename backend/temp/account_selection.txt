@@ -1,0 +1,29 @@
+{
+  "query_original": "tolong bandingkan rata-rata kumpulan pajak daerah di seluruh provinsi di sumatera tanpa aceh",
+  "query_normalized": "Bandingkan rata-rata pajak daerah di seluruh provinsi di Sumatera, kecuali Aceh.",
+  "selection_strategy": "strict",
+  "selected_accounts": [
+    {
+      "base_id": "APBD:2025:4.41.411",
+      "kode_unik": "4.41.411",
+      "kategori": "Pendapatan",
+      "level": "3",
+      "versi": "2025",
+      "jalur": "4 Pendapatan › 41 PAD",
+      "nilai_di_basis_data": "4.41.411",
+      "role": "primary",
+      "reason": "Akun 'Pajak Daerah' (4.41.411) adalah akun yang paling spesifik dan langsung merepresentasikan 'pajak daerah' yang diminta dalam intent. Akun ini akan digunakan untuk menghitung rata-rata per provinsi."
+    }
+  ],
+  "notes_for_sql_planner": "Perlu menghitung rata-rata 'Pajak Daerah' (4.41.411) untuk setiap provinsi di Sumatera, dengan mengecualikan Provinsi Aceh. Periode waktu tidak disebutkan, diasumsikan menggunakan data terbaru atau rentang default sistem.",
+  "all_candidate_base_ids": [
+    "APBD:2025:4.41.411",
+    "APBD:2025:4.41",
+    "APBD:2025:4.43.422",
+    "APBD:2025:4.41.412",
+    "APBD:2025:4",
+    "APBD:2025:4.41.414",
+    "APBD:2025:4.42.421",
+    "APBD:2025:4.43.433"
+  ]
+}
