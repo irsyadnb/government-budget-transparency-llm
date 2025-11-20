@@ -125,3 +125,5 @@ def execute(con,query):
     except duckdb.CatalogException:
         print(f"(tabel {table_name} tidak ditemukan)")
     print("")
+
+    return rows
