@@ -113,7 +113,7 @@ def validate_read_only_select(raw_sql: str) -> str:
 
 def execute(con,queries):
 
-    result = ["" for i in range(len(queries))]
+    result = {}
 
     for i in range(len(queries)):
         safe_query = validate_read_only_select(queries[i])
@@ -125,9 +125,9 @@ def execute(con,queries):
             print("Kolom:", ", ".join(cols))
             for r in rows:
                 print(r)
-            result[i] = rows
+            result[str(i)] = {"rows":rows,"cols":cols}
         except duckdb.CatalogException:
-            print(f"(tabel {table_name} tidak ditemukan)")
+            print(f"(tabel tidak ditemukan)")
         print("")
 
     return result

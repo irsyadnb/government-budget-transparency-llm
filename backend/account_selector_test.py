@@ -39,6 +39,7 @@ from rag.account_selector import AccountSelector
 from warehouse.sql_planner import SQLPlanner
 from warehouse.sql_executor import execute
 from warehouse.test_apbd_duckdb import resolve_db_path
+from warehouse.sql_evaluator import SQLEvaluator
 
 import duckdb
 
@@ -180,7 +181,16 @@ def run_full_test(query: str, top_k_retrieval: int = 8) -> None:
     print("=== LANGKAH 5: EKSEKUSI KUERI SQL ===")
     project_root, duckdb_path = resolve_db_path()
     con = duckdb.connect(str(duckdb_path))
-    execute(con,query.get('sql_queries'))
+    execution_results = execute(con,query.get('sql_queries'))
+    print(execution_results)
+
+    # 6) SQL Evaluator
+    print("=== LANGKAH 6: EVALUASI KUERI SQL ===")
+    evaluator = SQLEvaluator()
+    evaluation = evaluator.evaluate_query(selection,query,execution_results)
+    print(evaluation)
+    evaluation_path = temp_dir / "query_evaluation.txt"
+    _save_text(query_path, json.dumps(query, ensure_ascii=False, indent=2))
 
 def main():
     ap = argparse.ArgumentParser(

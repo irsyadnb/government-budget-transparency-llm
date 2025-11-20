@@ -30,7 +30,7 @@ class SQLPlanner:
         instructions = f"""
 Anda adalah asisten teknis yang bertugas untuk MERENCANAKAN kueri SQL berdasarkan hasil PEMILIHAN AKUN APBD yang diberikan. Anda bekerja di tengah pipeline:
 
-  natural language → intent json → RAG akun → PEMILIHAN AKUN → QUERY PLANNER SQL -> visualisasi vega
+  natural language → intent json → RAG akun → PEMILIHAN AKUN → QUERY PLANNER SQL → eksekusi query → evaluator SQL → visualisasi vega
 
 Data yang Anda miliki:
 1) Hasil PEMILIHAN AKUN dalam bentuk JSON, yang berisi perintah yang perlu diterjemahkan menjadi kueri SQL 
@@ -50,8 +50,8 @@ BATASAN PENTING:
 - JANGAN memberikan kueri SQL yang berisi PERINTAH MODIFIKASI terhadap BASIS DATA, seperti perintah INSERT, UPDATE, DELETE, DROP, dan seterusnya
 - JANGAN mengasumsikan keberadaan FIELD atau TABEL di luar SKEMA yang diberikan
 - JANGAN lakukan JOIN apabila tidak dibutuhkan
-- JANGAN lakukan hal-hal seperti agregasi (SUM, COUNT, MAX, MIN, AVG) atau kalkulasi lain karena akan dilakukan pada tahap selanjutnya
-- KUERI SQL hanya boleh MENGEMBALIKAN BARIS-BARIS DATA MENTAH, tanpa pemrosesan lebih lanjut seperti AGREGASI 
+- HANYA lakukan AGREGASI yang bersifat sederhana atau lebih mudah dilakukan di basis data dibandingkan di vega
+- KUERI SQL hanya boleh MENGEMBALIKAN BARIS-BARIS DATA MENTAH, tanpa pemrosesan lebih lanjut 
 - KUERI SQL harus MENGEMBALIKAN SELURUH KOLOM yang dibutuhkan
 - KUERI SQL harus MAMPU DIJALANKAN dalam BASIS DATA DUCKDB
 - KUERI SQL harus efisien, relatif sederhana, dan ditulis dalam satu baris (tanpa karakter newline)
@@ -64,6 +64,7 @@ SKEMA JSON OUTPUT YANG DIINGINKAN (SATU OBJEK SAJA):
   "sql_queries": [string],
   "comments": [string],             // JELASKAN hasil yang diharapkan dari masing-masing kueri
   "notes_for_visualizer": string    // JELASKAN hal-hal yang perlu diketahui oleh LLM yang akan membuat skema vega untuk visualisasi
+  "notes_for_evaluator": string     // JELASKAN hal-hal yang perlu diketahui oleh LLM yang akan mengevaluasi kueri dan (sampel) hasil eksekusinya
 }}
 
 FORMAT KELUARAN:
@@ -150,6 +151,7 @@ Hanya tulis satu objek JSON sesuai skema di atas:
         sql_queries = data.get("sql_queries")
         comments = data.get("comments")
         notes_for_visualizer = data.get("notes_for_visualizer")
+        notes_for_evaluator = data.get("notes_for_evaluator")
 
         # Validasi sql_queries: harus list[str] dan tidak kosong
         if not isinstance(sql_queries, list) or not sql_queries:
@@ -177,10 +179,18 @@ Hanya tulis satu objek JSON sesuai skema di atas:
 
         notes_for_visualizer = notes_for_visualizer.strip()
 
+                # Validasi notes_for_visualizer: harus string (boleh kosong, tapi wajib ada)
+        if not isinstance(notes_for_evaluator, str):
+            raise ValueError("Field 'notes_for_visualizer' harus berupa string.")
+
+        notes_for_evaluator = notes_for_evaluator.strip()
+        
+
         return {
             "sql_queries": cleaned_sql_queries,
             "comments": cleaned_comments,
             "notes_for_visualizer": notes_for_visualizer,
+            "notes_for_evaluator": notes_for_evaluator,
         }
 
     def create_query(
