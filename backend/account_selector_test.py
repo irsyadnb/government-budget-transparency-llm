@@ -36,7 +36,11 @@ from typing import Any, Dict, List
 from intent_normalizer import IntentNormalizer
 from rag.account_retriever import retrieve_accounts
 from rag.account_selector import AccountSelector
+from warehouse.sql_planner import SQLPlanner
+from warehouse.sql_executor import execute
+from warehouse.test_apbd_duckdb import resolve_db_path
 
+import duckdb
 
 # -----------------------------
 # Utilitas penyimpanan ke file
@@ -158,6 +162,25 @@ def run_full_test(query: str, top_k_retrieval: int = 8) -> None:
     print(f"[FILE] Hasil pemilihan akun disimpan ke: {selection_path}")
     print()
 
+     # 4) SQL Planner (LLM perancang SQL)
+    print("=== LANGKAH 4: PERANCANGAN KUERI SQL (SQL PLANNER) ===")
+    planner = SQLPlanner()
+    query = planner.create_query(selection)
+
+    print(f"query : {query.get('sql_query')}")
+    print()
+
+    # Simpan query ke file
+    query_path = temp_dir / "sql_query.txt"
+    _save_text(query_path, json.dumps(query, ensure_ascii=False, indent=2))
+    print(f"[FILE] Hasil pemilihan akun disimpan ke: {query_path}")
+    print()
+
+    # 5) SQL Executor
+    print("=== LANGKAH 5: EKSEKUSI KUERI SQL ===")
+    project_root, duckdb_path = resolve_db_path()
+    con = duckdb.connect(str(duckdb_path))
+    execute(con,query.get('sql_query'))
 
 def main():
     ap = argparse.ArgumentParser(
