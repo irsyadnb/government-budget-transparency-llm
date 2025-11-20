@@ -111,19 +111,23 @@ def validate_read_only_select(raw_sql: str) -> str:
 
     return normalized_sql
 
-def execute(con,query):
+def execute(con,queries):
 
-    safe_query = validate_read_only_select(query)
+    result = ["" for i in range(len(queries))]
 
-    try:
-        rows = con.execute(safe_query).fetchall()
-        print(safe_query)
-        cols = [d[0] for d in con.description]
-        print("Kolom:", ", ".join(cols))
-        for r in rows:
-            print(r)
-    except duckdb.CatalogException:
-        print(f"(tabel {table_name} tidak ditemukan)")
-    print("")
+    for i in range(len(queries)):
+        safe_query = validate_read_only_select(queries[i])
 
-    return rows
+        try:
+            rows = con.execute(safe_query).fetchall()
+            print(safe_query)
+            cols = [d[0] for d in con.description]
+            print("Kolom:", ", ".join(cols))
+            for r in rows:
+                print(r)
+            result[i] = rows
+        except duckdb.CatalogException:
+            print(f"(tabel {table_name} tidak ditemukan)")
+        print("")
+
+    return result

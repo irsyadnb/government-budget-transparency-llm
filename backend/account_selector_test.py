@@ -167,7 +167,7 @@ def run_full_test(query: str, top_k_retrieval: int = 8) -> None:
     planner = SQLPlanner()
     query = planner.create_query(selection)
 
-    print(f"query : {query.get('sql_query')}")
+    print(f"results : {query}")
     print()
 
     # Simpan query ke file
@@ -180,7 +180,7 @@ def run_full_test(query: str, top_k_retrieval: int = 8) -> None:
     print("=== LANGKAH 5: EKSEKUSI KUERI SQL ===")
     project_root, duckdb_path = resolve_db_path()
     con = duckdb.connect(str(duckdb_path))
-    execute(con,query.get('sql_query'))
+    execute(con,query.get('sql_queries'))
 
 def main():
     ap = argparse.ArgumentParser(

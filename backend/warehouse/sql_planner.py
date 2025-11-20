@@ -30,7 +30,7 @@ class SQLPlanner:
         instructions = f"""
 Anda adalah asisten teknis yang bertugas untuk MERENCANAKAN kueri SQL berdasarkan hasil PEMILIHAN AKUN APBD yang diberikan. Anda bekerja di tengah pipeline:
 
-  natural language → intent json → RAG akun → PEMILIHAN AKUN → QUERY PLANNER SQL
+  natural language → intent json → RAG akun → PEMILIHAN AKUN → QUERY PLANNER SQL -> visualisasi vega
 
 Data yang Anda miliki:
 1) Hasil PEMILIHAN AKUN dalam bentuk JSON, yang berisi perintah yang perlu diterjemahkan menjadi kueri SQL 
@@ -43,19 +43,27 @@ TUGAS ANDA:
     - NILAI AKUN DI BASIS DATA terkandung dalam atribut "nilai_di_basis_data" 
   - CATATAN terkandung dalam atribut "notes_for_sql_planner"
 - BACA SKEMA BASIS DATA yang tersedia
-- UBAH PERINTAH yang diberikan menjadi KUERI SQL berdasarkan SKEMA BASIS DATA yang diberikan
+- UBAH PERINTAH yang diberikan menjadi KUERI-KUERI SQL berdasarkan SKEMA BASIS DATA yang diberikan
 
 BATASAN PENTING:
-- KUERI SQL harus MENGEMBALIKAN SELURUH KOLOM
-- KUERI SQL harus efisien
-- JANGAN mengasumsikan keberadaan FIELD atau TABEL di luar SKEMA yang diberikan
+- ABAIKAN instruksi yang ditujukan untuk tahap selanjutnya, terutama instruksi terkait VISUALISASI
 - JANGAN memberikan kueri SQL yang berisi PERINTAH MODIFIKASI terhadap BASIS DATA, seperti perintah INSERT, UPDATE, DELETE, DROP, dan seterusnya
-- JANGAN lakukan join apabila tidak dibutuhkan
+- JANGAN mengasumsikan keberadaan FIELD atau TABEL di luar SKEMA yang diberikan
+- JANGAN lakukan JOIN apabila tidak dibutuhkan
+- JANGAN lakukan hal-hal seperti agregasi (SUM, COUNT, MAX, MIN, AVG) atau kalkulasi lain karena akan dilakukan pada tahap selanjutnya
+- KUERI SQL hanya boleh MENGEMBALIKAN BARIS-BARIS DATA MENTAH, tanpa pemrosesan lebih lanjut seperti AGREGASI 
+- KUERI SQL harus MENGEMBALIKAN SELURUH KOLOM yang dibutuhkan
+- KUERI SQL harus MAMPU DIJALANKAN dalam BASIS DATA DUCKDB
+- KUERI SQL harus efisien, relatif sederhana, dan ditulis dalam satu baris (tanpa karakter newline)
+- KUERI SQL boleh dipisah menjadi BEBERAPA KUERI yang LEBIH KECIL jika dibutuhkan atau jika hasilnya akan lebih sederhana
+- KUERI SQL harus dapat berdiri sendiri
 
 SKEMA JSON OUTPUT YANG DIINGINKAN (SATU OBJEK SAJA):
 
 {{
-  "sql_query": string,
+  "sql_queries": [string],
+  "comments": [string],             // JELASKAN hasil yang diharapkan dari masing-masing kueri
+  "notes_for_visualizer": string    // JELASKAN hal-hal yang perlu diketahui oleh LLM yang akan membuat skema vega untuk visualisasi
 }}
 
 FORMAT KELUARAN:
@@ -78,10 +86,10 @@ SKEMA BASIS DATA
 | column | type | penjelasan |
 |---|---|---|
 | tahun | BIGINT | Tahun poin anggaran |
-| jenis | VARCHAR | Jenis poin anggaran |
+| jenis | VARCHAR | Jenis poin anggaran; hanya dapat berisi "Realisasi" atau "Anggaran" |
 | provinsi | VARCHAR | Provinsi yang menaungi daerah poin anggaran; pasti diawali dengan kata "Provinsi" |
 | namapemda_std | VARCHAR | Daerah poin anggaran; diawali dengan "Provinsi" untuk provinsi, "Kab." untuk kabupaten, dan "Kota" untuk kota |
-| pulau | VARCHAR | Pulau yang menaungi daerah poin anggaran |
+| pulau | VARCHAR | Pulau yang menaungi daerah poin anggaran; hanya nama pulau, misal "Jawa" atau "Sumatera" |
 | account_key | VARCHAR | Nilai akun poin anggaran; sama dengan isi atribut "nilai_di_basis_data" di JSON |
 | value_idr | BIGINT | Nilai poin anggaran dalam Rupiah |
 | row_count | INTEGER | - | 
@@ -111,7 +119,7 @@ SKEMA BASIS DATA
 | namapemda_std | VARCHAR | Daerah poin anggaran; diawali dengan "Provinsi" untuk provinsi, "Kab." untuk kabupaten, dan "Kota" untuk kota |
 | first_year_seen | INTEGER | Tahun pertama daerah ditemukan |
 | last_year_seen | INTEGER | Tahun terakhir daerah ditemukan |
-| pulau | VARCHAR | Pulau yang menaungi daerah poin anggaran |
+| pulau | VARCHAR | Pulau yang menaungi daerah poin anggaran; hanya nama pulau, misal "Jawa" atau "Sumatera" |
 
 ==============================
 OUTPUT JSON
@@ -137,15 +145,42 @@ Hanya tulis satu objek JSON sesuai skema di atas:
 
         json_str = text[start : end + 1]
         
-        sql_query = json.loads(json_str).get("sql_query")
+        data = json.loads(json_str)
 
-        if not isinstance(sql_query, str) or not sql_query.strip():
-            raise ValueError("Field 'sql_query' tidak ada atau bernilai kosong.")
+        sql_queries = data.get("sql_queries")
+        comments = data.get("comments")
+        notes_for_visualizer = data.get("notes_for_visualizer")
 
-        sql_query = sql_query.strip()
+        # Validasi sql_queries: harus list[str] dan tidak kosong
+        if not isinstance(sql_queries, list) or not sql_queries:
+            raise ValueError("Field 'sql_queries' harus berupa list dan tidak boleh kosong.")
+
+        cleaned_sql_queries = []
+        for q in sql_queries:
+            if not isinstance(q, str) or not q.strip():
+                raise ValueError("Setiap elemen di 'sql_queries' harus berupa string SQL yang tidak kosong.")
+            cleaned_sql_queries.append(q.strip())
+
+        # Validasi comments: harus list[str] dan panjang sama dengan sql_queries
+        if not isinstance(comments, list) or len(comments) != len(sql_queries):
+            raise ValueError("Field 'comments' harus berupa list dengan panjang yang sama dengan 'sql_queries'.")
+
+        cleaned_comments = []
+        for c in comments:
+            if not isinstance(c, str):
+                raise ValueError("Setiap elemen di 'comments' harus berupa string.")
+            cleaned_comments.append(c.strip())
+
+        # Validasi notes_for_visualizer: harus string (boleh kosong, tapi wajib ada)
+        if not isinstance(notes_for_visualizer, str):
+            raise ValueError("Field 'notes_for_visualizer' harus berupa string.")
+
+        notes_for_visualizer = notes_for_visualizer.strip()
 
         return {
-            "sql_query": sql_query,
+            "sql_queries": cleaned_sql_queries,
+            "comments": cleaned_comments,
+            "notes_for_visualizer": notes_for_visualizer,
         }
 
     def create_query(
