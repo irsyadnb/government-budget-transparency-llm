@@ -1,18 +1,6 @@
 # ./backend/sql_planner.py
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-#
-# SQLPlanner:
-# - Membaca hasil pemilihan akun (selection JSON) dari account_selector.
-# - Memanggil LLM (gemini-2.5-flash-lite) dengan konteks di
-#   ./external_knowledge/sql_planner_context.md.
-# - Menghasilkan daftar kueri SELECT DuckDB yang:
-#     * hanya baca (read-only),
-#     * boleh lebih dari satu query,
-#     * bisa menangani akun level 1/2/3 lewat join ke dim_account,
-#     * mengembalikan baris mentah (tanpa agregasi),
-#     * siap dievaluasi oleh SQLEvaluator dan dipakai visualizer.
-#
 
 import json
 import os
@@ -22,6 +10,8 @@ from typing import Any, Dict, List
 
 from dotenv import load_dotenv
 from google import genai
+
+from google.genai import types
 
 
 def _load_rules_md() -> str:
@@ -95,12 +85,15 @@ INSTRUKSI KELUARAN
 
 Berdasarkan selection JSON di atas dan aturan di dokumen konteks:
 
-1. Rencanakan 1 atau beberapa kueri SELECT DuckDB yang:
+1. Rencanakan kueri SELECT DuckDB yang:
    - HANYA membaca data (read-only SELECT),
-   - MENGEMBALIKAN baris mentah (tanpa agregasi SUM/COUNT/AVG/MIN/MAX/GROUP BY),
-   - Boleh JOIN ke dim_account/dim_region hanya jika diperlukan
-     (misalnya untuk akun level 1/2 atau filter wilayah tertentu),
-   - Menggunakan field dan tabel yang ada di skema fact_apbd, dim_account, dim_region.
+   - MENGEMBALIKAN baris mentah (tanpa agregasi SUM/COUNT/AVG/MIN/MAX/GROUP BY/DISTINCT),
+   - Menggunakan field dan tabel yang ada di skema fact_apbd, dim_account, dim_region,
+   - Mengikuti aturan deterministik di dokumen konteks:
+     * DEFAULT: hanya SATU query yang mencakup semua akun dan wilayah.
+     * HANYA jika selection.notes_for_sql_planner secara eksplisit
+       meminta beberapa grup yang dipisah query, barulah buat >1 query.
+     * Jangan menambah atau mengurangi jumlah query di luar aturan tersebut.
 
 2. Keluaran HARUS berupa SATU objek JSON dengan skema persis:
    {
@@ -114,7 +107,8 @@ Berdasarkan selection JSON di atas dan aturan di dokumen konteks:
    - Tulis HANYA objek JSON tersebut (tanpa teks lain).
    - JANGAN gunakan blok ```.
    - Panjang list "comments" harus SAMA dengan panjang list "sql_queries".
-   - Setiap elemen "sql_queries" adalah SATU statement SELECT DuckDB tanpa titik koma di akhir.
+   - Setiap elemen "sql_queries" adalah SATU statement SELECT DuckDB
+     tanpa titik koma di akhir dan tanpa komentar.
 """
         return self.rules_text + bridge + selection_json + tail
 
@@ -157,7 +151,11 @@ Berdasarkan selection JSON di atas dan aturan di dokumen konteks:
                 raise ValueError(
                     "Setiap elemen di 'sql_queries' harus berupa string SQL SELECT yang tidak kosong."
                 )
-            cleaned_sql_queries.append(q.strip())
+            # Hilangkan titik koma di akhir kalau LLM bandel
+            q_clean = q.strip()
+            if q_clean.endswith(";"):
+                q_clean = q_clean[:-1].strip()
+            cleaned_sql_queries.append(q_clean)
 
         # comments: list[str] dengan panjang sama
         if not isinstance(comments, list) or len(comments) != len(cleaned_sql_queries):
@@ -196,15 +194,21 @@ Berdasarkan selection JSON di atas dan aturan di dokumen konteks:
         Titik masuk utama:
         - Terima selection JSON (hasil account_selector).
         - Bangun prompt + konteks MD.
-        - Panggil LLM.
+        - Panggil LLM dengan konfigurasi deterministik.
         - Parse + validasi hasil JSON dari LLM.
         """
         prompt = self._build_prompt(selection)
 
         resp = self.client.models.generate_content(
             model=self.model_name,
-            contents=prompt,
-        )
+            contents=prompt,  # boleh string, boleh list of str/Content
+            config=types.GenerateContentConfig(
+                temperature=0.0,
+                top_p=0.0,
+                top_k=1,
+                # max_output_tokens=2048,
+            ),
+)       
 
         raw_text = getattr(resp, "text", None)
         if not raw_text:

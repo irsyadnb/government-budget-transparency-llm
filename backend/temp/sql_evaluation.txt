@@ -1,15 +1,17 @@
 {
   "sql_queries_ok": [
+    true,
     true
   ],
   "comments_ok": [
-    "Kueri mengambil data pendapatan mentah untuk Kabupaten Majalengka. Hasilnya sesuai dengan permintaan awal dan tidak melakukan agregasi yang berat."
+    "Kueri 0 berhasil mengambil data belanja pegawai dan PAD untuk wilayah Jawa di luar DKI Jakarta dan DI Yogyakarta. Filter wilayah dan akun sudah sesuai.",
+    "Kueri 1 berhasil mengambil data belanja pegawai dan PAD untuk wilayah DKI Jakarta dan DI Yogyakarta. Filter wilayah dan akun sudah sesuai."
   ],
-  "notes_for_visualizer": "Data yang dihasilkan dari kueri ini berisi detail pendapatan per item untuk Kabupaten Majalengka. Visualizer perlu mengagregasi kolom 'value_idr' berdasarkan atribut seperti 'tahun' dan 'jenis' (Anggaran/Realisasi) serta 'account_key' atau label akun terkait untuk membuat perbandingan pendapatan yang bermakna.",
+  "notes_for_visualizer": "Kedua kueri berhasil mengambil data mentah yang diperlukan. Visualizer perlu menggabungkan hasil dari kedua kueri ini, kemudian melakukan agregasi rata-rata untuk 'Belanja Pegawai' (account_key '511. Belanja Pegawai') dan 'PAD' (account_key '41. PAD') untuk setiap kelompok wilayah (Jawa di luar DKI/DIY vs DKI/DIY) untuk melakukan perbandingan.",
   "fixed": {
-    "sql_queries": [],
-    "comments": [],
-    "notes_for_visualizer": "",
-    "notes_for_evaluator": ""
+    "sql_queries": null,
+    "comments": null,
+    "notes_for_visualizer": null,
+    "notes_for_evaluator": null
   }
 }

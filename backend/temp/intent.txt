@@ -1,6 +1,6 @@
 {
-  "query_original": "bandingkan pendapatan di kabupaten majalebka",
-  "query_normalized": "Bandingkan pendapatan di Kabupaten Majalengka",
+  "query_original": "Rata-rata belanja pegawai dan PAD di pulau jawa (kecuali dki dan jogja) dibandingkan dengan dki dan jogja",
+  "query_normalized": "Rata-rata belanja pegawai dan PAD di pulau Jawa (kecuali DKI Jakarta dan DI Yogyakarta) dibandingkan dengan DKI Jakarta dan DI Yogyakarta",
   "feasible": true,
   "reason_if_rejected": "",
   "time": {
@@ -10,40 +10,56 @@
   },
   "measures": [
     {
-      "name": "Pendapatan",
+      "name": "Belanja Pegawai",
+      "measure_type": "belanja",
+      "account_hints": [
+        "belanja pegawai"
+      ]
+    },
+    {
+      "name": "PAD",
       "measure_type": "pendapatan",
       "account_hints": [
-        "pendapatan"
+        "PAD"
       ]
     }
   ],
   "regions": {
-    "level": "kabkota",
-    "include_pulau": [],
-    "include_provinsi": [],
-    "include_namapemda": [
-      "Kab. Majalengka"
+    "level": "mixed",
+    "include_pulau": [
+      "Jawa"
     ],
+    "include_provinsi": [
+      "Provinsi DKI Jakarta",
+      "Provinsi DI Yogyakarta"
+    ],
+    "include_namapemda": [],
     "exclude_pulau": [],
-    "exclude_provinsi": [],
+    "exclude_provinsi": [
+      "Provinsi DKI Jakarta",
+      "Provinsi DI Yogyakarta"
+    ],
     "exclude_namapemda": []
   },
   "operations": [
-    "compare_groups"
+    "compare_groups",
+    "trend"
   ],
   "top_n": {
     "n": null,
     "dimension": null
   },
   "constraints": {
-    "jenis": null,
-    "region_level": "kabkota"
+    "jenis": "both",
+    "region_level": "provinsi"
   },
   "visualization_hint": {
-    "preferred": [],
-    "comment": ""
+    "preferred": [
+      "bar"
+    ],
+    "comment": "Perbandingan rata-rata belanja pegawai dan PAD antara kelompok wilayah Jawa (tanpa DKI & Jogja) dengan DKI & Jogja"
   },
-  "notes_for_sql_planner": "Pengguna meminta perbandingan pendapatan di Kabupaten Majalengka. Karena tidak ada data pembanding lain yang disebutkan, ini mungkin berarti perbandingan antar akun pendapatan atau perbandingan dari waktu ke waktu jika ada data historis.",
-  "retrieval_embedding_text": "pendapatan",
-  "retrieval_hint": "measures: pendapatan; focus: Kabupaten Majalengka"
+  "notes_for_sql_planner": "Perlu menghitung rata-rata untuk 'belanja pegawai' dan 'PAD'. Wilayah Jawa dipecah menjadi dua grup: (1) Pulau Jawa di luar DKI Jakarta dan DI Yogyakarta, dan (2) DKI Jakarta dan DI Yogyakarta. Operasi utama adalah perbandingan antar grup.",
+  "retrieval_embedding_text": "belanja pegawai; PAD",
+  "retrieval_hint": "measures: belanja pegawai, PAD"
 }

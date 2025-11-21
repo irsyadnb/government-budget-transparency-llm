@@ -252,6 +252,40 @@ FROM read_csv_auto('dim_region.csv', HEADER=TRUE);
    * kebutuhan data jelas terpisah (mis. satu query khusus provinsi, satu khusus kab/kota), atau
    * lebih sederhana untuk dievaluasi/ divisualkan.
 
+## 5A. Aturan Deterministik (Jumlah Query & Filter Default)
+
+1. **Filter `jenis` (constraints.jenis)**
+
+   - Jika `constraints.jenis == "Realisasi"` → tambahkan
+     `AND f.jenis = 'Realisasi'`.
+   - Jika `constraints.jenis == "Anggaran"` → tambahkan
+     `AND f.jenis = 'Anggaran'`.
+   - Jika `constraints.jenis` adalah `"both"` atau `null` atau tidak ada:
+     **JANGAN** menambah klausa `f.jenis` sama sekali.
+
+2. **Filter `time`**
+
+   - Jika `time.from_year` dan `time.to_year` terisi angka valid →
+     tulis `f.tahun BETWEEN from_year AND to_year`.
+   - Jika salah satu null atau `time` tidak ada:
+     **JANGAN** menambah filter tahun.
+
+3. **Filter wilayah**
+
+   - Gunakan **hanya** nilai yang tertulis di `selection.regions`
+     dan daftar referensi pulau/provinsi.
+   - Jika sebuah nama wilayah **ada** di daftar `provinsi`, gunakan di kolom
+     `f.provinsi`.
+   - Jika sebuah nama wilayah **ada** di daftar `pulau`, gunakan di kolom
+     `f.pulau`.
+   - Jika sebuah nama **tidak ada** di kedua daftar itu, perlakukan sebagai
+     `f.namapemda_std`.
+   - **Jangan mengubah** nama wilayah (tidak perlu alias lain seperti
+     mengganti `Provinsi DKI Jakarta` menjadi `DKI Jakarta`).
+
+Aturan di atas bersifat **mengikat** dan mengalahkan contoh/Golden Query
+jika terjadi konflik.
+
 ---
 
 ## 6. Filter Tahun (`time`)

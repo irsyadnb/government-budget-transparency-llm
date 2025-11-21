@@ -1,112 +1,264 @@
 [
   {
-    "base_id": "APBD:2025:4",
-    "raw_id": "APBD:2025:4",
-    "distance": 0.2704969644546509,
-    "kode_unik": "4",
-    "kategori": "Pendapatan",
+    "base_id": "APBD:2025:5.51",
+    "raw_id": "APBD:2025:5.51",
+    "distance": 0.223779559135437,
+    "kode_unik": "5.51",
+    "kategori": "Belanja",
+    "level": "2",
+    "versi": "2025",
+    "jalur": "5 Belanja",
+    "document": "Akun: 51. Belanja Pegawai (Kategori: Belanja)\n\nDefinisi:\nBelanja pegawai mencakup seluruh kompensasi yang diberikan kepada kepala daerah, wakil kepala daerah, pimpinan DPRD, anggota DPRD, dan pegawai ASN. Kompensasi tersebut meliputi gaji, tunjangan, tambahan penghasilan, belanja penerimaan lain, insentif pemungutan pajak daerah dan retribusi daerah, dan honorarium. Belanja pegawai tidak boleh melebihi 30% dari total belanja APBD.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu belanja pegawai?\nGaji dan tunjangan ASN\nGaji PNS\nGaji PPPK\nTambahan Penghasilan Pegawai (TPP) ASN\nTukin ASN\nBelanja penerimaan lainnya pimpinan dan anggota DPRD\nKompensasi Kepala Daerah\nKompensasi wakil Kepala Daerah\nInsentif pemungutan pajak daerah\nInsentif pemungutan retribusi daerah\nHonorarium ASN\nBatas 30% belanja pegawai\nBelanja pegawai di luar tunjangan guru\nTunjangan guru TKD\nTamsil guru\nTKG (Tunjangan Khusus Guru)\nTPG (Tunjangan Profesi Guru)\nBelanja pegawai melebihi 30%\nPenyesuaian belanja pegawai 5 tahun\nBelanja infrastruktur pelayanan publik 40%\nAnggaran belanja pegawai Non ASN\nLarangan honorarium ASN\nUU 1 2022 Pasal 146\nPP 12 2019 Pasal 57\nPermendagri 15 2024 hal 66",
+    "metadata": {
+      "status_definisi": "eksplisit",
+      "checksum": "4b2fbbde354a60030f0863218fc13d58e9925e3c23b4f04cdce627f9f7a27324",
+      "jalur": "5 Belanja",
+      "hierarki_json": "{\"l1_kode\": \"5\", \"l1_nama\": \"Belanja\", \"l2_kode\": null, \"l2_nama\": null, \"l3_kode\": null, \"l3_nama\": null}",
+      "file_path": "./rag/account_definition\\L2_5-51_belanja-pegawai.md",
+      "kategori": "Belanja",
+      "nilai_di_basis_data": "51. Belanja Pegawai",
+      "router_hint": "5 belanja",
+      "alias_join": "",
+      "kode_unik": "5.51",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
+      "versi": "2025",
+      "level": "2",
+      "intent_measures": [
+        {
+          "label": "Belanja Pegawai",
+          "kategori_infer": "Belanja"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:5.51.511",
+    "raw_id": "APBD:2025:5.51.511",
+    "distance": 0.2288663387298584,
+    "kode_unik": "5.51.511",
+    "kategori": "Belanja",
+    "level": "3",
+    "versi": "2025",
+    "jalur": "5 Belanja › 51 Belanja Pegawai",
+    "document": "Akun: 511. Belanja Pegawai (Kategori: Belanja)\n\nDefinisi:\nBelanja pegawai mencakup seluruh kompensasi yang diberikan kepada kepala daerah, wakil kepala daerah, pimpinan DPRD, anggota DPRD, dan pegawai ASN. Kompensasi tersebut meliputi gaji, tunjangan, tambahan penghasilan, belanja penerimaan lain, insentif pemungutan pajak daerah dan retribusi daerah, dan honorarium. Belanja pegawai tidak boleh melebihi 30% dari total belanja APBD.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu belanja pegawai?\nKompensasi ASN\nGaji dan tunjangan\nTambahan Penghasilan Pegawai (TPP) ASN\nBelanja penerimaan lainnya pimpinan dan anggota DPRD\nBelanja penerimaan lainnya Kepala Daerah/wakil Kepala Daerah\nInsentif pemungutan pajak daerah\nInsentif pemungutan retribusi daerah\nHonorarium ASN\nBelanja gaji PNS\nBelanja gaji PPPK\nGaji Kepala Daerah (KDH)\nGaji Wakil Kepala Daerah (WKDH)\nTunjangan Pimpinan DPRD\nTunjangan Anggota DPRD\nBatas belanja pegawai 30% dari total belanja APBD\nUU 1/2022 Pasal 146\nBatas 30% tidak termasuk tunjangan guru (Tamsil, TKG, TPG)\nPenyesuaian batas 30% belanja pegawai (paling lama 5 tahun / TA 2027)\nLarangan belanja pegawai untuk tenaga Non ASN\nPP 12/2019 Pasal 57\nPermendagri 15/2024\nBelanja pegawai dianggarkan di SKPD mana? (Sekda, Setwan, SKPD terkait)",
+    "metadata": {
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
+      "nilai_di_basis_data": "511. Belanja Pegawai",
+      "level": "3",
+      "checksum": "e28b3ce658add1fe039bca04389e2c1b8e6dd73deadfabbfcfdaebe6091d023f",
+      "versi": "2025",
+      "hierarki_json": "{\"l1_kode\": \"5\", \"l1_nama\": \"Belanja\", \"l2_kode\": \"51\", \"l2_nama\": \"Belanja Pegawai\", \"l3_kode\": null, \"l3_nama\": null}",
+      "router_hint": "5 belanja › 51 belanja pegawai",
+      "jalur": "5 Belanja › 51 Belanja Pegawai",
+      "kategori": "Belanja",
+      "kode_unik": "5.51.511",
+      "file_path": "./rag/account_definition\\L3_5-51-511_belanja-pegawai.md",
+      "status_definisi": "eksplisit",
+      "alias_join": "",
+      "intent_measures": [
+        {
+          "label": "Belanja Pegawai",
+          "kategori_infer": "Belanja"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:5.54",
+    "raw_id": "APBD:2025:5.54",
+    "distance": 0.26545214653015137,
+    "kode_unik": "5.54",
+    "kategori": "Belanja",
+    "level": "2",
+    "versi": "2025",
+    "jalur": "5 Belanja",
+    "document": "Akun: 54. Belanja Lainnya (Kategori: Belanja)\n\nDefinisi:\nBelanja lainnya mencakup seluruh jenis belanja selain belanja pegawai, belanja barang dan jasa, serta belanja modal. Istilah belanja lainnya tidak dipakai di perundang-undangan dan hanya digunakan pada dataset.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Belanja Lainnya?\nKlasifikasi Belanja Daerah\nBelanja selain pegawai, barang jasa, modal\nBelanja Operasi\nBelanja Modal\nBelanja Tidak Terduga\nBelanja Transfer\nBelanja Bagi Hasil\nBelanja Bantuan Keuangan\nBelanja Bunga\nBelanja Subsidi\nBelanja Hibah\nBelanja Bantuan Sosial (Bansos)\nPP 12 2019 Pasal 55",
+    "metadata": {
+      "kode_unik": "5.54",
+      "nilai_di_basis_data": "54. Belanja Lainnya",
+      "checksum": "65c3c16681136e354cbb170b5008fcfb73c187a507dbbc2792b4fd0ddf88b7e6",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"sedang\", \"konsistensi\": \"rendah\"}",
+      "file_path": "./rag/account_definition\\L2_5-54_belanja-lainnya.md",
+      "kategori": "Belanja",
+      "status_definisi": "implisit",
+      "level": "2",
+      "router_hint": "5 belanja",
+      "versi": "2025",
+      "hierarki_json": "{\"l1_kode\": \"5\", \"l1_nama\": \"Belanja\", \"l2_kode\": null, \"l2_nama\": null, \"l3_kode\": null, \"l3_nama\": null}",
+      "alias_join": "",
+      "jalur": "5 Belanja",
+      "intent_measures": [
+        {
+          "label": "Belanja Pegawai",
+          "kategori_infer": "Belanja"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:5",
+    "raw_id": "APBD:2025:5",
+    "distance": 0.2864150404930115,
+    "kode_unik": "5",
+    "kategori": "Belanja",
     "level": "1",
     "versi": "2025",
     "jalur": "",
-    "document": "Akun: 4. Pendapatan (Kategori: Pendapatan)\n\nDefinisi:\n“Pendapatan” (L1=4) mencakup semua penerimaan uang ke RKUD yang tidak perlu dibayar kembali dan diakui sebagai penambah ekuitas, yang secara klasifikasi terdiri dari 41 (PAD), 42 (Transfer/TKD), dan 43 (Pendapatan Lainnya). Definisi umum dan struktur klasifikasi diatur di PP 12/2019 dan dirinci tata kelolanya per TA pada Permendagri 15/2024, sementara definisi yuridis ringkas termuat di UU 1/2022. Pemetaan kueri: pajak/retribusi/BLUD → 41; DAU/DAK/DBH/Dana Insentif Fiskal → 42; hibah/CSR/TSL, dana darurat, dan penerimaan sektoral khusus (mis. bonus panas bumi, IUPK) → 43.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Pendapatan Daerah?\nTotal Pendapatan APBD\nDefinisi Pendapatan PP 12/2019\nPenerimaan uang melalui Rekening Kas Umum Daerah (RKUD)\nPenerimaan yang tidak perlu dibayar kembali\nPenambah ekuitas\nPenambah nilai kekayaan bersih\nKlasifikasi Pendapatan\nPendapatan Asli Daerah (PAD) - 41\nPendapatan Transfer (TKDD/TKD) - 42\nLain-lain Pendapatan Daerah yang sah - 43\nPajak Daerah\nRetribusi Daerah\nDAU (Dana Alokasi Umum)\nDAK (Dana Alokasi Khusus)\nDBH (Dana Bagi Hasil)\nDana Insentif Fiskal\nHibah (431)\nCSR / TSL\nDana Darurat (432)\nBonus produksi panas bumi\nBagi hasil IUPK\nPendapatan BLUD (bagian dari 414)\nBOSP (Bantuan Operasional Satuan Pendidikan)\nBOK (Bantuan Operasional Kesehatan) Puskesmas\nDana Kapitasi\nPenerimaan tidak melalui RKUD\nMekanisme intersep\nPengesahan pendapatan\nApakah pinjaman termasuk pendapatan?\nApakah Dana Desa pendapatan Pemda?\nPP 12 2019 Pasal 28\nUU 1 2022 Definisi Pendapatan",
+    "document": "Akun: 5. Belanja (Kategori: Belanja)\n\nDefinisi:\nBelanja mencakup seluruh kewajiban pemerintah daerah yang diakui dan mengurangi nilai kekayaan bersih dalam sebuah tahun anggaran. Belanja daerah terdiri atas belanja operasi, modal, tidak terduga, dan transfer.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Belanja Daerah?\nTotal Belanja APBD\nDefinisi Belanja Daerah PP 12/2019\nKewajiban Pemerintah Daerah\nPengurang nilai kekayaan bersih\nKlasifikasi Belanja Daerah\nBelanja Operasi\nBelanja Modal\nBelanja Tidak Terduga\nBelanja Transfer\nPP 12 2019 Pasal 55\nBelanja untuk mendanai pelaksanaan urusan pemerintah",
     "metadata": {
-      "hierarki_json": "{\"l1_kode\": null, \"l1_nama\": null, \"l2_kode\": null, \"l2_nama\": null, \"l3_kode\": null, \"l3_nama\": null}",
-      "kode_unik": "4",
-      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
-      "nilai_di_basis_data": "4. Pendapatan",
-      "router_hint": "pendapatan daerah",
-      "checksum": "04807e3583ab29e64d5f3a59088277d62f550d98f16781f38b94a5f2b716548c",
-      "status_definisi": "eksplisit",
+      "file_path": "./rag/account_definition\\L1_5_belanja.md",
+      "kategori": "Belanja",
       "jalur": "",
+      "level": "1",
+      "hierarki_json": "{\"l1_kode\": null, \"l1_nama\": null, \"l2_kode\": null, \"l2_nama\": null, \"l3_kode\": null, \"l3_nama\": null}",
+      "status_definisi": "eksplisit",
+      "alias_join": "belanja daerah",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
+      "nilai_di_basis_data": "5. Belanja",
+      "router_hint": "belanja daerah",
+      "checksum": "9d53dc638e658dc6bae0fd4169efba012fe914cbb77253467d5364bec8b6bd63",
+      "kode_unik": "5",
       "versi": "2025",
-      "file_path": "./rag/account_definition\\L1_4_pendapatan.md",
-      "kategori": "Pendapatan",
-      "alias_join": "pendapatan daerah",
-      "level": "1"
+      "intent_measures": [
+        {
+          "label": "Belanja Pegawai",
+          "kategori_infer": "Belanja"
+        }
+      ]
     }
   },
   {
-    "base_id": "APBD:2025:4.43.433",
-    "raw_id": "APBD:2025:4.43.433",
-    "distance": 0.28023117780685425,
-    "kode_unik": "4.43.433",
-    "kategori": "Pendapatan",
-    "level": "3",
-    "versi": "2025",
-    "jalur": "4 Pendapatan › 43 Pendapatan Lainnya",
-    "document": "Akun: 433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan (Kategori: Pendapatan)\n\nDefinisi:\n“Lain-lain pendapatan sesuai ketentuan peraturan perundang-undangan” adalah pos pendapatan di luar PAD dan TKDD reguler yang secara eksplisit diamanatkan oleh regulasi sektoral/khusus. Contoh utama mencakup kapitasi JKN FKTP, klaim layanan kesehatan nonkapitasi, pembagian keuntungan IUPK (porsi ke daerah), bonus produksi panas bumi, bonus tandatangan/produksi migas (khusus Aceh), serta penerimaan khusus seperti lumpsum PKP2B Generasi 1 dan dividen hasil divestasi saham IUP/IUPK sesuai ketentuan. Beberapa butir bersifat daerah/komoditas-spesifik (mis. Bali, Aceh, panas bumi) sehingga pemetaan akun harus memeriksa sumber hukum dan kondisi pemicu pada dokumen sumber.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan?\nPendapatan Dana Kapitasi JKN pada FKTP\nDana Kapitasi JKN masuk akun apa?\nPendapatan Klaim Pelayanan Kesehatan/Nonkapitasi\nPendapatan nonkapitasi JKN\nPendapatan Bagi Hasil Pemegang IUPK (Mineral Logam dan Batubara)\nBagi hasil IUPK 6% untuk daerah\nKeuntungan bersih IUPK (1,5% prov, 2,5% kab/kota penghasil, 2% kab/kota lain)\nPendapatan Bonus Produksi Panas Bumi\nEarmarking bonus panas bumi (≥50% masyarakat sekitar PLTP)\nPendapatan Bonus Tandatangan (Pemerintah Aceh)\nPendapatan Bonus Produksi (Pemerintah Aceh)\nBonus migas Aceh (Production Sharing Contract)\nPendapatan Pembayaran Tetap (Lumpsum Payment) PKP2B Generasi 1\nPendapatan Divestasi Saham pada Pemegang IUP dan IUPK (PMA)\nKontribusi dari Sumber Lain yang Sah dan Tidak Mengikat (Provinsi Bali)\nUU 15/2023 (Bali)\nPendapatan yang diamanatkan regulasi sektoral\nPendapatan di luar PAD dan TKDD reguler\nPermendagri 15/2024",
-    "metadata": {
-      "nilai_di_basis_data": "433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
-      "alias_join": "",
-      "status_definisi": "implisit",
-      "router_hint": "4 pendapatan › 43 pendapatan lainnya",
-      "level": "3",
-      "kualitas_json": "{\"kelengkapan_sumber\": \"rendah\", \"konsistensi\": \"tinggi\"}",
-      "file_path": "./rag/account_definition\\L3_4-43-433-lain-lain-pendapatan-sesuai-dengan-ketentuan-peraturan-perundang-undanga.md",
-      "kode_unik": "4.43.433",
-      "versi": "2025",
-      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": \"43\", \"l2_nama\": \"Pendapatan Lainnya\", \"l3_kode\": null, \"l3_nama\": null}",
-      "jalur": "4 Pendapatan › 43 Pendapatan Lainnya",
-      "kategori": "Pendapatan",
-      "checksum": "53fd21b5739e4a5b8a71e3ff668b2fd35d89efa2c4a2f00cf65549e81ee9b556"
-    }
-  },
-  {
-    "base_id": "APBD:2025:4.43",
-    "raw_id": "APBD:2025:4.43",
-    "distance": 0.2865186929702759,
-    "kode_unik": "4.43",
-    "kategori": "Pendapatan",
+    "base_id": "APBD:2025:5.52",
+    "raw_id": "APBD:2025:5.52",
+    "distance": 0.2866136431694031,
+    "kode_unik": "5.52",
+    "kategori": "Belanja",
     "level": "2",
     "versi": "2025",
-    "jalur": "4 Pendapatan",
-    "document": "Akun: 43. Pendapatan Lainnya (Kategori: Pendapatan)\n\nDefinisi:\nKelompok “Pendapatan Lainnya” menampung penerimaan di luar PAD (41x) dan TKDD (42x), yang pada level L3 terdiri dari 431 (Hibah), 432 (Dana Darurat), dan 433 (Lain-lain Pendapatan sesuai ketentuan peraturan perundang-undangan). Sumbernya meliputi bantuan/hibah yang tidak mengikat, dana darurat pascabencana dari APBN, serta penerimaan khusus yang secara eksplisit diperintahkan regulasi sektoral (mis. bonus produksi panas bumi, bagi hasil IUPK, dll). Untuk pemetaan kueri: kata kunci “hibah/CSR/TSL” → 431; “dana darurat bencana” → 432; “bonus produksi panas bumi/IUPK/kontribusi sah tak mengikat/pendapatan khusus sektoral” → 433.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Pendapatan Lainnya?\nPerbedaan PAD, TKDD, dan Pendapatan Lainnya\nPendapatan Hibah (431)\nDana Darurat (432)\nLain-lain Pendapatan sesuai ketentuan (433)\nPendapatan CSR\nPendapatan TSL (Tanggung Jawab Sosial dan Lingkungan)\nDana darurat bencana dari APBN\nDana darurat pascabencana\nBonus produksi panas bumi\nBagi hasil pemegang IUPK\nDividen divestasi\nKontribusi sah tak mengikat\nPendapatan khusus sektoral\nPerbedaan 414 (Lain-lain PAD) dan 43x (Pendapatan Lainnya)\nPP 12 2019 Pasal 46",
+    "jalur": "5 Belanja",
+    "document": "Akun: 52. Belanja Barang Jasa (Kategori: Belanja)\n\nDefinisi:\nBelanja barang dan jasa mencakup seluruh pengadaan barang dan jasa yang nilai manfaatnya tidak mencapai 12 bulan. Hasil pengadaan barang dan jasa dapat dijual kepada masyarakat atau pihak ketiga.\n\nIstilah Terkait & Pertanyaan Pengguna:\nBelanja barang\nBelanja jasa\nPengadaan barang\nPengadaan jasa\nPengadaan barang dan jasa\nNilai manfaat kurang dari 12 bulan\nBarang yang akan diserahkan kepada masyarakat\nBarang yang akan dijual kepada masyarakat\nBelanja barang pakai habis\nBahan/material\nJasa kantor\nJasa asuransi\nPerawatan kendaraan bermotor\nCetak/penggandaan\nSewa rumah/gedung/gudang/parkir\nSewa sarana mobilitas\nSewa alat berat\nMakanan dan minuman\nPakaian dinas\nPakaian kerja\nPerjalanan dinas\nPerjalanan dinas pindah tugas\nPemulangan pegawai\nPemeliharaan\nJasa konsultansi\nJasa ketersediaan pelayanan (availability payment)\nBelanja beasiswa pendidikan PNS\nBelanja kursus, pelatihan, sosialisasi, bimbingan teknis PNS\nKewajiban 40% produk usaha mikro kecil koperasi\nKewajiban 40% produk dalam negeri (TKDN + BMP)\nPreferensi harga TKDN 25%",
     "metadata": {
-      "kode_unik": "4.43",
-      "file_path": "./rag/account_definition\\L2_4-43_pendapatan-lainnya.md",
-      "versi": "2025",
+      "hierarki_json": "{\"l1_kode\": \"5\", \"l1_nama\": \"Belanja\", \"l2_kode\": null, \"l2_nama\": null, \"l3_kode\": null, \"l3_nama\": null}",
       "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
-      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": null, \"l2_nama\": null, \"l3_kode\": null, \"l3_nama\": null}",
-      "kategori": "Pendapatan",
+      "kategori": "Belanja",
+      "checksum": "6294784183b7579d985b279aa49250b0eca5e2b88a30bc7a3f9e88f92f441b76",
       "level": "2",
-      "router_hint": "lain-lain pendapatan daerah yang sah 4 pendapatan",
-      "alias_join": "lain-lain Pendapatan Daerah yang sah",
-      "checksum": "0dc4c4d8c9e0521e72f9c557d946d3445893c711cf7ab910b1dd42d9871b4bda",
-      "nilai_di_basis_data": "43. Pendapatan Lainnya",
-      "jalur": "4 Pendapatan",
-      "status_definisi": "eksplisit"
+      "file_path": "./rag/account_definition\\L2_5-52_belanja-barang-jasa.md",
+      "alias_join": "belanja barang; belanja jasa; belanja barang dan jasa; pengadaan barang; pengadaan jasa; pengadaan barang dan jasa",
+      "router_hint": "belanja barang; belanja jasa; belanja barang dan jasa; pengadaan barang; pengadaan jasa; pengadaan barang dan jasa 5 belanja",
+      "versi": "2025",
+      "kode_unik": "5.52",
+      "nilai_di_basis_data": "52. Belanja Barang Jasa",
+      "jalur": "5 Belanja",
+      "status_definisi": "eksplisit",
+      "intent_measures": [
+        {
+          "label": "Belanja Pegawai",
+          "kategori_infer": "Belanja"
+        }
+      ]
     }
   },
   {
-    "base_id": "APBD:2025:4.41.414",
-    "raw_id": "APBD:2025:4.41.414",
-    "distance": 0.28948885202407837,
-    "kode_unik": "4.41.414",
-    "kategori": "Pendapatan",
+    "base_id": "APBD:2025:5.52.512",
+    "raw_id": "APBD:2025:5.52.512",
+    "distance": 0.2911986708641052,
+    "kode_unik": "5.52.512",
+    "kategori": "Belanja",
     "level": "3",
     "versi": "2025",
-    "jalur": "4 Pendapatan › 41 PAD",
-    "document": "Akun: 414. Lain-Lain PAD yang Sah (Kategori: Pendapatan)\n\nDefinisi:\nKelompok 414 menampung penerimaan PAD di luar pajak, retribusi, dan hasil pengelolaan kekayaan daerah yang dipisahkan, mencakup hasil pemanfaatan/penjualan BMD yang tidak dipisahkan, jasa giro/bunga, denda, selisih kurs, BLUD, pengembalian, hingga penerimaan karena putusan pengadilan. PP 12/2019 memberikan daftar dasar a–p, sementara Permendagri 15/2024 menegaskan pengelompokan objek dan memperkenalkan objek baru seperti Pungutan bagi Wisatawan Asing (kontekstual Bali) serta hasil pengelolaan Dana Abadi Daerah (DAD) dan Dana Cadangan. Untuk kueri, frasa seperti “jasa giro”, “denda pajak/retribusi”, “selisih kurs”, “pendapatan BLUD”, “pungutan wisatawan asing”, atau “hasil pengelolaan DAD” dipetakan ke 414.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Lain-Lain PAD yang Sah?\nPAD selain pajak, retribusi, dan hasil BUMD\nHasil penjualan BMD yang tidak dipisahkan\nHasil pemanfaatan BMD yang tidak dipisahkan (cth: sewa)\nHasil kerja sama daerah\nJasa giro\nPendapatan bunga\nHasil pengelolaan dana bergulir\nPenerimaan atas tuntutan ganti kerugian Keuangan Daerah (TGR)\nPenerimaan komisi, potongan\nPenerimaan keuntungan dari selisih nilai tukar rupiah (selisih kurs)\nPendapatan denda atas keterlambatan pelaksanaan pekerjaan\nPendapatan denda pajak daerah\nPendapatan denda retribusi daerah\nPendapatan denda atas pelanggaran Perda\nPendapatan hasil eksekusi atas jaminan\nPendapatan dari pengembalian\nPendapatan BLUD (Badan Layanan Umum Daerah)\nPendapatan berdasarkan putusan pengadilan (Inkracht)\nPendapatan Zakat, Infaq, Shadaqah, dan Wakaf (ZISWAF)\nPungutan bagi Wisatawan Asing (Provinsi Bali)\nHasil pengelolaan Dana Abadi Daerah (DAD)\nHasil pengelolaan Dana Cadangan\nPP 12/2019 Pasal 31 ayat (4)\nPermendagri 15/2024\nDenda retribusi parkir masuk akun apa?\nBunga deposito Pemda masuk mana?",
+    "jalur": "5 Belanja › 51 Belanja Barang Jasa",
+    "document": "Akun: 512. Belanja Barang dan Jasa (Kategori: Belanja)\n\nDefinisi:\nBelanja barang dan jasa mencakup seluruh pengadaan barang dan jasa yang nilai manfaatnya tidak mencapai 12 bulan. Hasil pengadaan barang dan jasa dapat dijual kepada masyarakat atau pihak ketiga.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu belanja barang dan jasa?\nPengadaan barang/jasa\nNilai manfaat kurang dari 12 bulan\nBarang/jasa yang akan diserahkan kepada masyarakat\nBarang/jasa yang akan dijual kepada masyarakat\nBelanja barang pakai habis (ATK)\nBelanja bahan/material\nBelanja jasa kantor\nBelanja jasa asuransi\nBelanja perawatan kendaraan bermotor\nBelanja cetak/penggandaan\nBelanja sewa rumah/gedung/gudang/parkir\nBelanja sewa sarana mobilitas (sewa mobil)\nBelanja sewa alat berat\nBelanja makanan dan minuman (mamin)\nBelanja pakaian dinas (PDH, PDU)\nBelanja perjalanan dinas (Perjadin, SPPD)\nBelanja pemeliharaan\nBelanja jasa konsultansi\nBelanja jasa ketersediaan pelayanan (availability payment / AP)\nBelanja beasiswa pendidikan PNS\nBelanja kursus, pelatihan, sosialisasi dan bimbingan teknis PNS (Bimtek)\nBelanja pemberian uang kepada pihak ketiga/masyarakat\nObjek belanja barang\nObjek belanja jasa\nObjek belanja pemeliharaan\nObjek belanja perjalanan dinas\nPP 12/2019 Pasal 59\nPermendagri 15/2024\nKewajiban 40% produk UMK (Usaha Mikro, Kecil, Koperasi)\nKewajiban produk dalam negeri (PDN)\nTKDN (Tingkat Komponen Dalam Negeri)\nBMP (Bobot Manfaat Perusahaan)\nPreferensi harga TKDN 25%",
     "metadata": {
-      "checksum": "be4169babf29a87ab1e4113507ab4baa09100f4eea57bfed413c484f8d3f75d2",
+      "file_path": "./rag/account_definition\\L3_5-52-512_belanja-barang-dan-jasa.md",
+      "jalur": "5 Belanja › 51 Belanja Barang Jasa",
+      "kategori": "Belanja",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
+      "hierarki_json": "{\"l1_kode\": \"5\", \"l1_nama\": \"Belanja\", \"l2_kode\": \"51\", \"l2_nama\": \"Belanja Barang Jasa\", \"l3_kode\": null, \"l3_nama\": null}",
+      "alias_join": "belanja barang; belanja jasa; belanja barang jasa; pengadaan barang; pengadaan jasa; pengadaan barang jasa",
+      "nilai_di_basis_data": "512. Belanja Barang dan Jasa",
+      "kode_unik": "5.52.512",
+      "versi": "2025",
+      "router_hint": "belanja barang; belanja jasa; belanja barang jasa; pengadaan barang; pengadaan jasa; pengadaan barang jasa 5 belanja › 51 belanja barang jasa",
       "level": "3",
-      "file_path": "./rag/account_definition\\L3_4-41-414_lain-lain-pad-yang-sah.md",
-      "kode_unik": "4.41.414",
-      "router_hint": "4 pendapatan › 41 pad",
-      "jalur": "4 Pendapatan › 41 PAD",
-      "kualitas_json": "{\"kelengkapan_sumber\": \"sedang\", \"konsistensi\": \"tinggi\"}",
-      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": \"41\", \"l2_nama\": \"PAD\", \"l3_kode\": null, \"l3_nama\": null}",
+      "checksum": "ed129070e6102f9ef10be153fb3b6b4039cdd461b5e6f756f54106af8bb2520c",
+      "status_definisi": "eksplisit",
+      "intent_measures": [
+        {
+          "label": "Belanja Pegawai",
+          "kategori_infer": "Belanja"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:5.54.513",
+    "raw_id": "APBD:2025:5.54.513",
+    "distance": 0.295341432094574,
+    "kode_unik": "5.54.513",
+    "kategori": "Belanja",
+    "level": "3",
+    "versi": "2025",
+    "jalur": "5 Belanja › 54 Belanja Lainnya",
+    "document": "Akun: 513. Belanja Bunga (Kategori: Belanja)\n\nDefinisi:\nBelanja bunga mencakup seluruh pengeluaran anggaran untuk membayar bunga utang daerah. Belanja bunga termasuk sebagai salah satu jenis belanja operasi dan bersifat wajib.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu belanja bunga?\nPembayaran bunga utang daerah\nBelanja bunga utang pinjaman\nBelanja bunga utang obligasi daerah\nBelanja pembayaran imbalan sukuk daerah\nPembayaran bunga atas kewajiban pokok utang\nPerjanjian pinjaman\nBelanja operasi\nBelanja wajib\nDianggarkan pada SKPKD\nPembayaran bunga jatuh tempo\nBunga pinjaman luar negeri yang diteruspinjamkan\nBunga hibah luar negeri yang diteruspinjamkan\nPP 12/2019 Pasal 60\nPermendagri 15/2024",
+    "metadata": {
+      "nilai_di_basis_data": "513. Belanja Bunga",
+      "level": "3",
+      "checksum": "e6e0150e9531ddc7ab489d61006891a04af840583c2ca6d239048aa56d596b8b",
       "status_definisi": "eksplisit",
       "alias_join": "",
       "versi": "2025",
-      "nilai_di_basis_data": "414. Lain-Lain PAD yang Sah",
-      "kategori": "Pendapatan"
+      "file_path": "./rag/account_definition\\L3_5-54-513_belanja-bunga.md",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
+      "router_hint": "5 belanja › 54 belanja lainnya",
+      "hierarki_json": "{\"l1_kode\": \"5\", \"l1_nama\": \"Belanja\", \"l2_kode\": \"54\", \"l2_nama\": \"Belanja Lainnya\", \"l3_kode\": null, \"l3_nama\": null}",
+      "kategori": "Belanja",
+      "kode_unik": "5.54.513",
+      "jalur": "5 Belanja › 54 Belanja Lainnya",
+      "intent_measures": [
+        {
+          "label": "Belanja Pegawai",
+          "kategori_infer": "Belanja"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:5.53.520",
+    "raw_id": "APBD:2025:5.53.520",
+    "distance": 0.29891055822372437,
+    "kode_unik": "5.53.520",
+    "kategori": "Belanja",
+    "level": "3",
+    "versi": "2025",
+    "jalur": "5 Belanja › 53 Belanja Modal",
+    "document": "Akun: 520. Belanja Modal (Kategori: Belanja)\n\nDefinisi:\nBelanja modal mencakup seluruh pengeluaran anggaran untuk perolehan seluruh aset (baik barang maupun jasa) yang memberi manfaat lebih dari 12 bulan. Antara lain, belanja modal mencakup belanja tanah, peralatan, mesin, kendaraan bermotor, alat elektronik, inventaris kantor, bangunan, gedung, jalan, irigasi, jaringan, serta jasa konsultasi nonkonstruksi untuk pengadaan atau pengembangan sistem informasi atau aplikasi.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu belanja modal?\nPengeluaran untuk perolehan aset\nAset tetap\nAset lainnya\nManfaat lebih dari 12 bulan (satu periode akuntansi)\nBatas minimal kapitalisasi aset (diatur Perkada)\nBelanja modal tanah\nBelanja modal peralatan dan mesin\nBelanja modal kendaraan bermotor\nBelanja modal alat elektronik\nBelanja modal inventaris kantor\nBelanja modal bangunan dan gedung\nBelanja modal jalan, irigasi, dan jaringan\nBelanja modal aset tetap lainnya\nBelanja modal aset lainnya\nHarga beli/bangun aset sampai siap digunakan\nJasa konsultansi nonkonstruksi\nPembuatan/pengembangan sistem informasi/aplikasi\nPP 12/2019 Pasal 55\nPP 12/2019 Pasal 64\nPP 12/2019 Pasal 65\nPermendagri 15/2024\nBelanja modal untuk pelayanan publik\nKewajiban 40% produk UMK (Usaha Mikro, Kecil, Koperasi)\nBelanja modal tidak termasuk belanja modal tanah (untuk kewajiban 40% UMK)\nBeda belanja modal (520) dengan belanja barang jasa (512)",
+    "metadata": {
+      "jalur": "5 Belanja › 53 Belanja Modal",
+      "router_hint": "5 belanja › 53 belanja modal",
+      "nilai_di_basis_data": "520. Belanja Modal",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
+      "status_definisi": "eksplisit",
+      "alias_join": "",
+      "kategori": "Belanja",
+      "versi": "2025",
+      "checksum": "49a606d3373f5ff168769a97506cd53e3cbc7f17c2e53be45d8acef7438660b2",
+      "file_path": "./rag/account_definition\\L3_5-53-520_belanja-modal.md",
+      "kode_unik": "5.53.520",
+      "level": "3",
+      "hierarki_json": "{\"l1_kode\": \"5\", \"l1_nama\": \"Belanja\", \"l2_kode\": \"53\", \"l2_nama\": \"Belanja Modal\", \"l3_kode\": null, \"l3_nama\": null}",
+      "intent_measures": [
+        {
+          "label": "Belanja Pegawai",
+          "kategori_infer": "Belanja"
+        }
+      ]
     }
   },
   {
     "base_id": "APBD:2025:4.41",
     "raw_id": "APBD:2025:4.41",
-    "distance": 0.29191869497299194,
+    "distance": 0.3363155126571655,
     "kode_unik": "4.41",
     "kategori": "Pendapatan",
     "level": "2",
@@ -114,77 +266,159 @@
     "jalur": "4 Pendapatan",
     "document": "Akun: 41. PAD (Kategori: Pendapatan)\n\nDefinisi:\nPAD adalah pendapatan yang bersumber dari kemampuan fiskal daerah sendiri: pajak daerah (411), retribusi daerah (412), hasil pengelolaan kekayaan daerah yang dipisahkan/penyertaan modal (413), dan lain-lain PAD yang sah (414). Kelompok ini tidak termasuk transfer APBN/TKD maupun transfer antar-daerah, serta tidak termasuk hibah yang diklasifikasikan di kelompok “Pendapatan Lainnya”. Untuk pemetaan kueri, frasa seperti “pajak kendaraan”, “retribusi parkir/pasar”, “dividen BUMD”, “jasa giro/denda/BLUD/selisih kurs” diarahkan ke sub-jenis 411/412/413/414 secara berurutan.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu PAD?\nApa itu Pendapatan Asli Daerah?\nSumber-sumber PAD\npajak daerah (411)\nretribusi daerah (412)\nhasil pengelolaan kekayaan daerah yang dipisahkan (413)\nlain-lain PAD yang sah (414)\ndividen BUMD\nbagian laba BUMD\npenyertaan modal\njasa giro\ndenda pajak\ndenda retribusi\npendapatan BLUD\nselisih kurs\npajak kendaraan\nretribusi parkir\nretribusi pasar\nown-source revenue\nkemandirian fiskal\nApakah DAU termasuk PAD?\nApakah DAK termasuk PAD?\nApakah hibah termasuk PAD?\nPerbedaan PAD dan Pendapatan Transfer\nPAD yang dibagihasilkan\nopson\nhasil pengelolaan aset yang tidak dipisahkan",
     "metadata": {
-      "router_hint": "4 pendapatan",
-      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
-      "file_path": "./rag/account_definition\\L2_4-41_pad.md",
       "alias_join": "",
+      "file_path": "./rag/account_definition\\L2_4-41_pad.md",
+      "router_hint": "4 pendapatan",
+      "status_definisi": "eksplisit",
+      "level": "2",
+      "kode_unik": "4.41",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
       "nilai_di_basis_data": "41. PAD",
+      "versi": "2025",
+      "checksum": "72c96f0c3ef98290efd47ff013c28675b01f739f9ad818d80341319ce7313d59",
+      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": null, \"l2_nama\": null, \"l3_kode\": null, \"l3_nama\": null}",
       "kategori": "Pendapatan",
+      "jalur": "4 Pendapatan",
+      "intent_measures": [
+        {
+          "label": "PAD",
+          "kategori_infer": "Pendapatan"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:4.41.414",
+    "raw_id": "APBD:2025:4.41.414",
+    "distance": 0.34994298219680786,
+    "kode_unik": "4.41.414",
+    "kategori": "Pendapatan",
+    "level": "3",
+    "versi": "2025",
+    "jalur": "4 Pendapatan › 41 PAD",
+    "document": "Akun: 414. Lain-Lain PAD yang Sah (Kategori: Pendapatan)\n\nDefinisi:\nKelompok 414 menampung penerimaan PAD di luar pajak, retribusi, dan hasil pengelolaan kekayaan daerah yang dipisahkan, mencakup hasil pemanfaatan/penjualan BMD yang tidak dipisahkan, jasa giro/bunga, denda, selisih kurs, BLUD, pengembalian, hingga penerimaan karena putusan pengadilan. PP 12/2019 memberikan daftar dasar a–p, sementara Permendagri 15/2024 menegaskan pengelompokan objek dan memperkenalkan objek baru seperti Pungutan bagi Wisatawan Asing (kontekstual Bali) serta hasil pengelolaan Dana Abadi Daerah (DAD) dan Dana Cadangan. Untuk kueri, frasa seperti “jasa giro”, “denda pajak/retribusi”, “selisih kurs”, “pendapatan BLUD”, “pungutan wisatawan asing”, atau “hasil pengelolaan DAD” dipetakan ke 414.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Lain-Lain PAD yang Sah?\nPAD selain pajak, retribusi, dan hasil BUMD\nHasil penjualan BMD yang tidak dipisahkan\nHasil pemanfaatan BMD yang tidak dipisahkan (cth: sewa)\nHasil kerja sama daerah\nJasa giro\nPendapatan bunga\nHasil pengelolaan dana bergulir\nPenerimaan atas tuntutan ganti kerugian Keuangan Daerah (TGR)\nPenerimaan komisi, potongan\nPenerimaan keuntungan dari selisih nilai tukar rupiah (selisih kurs)\nPendapatan denda atas keterlambatan pelaksanaan pekerjaan\nPendapatan denda pajak daerah\nPendapatan denda retribusi daerah\nPendapatan denda atas pelanggaran Perda\nPendapatan hasil eksekusi atas jaminan\nPendapatan dari pengembalian\nPendapatan BLUD (Badan Layanan Umum Daerah)\nPendapatan berdasarkan putusan pengadilan (Inkracht)\nPendapatan Zakat, Infaq, Shadaqah, dan Wakaf (ZISWAF)\nPungutan bagi Wisatawan Asing (Provinsi Bali)\nHasil pengelolaan Dana Abadi Daerah (DAD)\nHasil pengelolaan Dana Cadangan\nPP 12/2019 Pasal 31 ayat (4)\nPermendagri 15/2024\nDenda retribusi parkir masuk akun apa?\nBunga deposito Pemda masuk mana?",
+    "metadata": {
+      "kualitas_json": "{\"kelengkapan_sumber\": \"sedang\", \"konsistensi\": \"tinggi\"}",
+      "kategori": "Pendapatan",
+      "router_hint": "4 pendapatan › 41 pad",
+      "checksum": "be4169babf29a87ab1e4113507ab4baa09100f4eea57bfed413c484f8d3f75d2",
+      "nilai_di_basis_data": "414. Lain-Lain PAD yang Sah",
+      "versi": "2025",
+      "jalur": "4 Pendapatan › 41 PAD",
+      "kode_unik": "4.41.414",
+      "file_path": "./rag/account_definition\\L3_4-41-414_lain-lain-pad-yang-sah.md",
+      "alias_join": "",
+      "level": "3",
+      "status_definisi": "eksplisit",
+      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": \"41\", \"l2_nama\": \"PAD\", \"l3_kode\": null, \"l3_nama\": null}",
+      "intent_measures": [
+        {
+          "label": "PAD",
+          "kategori_infer": "Pendapatan"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:4",
+    "raw_id": "APBD:2025:4",
+    "distance": 0.3609873056411743,
+    "kode_unik": "4",
+    "kategori": "Pendapatan",
+    "level": "1",
+    "versi": "2025",
+    "jalur": "",
+    "document": "Akun: 4. Pendapatan (Kategori: Pendapatan)\n\nDefinisi:\n“Pendapatan” (L1=4) mencakup semua penerimaan uang ke RKUD yang tidak perlu dibayar kembali dan diakui sebagai penambah ekuitas, yang secara klasifikasi terdiri dari 41 (PAD), 42 (Transfer/TKD), dan 43 (Pendapatan Lainnya). Definisi umum dan struktur klasifikasi diatur di PP 12/2019 dan dirinci tata kelolanya per TA pada Permendagri 15/2024, sementara definisi yuridis ringkas termuat di UU 1/2022. Pemetaan kueri: pajak/retribusi/BLUD → 41; DAU/DAK/DBH/Dana Insentif Fiskal → 42; hibah/CSR/TSL, dana darurat, dan penerimaan sektoral khusus (mis. bonus panas bumi, IUPK) → 43.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Pendapatan Daerah?\nTotal Pendapatan APBD\nDefinisi Pendapatan PP 12/2019\nPenerimaan uang melalui Rekening Kas Umum Daerah (RKUD)\nPenerimaan yang tidak perlu dibayar kembali\nPenambah ekuitas\nPenambah nilai kekayaan bersih\nKlasifikasi Pendapatan\nPendapatan Asli Daerah (PAD) - 41\nPendapatan Transfer (TKDD/TKD) - 42\nLain-lain Pendapatan Daerah yang sah - 43\nPajak Daerah\nRetribusi Daerah\nDAU (Dana Alokasi Umum)\nDAK (Dana Alokasi Khusus)\nDBH (Dana Bagi Hasil)\nDana Insentif Fiskal\nHibah (431)\nCSR / TSL\nDana Darurat (432)\nBonus produksi panas bumi\nBagi hasil IUPK\nPendapatan BLUD (bagian dari 414)\nBOSP (Bantuan Operasional Satuan Pendidikan)\nBOK (Bantuan Operasional Kesehatan) Puskesmas\nDana Kapitasi\nPenerimaan tidak melalui RKUD\nMekanisme intersep\nPengesahan pendapatan\nApakah pinjaman termasuk pendapatan?\nApakah Dana Desa pendapatan Pemda?\nPP 12 2019 Pasal 28\nUU 1 2022 Definisi Pendapatan",
+    "metadata": {
+      "versi": "2025",
+      "hierarki_json": "{\"l1_kode\": null, \"l1_nama\": null, \"l2_kode\": null, \"l2_nama\": null, \"l3_kode\": null, \"l3_nama\": null}",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
+      "checksum": "04807e3583ab29e64d5f3a59088277d62f550d98f16781f38b94a5f2b716548c",
+      "level": "1",
+      "nilai_di_basis_data": "4. Pendapatan",
+      "kode_unik": "4",
+      "jalur": "",
+      "kategori": "Pendapatan",
+      "router_hint": "pendapatan daerah",
+      "alias_join": "pendapatan daerah",
+      "file_path": "./rag/account_definition\\L1_4_pendapatan.md",
+      "status_definisi": "eksplisit",
+      "intent_measures": [
+        {
+          "label": "PAD",
+          "kategori_infer": "Pendapatan"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:4.41.411",
+    "raw_id": "APBD:2025:4.41.411",
+    "distance": 0.3647509813308716,
+    "kode_unik": "4.41.411",
+    "kategori": "Pendapatan",
+    "level": "3",
+    "versi": "2025",
+    "jalur": "4 Pendapatan › 41 PAD",
+    "document": "Akun: 411. Pajak Daerah (Kategori: Pendapatan)\n\nDefinisi: Pajak Daerah adalah kontribusi wajib kepada Daerah yang bersifat memaksa, tanpa imbalan langsung, untuk keperluan Daerah sebesar-besarnya kemakmuran rakyat. Jenis pajak ditetapkan dalam UU 1/2022 dan dibagi menurut kewenangan provinsi serta kabupaten/kota; pemungutan mengikuti skema penetapan kepala daerah atau perhitungan sendiri (self-assessment) sesuai jenisnya. Hanya jenis pada Pasal 4 yang boleh dipungut; terdapat opsen, bagi hasil, dan sebagian penerimaan diarahkan penggunaannya, dengan ketentuan efektif dan penandaan dibimbing Permendagri 15/2024.\n\nIstilah Terkait & Pertanyaan Pengguna: Apa itu Pajak Daerah? Jenis pajak daerah provinsi Jenis pajak daerah kabupaten/kota PKB (Pajak Kendaraan Bermotor) BBNKB (Bea Balik Nama Kendaraan Bermotor) PAB (Pajak Alat Berat) PBBKB (Pajak Bahan Bakar Kendaraan Bermotor) PAP (Pajak Air Permukaan) Pajak Rokok PBB-P2 (Pajak Bumi dan Bangunan Perdesaan dan Perkotaan) BPHTB (Bea Perolehan Hak atas Tanah dan Bangunan) PBJT (Pajak Barang dan Jasa Tertentu) Pajak Reklame PAT (Pajak Air Tanah) Pajak MBLB (Pajak Mineral Bukan Logam dan Batuan) Pajak Sarang Burung Walet Apa itu Opsen Pajak? Opsen PKB Opsen BBNKB Opsen Pajak MBLB Tarif Opsen PKB 66% Tarif Opsen BBNKB 66% Tarif Opsen Pajak MBLB 25% Kapan opsen pajak berlaku? (5 Januari 2025) UU 1/2022 (HKPD) PP 35/2023 Permendagri 15/2024 Kontribusi wajib Bersifat memaksa Tanpa imbalan langsung Pemungutan penetapan Kepala Daerah (official assessment) Pemungutan perhitungan sendiri (self-assessment) SKPD (surat ketetapan pajak daerah) SPPT (surat pemberitahuan pajak terutang) SPTPD (surat pemberitahuan pajak daerah) Wajib Pajak (WP) Bagi hasil PBBKB Bagi hasil PAP Bagi hasil Pajak Rokok Earmarking pajak Penggunaan diarahkan (earmarked) Pasal 4 UU 1/2022 Pasal 81 UU 1/2022 (Opsen) Pasal 85 UU 1/2022 (Bagi Hasil) Pasal 86 UU 1/2022 (Penggunaan Diarahkan)",
+    "metadata": {
+      "versi": "2025",
+      "checksum": "cc88301ac806fff628d55f488fae47e2ecd794f9de078675112d37837338d7da",
+      "alias_join": "",
+      "kode_unik": "4.41.411",
+      "jalur": "4 Pendapatan › 41 PAD",
+      "nilai_di_basis_data": "411. Pajak Daerah",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
+      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": \"41\", \"l2_nama\": \"PAD\", \"l3_kode\": null, \"l3_nama\": null}",
+      "router_hint": "4 pendapatan › 41 pad",
+      "file_path": "./rag/account_definition\\L3_4-41-411_pajak-daerah.md",
+      "level": "3",
+      "kategori": "Pendapatan",
+      "status_definisi": "eksplisit",
+      "intent_measures": [
+        {
+          "label": "PAD",
+          "kategori_infer": "Pendapatan"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:4.43",
+    "raw_id": "APBD:2025:4.43",
+    "distance": 0.375202476978302,
+    "kode_unik": "4.43",
+    "kategori": "Pendapatan",
+    "level": "2",
+    "versi": "2025",
+    "jalur": "4 Pendapatan",
+    "document": "Akun: 43. Pendapatan Lainnya (Kategori: Pendapatan)\n\nDefinisi:\nKelompok “Pendapatan Lainnya” menampung penerimaan di luar PAD (41x) dan TKDD (42x), yang pada level L3 terdiri dari 431 (Hibah), 432 (Dana Darurat), dan 433 (Lain-lain Pendapatan sesuai ketentuan peraturan perundang-undangan). Sumbernya meliputi bantuan/hibah yang tidak mengikat, dana darurat pascabencana dari APBN, serta penerimaan khusus yang secara eksplisit diperintahkan regulasi sektoral (mis. bonus produksi panas bumi, bagi hasil IUPK, dll). Untuk pemetaan kueri: kata kunci “hibah/CSR/TSL” → 431; “dana darurat bencana” → 432; “bonus produksi panas bumi/IUPK/kontribusi sah tak mengikat/pendapatan khusus sektoral” → 433.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Pendapatan Lainnya?\nPerbedaan PAD, TKDD, dan Pendapatan Lainnya\nPendapatan Hibah (431)\nDana Darurat (432)\nLain-lain Pendapatan sesuai ketentuan (433)\nPendapatan CSR\nPendapatan TSL (Tanggung Jawab Sosial dan Lingkungan)\nDana darurat bencana dari APBN\nDana darurat pascabencana\nBonus produksi panas bumi\nBagi hasil pemegang IUPK\nDividen divestasi\nKontribusi sah tak mengikat\nPendapatan khusus sektoral\nPerbedaan 414 (Lain-lain PAD) dan 43x (Pendapatan Lainnya)\nPP 12 2019 Pasal 46",
+    "metadata": {
+      "alias_join": "lain-lain Pendapatan Daerah yang sah",
+      "router_hint": "lain-lain pendapatan daerah yang sah 4 pendapatan",
+      "status_definisi": "eksplisit",
+      "checksum": "0dc4c4d8c9e0521e72f9c557d946d3445893c711cf7ab910b1dd42d9871b4bda",
+      "jalur": "4 Pendapatan",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
       "level": "2",
       "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": null, \"l2_nama\": null, \"l3_kode\": null, \"l3_nama\": null}",
-      "kode_unik": "4.41",
-      "status_definisi": "eksplisit",
-      "checksum": "72c96f0c3ef98290efd47ff013c28675b01f739f9ad818d80341319ce7313d59",
-      "versi": "2025",
-      "jalur": "4 Pendapatan"
-    }
-  },
-  {
-    "base_id": "APBD:2025:4.43.431",
-    "raw_id": "APBD:2025:4.43.431",
-    "distance": 0.29654502868652344,
-    "kode_unik": "4.43.431",
-    "kategori": "Pendapatan",
-    "level": "3",
-    "versi": "2025",
-    "jalur": "4 Pendapatan › 43 Pendapatan Lainnya",
-    "document": "Akun: 431. Pendapatan Hibah (Kategori: Pendapatan)\n\nDefinisi:\nPendapatan Hibah adalah bantuan dalam bentuk uang/barang/jasa yang bersifat tidak mengikat dari pemerintah pusat/daerah lain, masyarakat, atau badan/organisasi dalam/luar negeri untuk menunjang penyelenggaraan urusan pemerintahan daerah. Klasifikasi Permendagri mencakup sumber hibah (pusat, pemda lain, kelompok masyarakat/perorangan, badan/organisasi DN/LN) dan mengakui “tanggung jawab sosial dan lingkungan (TJSL/CSR)” sebagai pendapatan hibah. Gunakan akun 431 bila sifatnya hibah (non-binding, tanpa perhitungan timbal-balik); bila berupa transfer antardaerah dengan karakter bantuan keuangan, petakan ke 422.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Pendapatan Hibah?\nBantuan uang, barang, atau jasa\nSifat hibah: tidak mengikat\nBantuan tanpa konsekuensi kewajiban\nBantuan tidak berdasarkan perhitungan tertentu\nHibah dari Pemerintah Pusat\nHibah dari Pemerintah Daerah Lainnya\nHibah dari Kelompok Masyarakat/Perorangan Dalam Negeri\nHibah dari Badan/Lembaga/Organisasi Dalam Negeri/Luar Negeri\nPendapatan CSR (Corporate Social Responsibility)\nPendapatan TJSL (Tanggung Jawab Sosial dan Lingkungan)\nCSR perusahaan masuk akun apa?\nSumbangan Pihak Ketiga\nHibah dari PT. Jasa Raharja\nBantuan operasional kesamsatan\nBantuan tim pembina SAMSAT\nSWDKLLJ (Sumbangan Wajib Dana Kecelakaan Lalu Lintas Jalan)\nHibah untuk Daerah Otonomi Baru (DOB)\nBeda hibah (431) dengan Bantuan Keuangan (422)\nPP 12/2019 Pasal 47\nPermendagri 15/2024",
-    "metadata": {
-      "versi": "2025",
-      "nilai_di_basis_data": "431. Pendapatan Hibah",
-      "jalur": "4 Pendapatan › 43 Pendapatan Lainnya",
-      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
-      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": \"43\", \"l2_nama\": \"Pendapatan Lainnya\", \"l3_kode\": null, \"l3_nama\": null}",
-      "kode_unik": "4.43.431",
-      "alias_join": "",
-      "status_definisi": "eksplisit",
+      "nilai_di_basis_data": "43. Pendapatan Lainnya",
       "kategori": "Pendapatan",
-      "level": "3",
-      "checksum": "755814bb7b755e02b5f48f8cc514e9fcc6a70ba73b252a8c31494fb54d634501",
-      "file_path": "./rag/account_definition\\L3_4-43-431_pendapatan-hibah.md",
-      "router_hint": "4 pendapatan › 43 pendapatan lainnya"
-    }
-  },
-  {
-    "base_id": "APBD:2025:4.43.422",
-    "raw_id": "APBD:2025:4.43.422",
-    "distance": 0.2965608835220337,
-    "kode_unik": "4.43.422",
-    "kategori": "Pendapatan",
-    "level": "3",
-    "versi": "2025",
-    "jalur": "4 Pendapatan › 43 Pendapatan Lainnya",
-    "document": "Akun: 422. Pendapatan Transfer Antar Daerah (Kategori: Pendapatan)\n\nDefinisi:\nPendapatan Transfer Antar Daerah adalah penerimaan yang berasal dari pemerintah daerah lain, terdiri atas Pendapatan Bagi Hasil dan Bantuan Keuangan. Bagi hasil untuk kabupaten/kota yang bersumber dari provinsi mencakup bagian dari penerimaan PBBKB, PAP, dan Pajak Rokok sesuai pengaturan Perda provinsi. Bantuan keuangan dapat bersifat umum (pemerataan/kerja sama) atau khusus (tujuan tertentu) dan dianggarkan pada APBD penerima sesuai belanja bantuan pada APBD pemberi.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Pendapatan Transfer Antar Daerah?\nTransfer antar-daerah\nPendapatan Bagi Hasil (antar daerah)\nBantuan Keuangan (antar daerah)\nBagi hasil dari provinsi ke kabupaten/kota\nBagi hasil PBBKB\nBagi hasil PAP (Pajak Air Permukaan)\nBagi hasil Pajak Rokok\nPerda provinsi tentang bagi hasil\nBelanja bagi hasil pajak (di APBD pemberi)\nEarmarking Pajak Rokok (50% kesehatan/penegakan hukum)\nBantuan Keuangan Umum (BKU)\nBantuan Keuangan Khusus (BKK)\nBantuan keuangan dari provinsi\nBantuan keuangan dari kabupaten/kota lain\nBantuan rangka kerja sama daerah\nBantuan pemerataan kemampuan keuangan\nBantuan tujuan tertentu\nBelanja bantuan keuangan (di APBD pemberi)\nPenerimaan dari pemerintah daerah lain\nPP 12/2019 Pasal 31\nPP 12/2019 Pasal 44\nPP 12/2019 Pasal 45\nPermendagri 15/2024",
-    "metadata": {
-      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": \"43\", \"l2_nama\": \"Pendapatan Lainnya\", \"l3_kode\": null, \"l3_nama\": null}",
-      "nilai_di_basis_data": "422. Pendapatan Transfer Antar Daerah",
       "versi": "2025",
-      "checksum": "01520cb4fb308f9278374059eaa10f05a91962922f72d772430ace6f46602921",
-      "kategori": "Pendapatan",
-      "router_hint": "4 pendapatan › 43 pendapatan lainnya",
-      "level": "3",
-      "file_path": "./rag/account_definition\\L3_4-43-422_pendapatan-transfer-antar-daerah.md",
-      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
-      "alias_join": "",
-      "kode_unik": "4.43.422",
-      "status_definisi": "implisit",
-      "jalur": "4 Pendapatan › 43 Pendapatan Lainnya"
+      "file_path": "./rag/account_definition\\L2_4-43_pendapatan-lainnya.md",
+      "kode_unik": "4.43",
+      "intent_measures": [
+        {
+          "label": "PAD",
+          "kategori_infer": "Pendapatan"
+        }
+      ]
     }
   },
   {
     "base_id": "APBD:2025:4.41.413",
     "raw_id": "APBD:2025:4.41.413",
-    "distance": 0.29708027839660645,
+    "distance": 0.38582199811935425,
     "kode_unik": "4.41.413",
     "kategori": "Pendapatan",
     "level": "3",
@@ -192,19 +426,89 @@
     "jalur": "4 Pendapatan › 41 PAD",
     "document": "Akun: 413. Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan (Kategori: Pendapatan)\n\nDefinisi:\nHasil Pengelolaan Kekayaan Daerah yang Dipisahkan adalah penerimaan daerah dari hasil penyertaan modal (kepemilikan ekuitas) pada BUMD/entitas lain. Permendagri menegaskan substansi ini dan memberi rambu manfaat ekonomi yang lazim berupa dividen, bunga, dan bagi hasil serta indikator manfaat lain. Untuk keperluan pemetaan akun, kata kunci yang paling relevan sebagai pendapatan adalah “dividen”, “bagian laba”, atau “bagi hasil” dari entitas yang disertai modal daerah.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan?\nPenerimaan atas hasil penyertaan modal daerah\nDividen BUMD masuk akun apa?\nBagian laba BUMD dicatat dimana?\nHasil BUMD\nPenyertaan Modal Daerah (PMD)\nInvestasi pemerintah daerah\nDividen (Deviden)\nBagian laba atas penyertaan modal\nBagi hasil investasi\nKeuntungan BUMD\nManfaat ekonomi investasi pemda\nKekayaan daerah yang dipisahkan\nPP 12/2019 Pasal 31\nPermendagri 15/2024\nBeda 413 dengan bunga/jasa giro\nBeda hasil penyertaan modal dengan bunga deposito",
     "metadata": {
-      "kualitas_json": "{\"kelengkapan_sumber\": \"sedang\", \"konsistensi\": \"tinggi\"}",
-      "router_hint": "4 pendapatan › 41 pad",
-      "versi": "2025",
+      "status_definisi": "eksplisit",
+      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": \"41\", \"l2_nama\": \"PAD\", \"l3_kode\": null, \"l3_nama\": null}",
       "kategori": "Pendapatan",
       "nilai_di_basis_data": "413. Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan",
-      "jalur": "4 Pendapatan › 41 PAD",
-      "status_definisi": "eksplisit",
-      "kode_unik": "4.41.413",
-      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": \"41\", \"l2_nama\": \"PAD\", \"l3_kode\": null, \"l3_nama\": null}",
-      "file_path": "./rag/account_definition\\L3_4-41-413_hasil-pengelolaan-kekayaan-daerah-yang-dipisahkan.md",
-      "level": "3",
       "checksum": "4ea0821bf5c0ca8df23c633f562cd7d965585bac5a0cdf6b06e86fcd3d1b9ff9",
-      "alias_join": ""
+      "versi": "2025",
+      "kode_unik": "4.41.413",
+      "file_path": "./rag/account_definition\\L3_4-41-413_hasil-pengelolaan-kekayaan-daerah-yang-dipisahkan.md",
+      "router_hint": "4 pendapatan › 41 pad",
+      "alias_join": "",
+      "jalur": "4 Pendapatan › 41 PAD",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"sedang\", \"konsistensi\": \"tinggi\"}",
+      "level": "3",
+      "intent_measures": [
+        {
+          "label": "PAD",
+          "kategori_infer": "Pendapatan"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:4.43.433",
+    "raw_id": "APBD:2025:4.43.433",
+    "distance": 0.39147651195526123,
+    "kode_unik": "4.43.433",
+    "kategori": "Pendapatan",
+    "level": "3",
+    "versi": "2025",
+    "jalur": "4 Pendapatan › 43 Pendapatan Lainnya",
+    "document": "Akun: 433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan (Kategori: Pendapatan)\n\nDefinisi:\n“Lain-lain pendapatan sesuai ketentuan peraturan perundang-undangan” adalah pos pendapatan di luar PAD dan TKDD reguler yang secara eksplisit diamanatkan oleh regulasi sektoral/khusus. Contoh utama mencakup kapitasi JKN FKTP, klaim layanan kesehatan nonkapitasi, pembagian keuntungan IUPK (porsi ke daerah), bonus produksi panas bumi, bonus tandatangan/produksi migas (khusus Aceh), serta penerimaan khusus seperti lumpsum PKP2B Generasi 1 dan dividen hasil divestasi saham IUP/IUPK sesuai ketentuan. Beberapa butir bersifat daerah/komoditas-spesifik (mis. Bali, Aceh, panas bumi) sehingga pemetaan akun harus memeriksa sumber hukum dan kondisi pemicu pada dokumen sumber.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan?\nPendapatan Dana Kapitasi JKN pada FKTP\nDana Kapitasi JKN masuk akun apa?\nPendapatan Klaim Pelayanan Kesehatan/Nonkapitasi\nPendapatan nonkapitasi JKN\nPendapatan Bagi Hasil Pemegang IUPK (Mineral Logam dan Batubara)\nBagi hasil IUPK 6% untuk daerah\nKeuntungan bersih IUPK (1,5% prov, 2,5% kab/kota penghasil, 2% kab/kota lain)\nPendapatan Bonus Produksi Panas Bumi\nEarmarking bonus panas bumi (≥50% masyarakat sekitar PLTP)\nPendapatan Bonus Tandatangan (Pemerintah Aceh)\nPendapatan Bonus Produksi (Pemerintah Aceh)\nBonus migas Aceh (Production Sharing Contract)\nPendapatan Pembayaran Tetap (Lumpsum Payment) PKP2B Generasi 1\nPendapatan Divestasi Saham pada Pemegang IUP dan IUPK (PMA)\nKontribusi dari Sumber Lain yang Sah dan Tidak Mengikat (Provinsi Bali)\nUU 15/2023 (Bali)\nPendapatan yang diamanatkan regulasi sektoral\nPendapatan di luar PAD dan TKDD reguler\nPermendagri 15/2024",
+    "metadata": {
+      "level": "3",
+      "status_definisi": "implisit",
+      "nilai_di_basis_data": "433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+      "kode_unik": "4.43.433",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"rendah\", \"konsistensi\": \"tinggi\"}",
+      "checksum": "53fd21b5739e4a5b8a71e3ff668b2fd35d89efa2c4a2f00cf65549e81ee9b556",
+      "kategori": "Pendapatan",
+      "jalur": "4 Pendapatan › 43 Pendapatan Lainnya",
+      "alias_join": "",
+      "file_path": "./rag/account_definition\\L3_4-43-433-lain-lain-pendapatan-sesuai-dengan-ketentuan-peraturan-perundang-undanga.md",
+      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": \"43\", \"l2_nama\": \"Pendapatan Lainnya\", \"l3_kode\": null, \"l3_nama\": null}",
+      "router_hint": "4 pendapatan › 43 pendapatan lainnya",
+      "versi": "2025",
+      "intent_measures": [
+        {
+          "label": "PAD",
+          "kategori_infer": "Pendapatan"
+        }
+      ]
+    }
+  },
+  {
+    "base_id": "APBD:2025:4.42",
+    "raw_id": "APBD:2025:4.42",
+    "distance": 0.3973630666732788,
+    "kode_unik": "4.42",
+    "kategori": "Pendapatan",
+    "level": "2",
+    "versi": "2025",
+    "jalur": "4 Pendapatan",
+    "document": "Akun: 42. TKDD (Kategori: Pendapatan)\n\nDefinisi:\nTKDD mencakup seluruh pendapatan transfer ke daerah: (i) Transfer Pemerintah Pusat/“TKD” dari APBN (DBH, DAU, DAK, Dana Otonomi Khusus, Dana Keistimewaan, dan Dana Insentif Fiskal), serta (ii) Transfer antar-daerah (bagi hasil antardaerah dan bantuan keuangan). Pada level L3, kelompok ini dipecah minimal menjadi 421 (Transfer Pemerintah Pusat) dan 422 (Transfer Antar Daerah). Untuk pemetaan kueri, istilah seperti “DAU/DAK/DBH/CHT/Otsus/Keistimewaan/Insentif Fiskal” diarahkan ke 421, sedangkan “bagi hasil provinsi ke kab/kota” atau “bantuan keuangan provinsi/kab/kota” diarahkan ke 422.\n\nIstilah Terkait & Pertanyaan Pengguna:\nApa itu TKDD?\nApa itu TKD?\nPendapatan Transfer\nTransfer ke Daerah\nDana dari APBN\nTransfer Pemerintah Pusat (421)\nTransfer Antar Daerah (422)\nDBH (Dana Bagi Hasil)\nDAU (Dana Alokasi Umum)\nDAK (Dana Alokasi Khusus)\nDAK Fisik\nDAK Non-Fisik\nDana Otonomi Khusus (Otsus)\nDana Keistimewaan\nDana Insentif Fiskal (DIF)\nDBH CHT (Cukai Hasil Tembakau)\nDBH SDA (Sumber Daya Alam)\nBagi hasil antardaerah\nBantuan keuangan antardaerah\nBagi hasil provinsi ke kab/kota\nBantuan keuangan provinsi/kab/kota\nPerbedaan PAD dan Pendapatan Transfer\nApakah hibah termasuk TKDD?\nApakah Dana Desa termasuk TKDD?\nDana Desa adalah pendapatan APBDes\nDana Perimbangan (nomenklatur lama/dinonaktifkan)\nPP 12 2019 Pasal 34\nUU 1 2022 TKD\nPermendagri 15 2024 Pendapatan Transfer",
+    "metadata": {
+      "versi": "2025",
+      "router_hint": "pendapatan transfer; tkd 4 pendapatan",
+      "nilai_di_basis_data": "42. TKDD",
+      "hierarki_json": "{\"l1_kode\": \"4\", \"l1_nama\": \"Pendapatan\", \"l2_kode\": null, \"l2_nama\": null, \"l3_kode\": null, \"l3_nama\": null}",
+      "status_definisi": "eksplisit",
+      "level": "2",
+      "checksum": "a492882ae55734fb4c7ffb0ff0e3755718cb10ad5c0d620dcdfbc35c54039a19",
+      "kode_unik": "4.42",
+      "alias_join": "pendapatan transfer; TKD",
+      "file_path": "./rag/account_definition\\L2_4-42_tkdd.md",
+      "kualitas_json": "{\"kelengkapan_sumber\": \"tinggi\", \"konsistensi\": \"tinggi\"}",
+      "jalur": "4 Pendapatan",
+      "kategori": "Pendapatan",
+      "intent_measures": [
+        {
+          "label": "PAD",
+          "kategori_infer": "Pendapatan"
+        }
+      ]
     }
   }
 ]

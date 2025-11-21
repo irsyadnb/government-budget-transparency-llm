@@ -5,7 +5,7 @@
 #
 # Fungsi:
 # - Mengambil intent JSON (hasil dari IntentNormalizer).
-# - Meng-embed field intent["retrieval_embedding_text"] dengan Gemini embedding
+# - Meng-embed beberapa sub-kueri (per measure) dengan Gemini embedding
 #   (task_type=RETRIEVAL_QUERY).
 # - Query ke ChromaDB (vector store akun APBD) dan mengembalikan daftar akun
 #   paling relevan (level 1/2/3) yang sudah digabung per base-id.
@@ -17,16 +17,11 @@
 #
 # Cara pakai sebagai modul:
 #   from rag.account_retriever import retrieve_accounts
-#   intents = normalizer.normalize(query)
+#   intent = normalizer.normalize(query)
 #   results = retrieve_accounts(intent)
 #
 # Cara pakai sebagai CLI (debug/manual):
 #   python -m rag.account_retriever --intent-file ./intent_sample.json --k 8
-#
-# Prasyarat:
-#   pip install -U "google-genai>=1.0.0" "chromadb>=0.5.5" python-dotenv numpy
-#   dan set:
-#     GOOGLE_API_KEY=...   # atau GEMINI_API_KEY=...
 #
 
 import argparse
@@ -46,7 +41,6 @@ from google.genai import types
 # Konstanta path & koleksi
 # -----------------------------
 
-# Lokasi default DB: ./backend/rag/chroma_db (relatif terhadap file ini)
 _THIS_DIR = Path(__file__).resolve().parent
 DEFAULT_DB_PATH = str(_THIS_DIR / "chroma_db")
 DEFAULT_COLLECTION_NAME = "apbd_accounts"
@@ -64,7 +58,12 @@ class GeminiEmbedder:
     - Jika dimensi != 3072, vektor dinormalisasi agar konsisten dengan cosine.
     """
 
-    def __init__(self, api_key: str, model: str = "gemini-embedding-001", output_dimensionality: int = None):
+    def __init__(
+        self,
+        api_key: str,
+        model: str = "gemini-embedding-001",
+        output_dimensionality: int = None,
+    ):
         self.client = genai.Client(api_key=api_key)
         self.model = model
         self.dim = output_dimensionality
@@ -74,7 +73,7 @@ class GeminiEmbedder:
         Meng-embed teks kueri untuk RAG akun.
 
         Parameter:
-        - text: string, biasanya intent["retrieval_embedding_text"].
+        - text: string, biasanya frasa nama measure + hints.
 
         Return:
         - list float (vektor embedding).
@@ -122,7 +121,7 @@ def group_by_base_id(
     """
     Gabungkan hasil multi-segmen ke base-id yang sama.
 
-    - Input: daftar hasil (id bisa mengandung '#1', '#2', ...)
+    - Input: daftar hasil (id bisa mengandung '#1', '#2', ...).
     - Output: satu hasil terbaik per base-id (jarak paling kecil).
 
     base-id:
@@ -134,18 +133,16 @@ def group_by_base_id(
         tup = (_id, metas[i], docs[i], dists[i])
         if base not in best or dists[i] < best[base][3]:
             best[base] = tup
-    # Urut berdasarkan distance (kecil = lebih mirip)
     return sorted(best.values(), key=lambda x: x[3])
 
 
 # -----------------------------
-# Deteksi kategori dari intent
+# Deteksi kategori dari teks / measures
 # -----------------------------
 
 def _detect_kategori_from_text(text: str) -> str:
     """
-    Heuristik sederhana seperti di query_apbd.py,
-    tetapi diterapkan pada retrieval_embedding_text / retrieval_hint.
+    Heuristik sederhana untuk mendeteksi kategori dari teks bebas.
 
     Return:
     - "Pendapatan" | "Belanja" | "Pembiayaan" | ""
@@ -160,54 +157,118 @@ def _detect_kategori_from_text(text: str) -> str:
     return ""
 
 
-def _detect_kategori_from_measures(intent: Dict[str, Any]) -> str:
-    """
-    Mencoba menentukan kategori (Pendapatan/Belanja/Pembiayaan)
-    dari intent["measures"][*]["measure_type"].
+def _kategori_from_measure_type(measure_type: str) -> str:
+    mt = (measure_type or "").strip().lower()
+    if mt == "pendapatan":
+        return "Pendapatan"
+    if mt == "belanja":
+        return "Belanja"
+    if mt == "pembiayaan":
+        return "Pembiayaan"
+    return ""
 
-    Jika semua measure_type konsisten (hanya 1 jenis yang dominan),
-    gunakan itu. Jika bercampur atau kosong → kembalikan "".
+
+def infer_kategori_for_retrieval(intent: Dict[str, Any]) -> str:
+    """
+    Versi lama (fallback) untuk menentukan filter metadata 'kategori':
+
+    1) Dari measure_type (jika semua konsisten → satu kategori).
+    2) Jika gagal, dari retrieval_embedding_text + retrieval_hint.
     """
     measures = intent.get("measures") or []
     types = set()
     for m in measures:
         if not isinstance(m, dict):
             continue
-        t = (m.get("measure_type") or "").strip().lower()
-        if not t:
-            continue
-        # Hanya ambil tiga jenis utama
-        if t in {"pendapatan", "belanja", "pembiayaan"}:
-            types.add(t)
+        kat = _kategori_from_measure_type(m.get("measure_type"))
+        if kat:
+            types.add(kat)
+
     if len(types) == 1:
-        t = types.pop()
-        if t == "pendapatan":
-            return "Pendapatan"
-        if t == "belanja":
-            return "Belanja"
-        if t == "pembiayaan":
-            return "Pembiayaan"
-    return ""
+        return types.pop()
 
-
-def infer_kategori_for_retrieval(intent: Dict[str, Any]) -> str:
-    """
-    Strategi gabungan untuk menentukan filter metadata 'kategori' di Chroma:
-
-    1) Coba dari measure_type (jika konsisten) → paling kuat.
-    2) Kalau gagal, lihat retrieval_embedding_text + retrieval_hint.
-    3) Jika masih tidak jelas → return "" (tanpa filter kategori).
-    """
-    # 1) Dari measure_type
-    kat = _detect_kategori_from_measures(intent)
-    if kat:
-        return kat
-
-    # 2) Dari teks retrieval
     ret_text = str(intent.get("retrieval_embedding_text") or "")
     ret_hint = str(intent.get("retrieval_hint") or "")
     kat = _detect_kategori_from_text(ret_text + " " + ret_hint)
     return kat or ""
+
+
+# -----------------------------
+# Bangun sub-kueri per measure
+# -----------------------------
+
+def _uniq(seq: List[str]) -> List[str]:
+    seen = set()
+    out: List[str] = []
+    for s in seq:
+        if s not in seen:
+            seen.add(s)
+            out.append(s)
+    return out
+
+
+def _build_measure_subqueries(intent: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """
+    Membuat daftar sub-kueri RAG per measure.
+
+    Output:
+    [
+      {
+        "label": "Belanja Pegawai",
+        "text": "belanja pegawai; belanja pegawai tidak langsung",
+        "kategori": "Belanja",
+      },
+      {
+        "label": "PAD",
+        "text": "PAD; Pendapatan Asli Daerah",
+        "kategori": "Pendapatan",
+      },
+      ...
+    ]
+
+    Jika tidak ada measures yang bisa dipakai, mengembalikan [].
+    """
+    measures = intent.get("measures") or []
+    subqueries: List[Dict[str, Any]] = []
+
+    for m in measures:
+        if not isinstance(m, dict):
+            continue
+
+        name = (m.get("name") or "").strip()
+        hints = m.get("account_hints") or []
+
+        tokens: List[str] = []
+        if name:
+            tokens.append(name)
+
+        for h in hints:
+            if isinstance(h, str):
+                h = h.strip()
+                if h:
+                    tokens.append(h)
+
+        tokens = _uniq([t for t in tokens if t])
+
+        if not tokens:
+            # Jika measure ini tidak punya nama/hints sama sekali, lewati.
+            continue
+
+        text = "; ".join(tokens)
+        kategori = _kategori_from_measure_type(m.get("measure_type"))
+        if not kategori:
+            # fallback lemah: coba deteksi dari teks measure itu sendiri
+            kategori = _detect_kategori_from_text(text)
+
+        subqueries.append(
+            {
+                "label": name or tokens[0],
+                "text": text,
+                "kategori": kategori,  # boleh "" → tanpa filter kategori
+            }
+        )
+
+    return subqueries
 
 
 # -----------------------------
@@ -225,73 +286,119 @@ def retrieve_accounts(
     """
     Melakukan retrieval akun APBD dari Chroma berdasarkan intent JSON.
 
-    Parameter:
-    - intent: dict, output IntentNormalizer (harus berisi retrieval_embedding_text).
-    - db_path: path direktori ChromaDB (default: ./backend/rag/chroma_db).
-    - collection_name: nama koleksi (default: "apbd_accounts").
-    - model_name: model embedding Gemini (default: "gemini-embedding-001").
-    - output_dimensionality: dimensi output embedding (boleh None).
-    - top_k: jumlah hasil awal dari Chroma.
+    Perubahan penting:
+    - Jika intent berisi banyak measures, akan dilakukan beberapa RAG:
+      satu sub-kueri per measure, dengan kategori per-measure.
+    - Kalau intent tidak punya measures yang layak dipakai, fallback ke
+      perilaku lama: satu kueri dari intent['retrieval_embedding_text'].
 
     Return:
-    - List[dict] hasil gabungan per base-id, masing-masing berisi:
+    - List[dict] hasil gabungan per base-id:
       {
         "base_id": "APBD:2025:511",
-        "raw_id": "APBD:2025:511#1" (bisa None kalau tanpa segmen),
+        "raw_id": "APBD:2025:511#1",
         "distance": float,
         "kode_unik": str,
         "kategori": str,
         "level": str,
         "versi": str,
         "jalur": str,
-        "document": str,        # teks augmented yang di-embed
-        "metadata": {...}       # metadata lengkap dari Chroma
+        "document": str,
+        "metadata": {...}
       }
     """
-    # Ambil API key dari environment / .env
     load_dotenv()
     api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GOOGLE_API_KEY / GEMINI_API_KEY tidak ditemukan di environment/.env.")
 
-    # Ambil retrieval_embedding_text dari intent
-    retrieval_text = str(intent.get("retrieval_embedding_text") or "").strip()
-    if not retrieval_text:
-        raise ValueError("intent['retrieval_embedding_text'] kosong; tidak bisa melakukan RAG akun.")
-
-    # Siapkan koneksi Chroma & embedder
     coll = ensure_collection(db_path=db_path, name=collection_name)
-    embedder = GeminiEmbedder(api_key=api_key, model=model_name, output_dimensionality=output_dimensionality)
-
-    # Tentukan filter kategori (opsional) dari intent
-    where: Dict[str, Any] = {}
-    kat = infer_kategori_for_retrieval(intent)
-    if kat:
-        # metadata 'kategori' di Chroma diisi oleh embed_apbd.py (Pendapatan/Belanja/Pembiayaan)
-        where["kategori"] = kat
-
-    # Embed kueri untuk RAG akun (RETRIEVAL_QUERY)
-    qvec = embedder.embed_query(retrieval_text)
-
-    # Query ke Chroma
-    res = coll.query(
-        query_embeddings=[qvec],
-        n_results=top_k,
-        where=where or None,
-        include=["documents", "metadatas", "distances"],
+    embedder = GeminiEmbedder(
+        api_key=api_key,
+        model=model_name,
+        output_dimensionality=output_dimensionality,
     )
 
-    ids = res.get("ids", [[]])[0]
-    dists = res.get("distances", [[]])[0]
-    docs = res.get("documents", [[]])[0]
-    metas = res.get("metadatas", [[]])[0]
+    # --- Strategi baru: coba per-measure dulu ---
+    subqueries = _build_measure_subqueries(intent)
 
-    if not ids:
+    # Kalau tidak ada measure yang bisa dipakai, fallback ke satu kueri lama.
+    use_single_fallback = len(subqueries) == 0
+
+    all_ids: List[str] = []
+    all_metas: List[Dict[str, Any]] = []
+    all_docs: List[str] = []
+    all_dists: List[float] = []
+
+    if not use_single_fallback:
+        # Multi-measure retrieval:
+        # untuk tiap measure → 1 embedding, 1 query ke Chroma (dengan kategori per-measure).
+        for sq in subqueries:
+            text = sq["text"]
+            kategori = sq.get("kategori") or ""
+
+            where: Dict[str, Any] = {}
+            if kategori:
+                where["kategori"] = kategori
+
+            qvec = embedder.embed_query(text)
+
+            res = coll.query(
+                query_embeddings=[qvec],
+                n_results=top_k,          # per-measure; nanti digabung & di-group
+                where=where or None,
+                include=["documents", "metadatas", "distances"],
+            )
+
+            ids = res.get("ids", [[]])[0]
+            dists = res.get("distances", [[]])[0]
+            docs = res.get("documents", [[]])[0]
+            metas = res.get("metadatas", [[]])[0]
+
+            for i, _id in enumerate(ids):
+                all_ids.append(_id)
+                all_docs.append(docs[i])
+                # clone metadata supaya bisa ditambah info tanpa mengubah versi di Chroma
+                meta = dict(metas[i] or {})
+                # optional: tandai ini hasil untuk measure tertentu (membantu LLM selector)
+                meta.setdefault("intent_measures", [])
+                meta["intent_measures"].append(
+                    {
+                        "label": sq.get("label"),
+                        "kategori_infer": kategori,
+                    }
+                )
+                all_metas.append(meta)
+                all_dists.append(float(dists[i]))
+    else:
+        # Fallback lama: satu kueri dari retrieval_embedding_text
+        retrieval_text = str(intent.get("retrieval_embedding_text") or "").strip()
+        if not retrieval_text:
+            raise ValueError("intent['retrieval_embedding_text'] kosong; tidak bisa melakukan RAG akun.")
+
+        where: Dict[str, Any] = {}
+        kat = infer_kategori_for_retrieval(intent)
+        if kat:
+            where["kategori"] = kat
+
+        qvec = embedder.embed_query(retrieval_text)
+        res = coll.query(
+            query_embeddings=[qvec],
+            n_results=top_k,
+            where=where or None,
+            include=["documents", "metadatas", "distances"],
+        )
+
+        all_ids = res.get("ids", [[]])[0]
+        all_dists = res.get("distances", [[]])[0]
+        all_docs = res.get("documents", [[]])[0]
+        all_metas = res.get("metadatas", [[]])[0]
+
+    if not all_ids:
         return []
 
-    grouped = group_by_base_id(ids, metas, docs, dists)
+    grouped = group_by_base_id(all_ids, all_metas, all_docs, all_dists)
 
-    # Konversi ke bentuk dict yang lebih bersih untuk dipakai LLM pemilih akun
     results: List[Dict[str, Any]] = []
     for raw_id, meta, doc, dist in grouped:
         base_id = raw_id.split("#", 1)[0]
@@ -354,11 +461,10 @@ def _cli():
         "--k",
         type=int,
         default=8,
-        help="Top-k hasil dari Chroma sebelum penggabungan base-id.",
+        help="Top-k hasil dari Chroma per sub-kueri (sebelum penggabungan base-id).",
     )
     args = ap.parse_args()
 
-    # Baca intent dari file JSON
     with open(args.intent_file, "r", encoding="utf-8") as fh:
         intent = json.load(fh)
 

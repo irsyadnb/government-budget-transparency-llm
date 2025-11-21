@@ -1,10 +1,12 @@
 {
   "sql_queries": [
-    "SELECT f.* FROM fact_apbd AS f JOIN dim_account AS a ON f.account_key = a.account_key WHERE a.level1 = '4. Pendapatan' AND f.namapemda_std = 'Kab. Majalengka'"
+    "SELECT f.* FROM fact_apbd AS f JOIN dim_account AS a ON f.account_key = a.account_key WHERE (a.level2a IN ('41. PAD') OR f.account_key IN ('511. Belanja Pegawai')) AND f.pulau = 'Jawa' AND f.provinsi NOT IN ('Provinsi DKI Jakarta', 'Provinsi DI Yogyakarta') AND f.jenis = 'Realisasi'",
+    "SELECT f.* FROM fact_apbd AS f JOIN dim_account AS a ON f.account_key = a.account_key WHERE (a.level2a IN ('41. PAD') OR f.account_key IN ('511. Belanja Pegawai')) AND f.provinsi IN ('Provinsi DKI Jakarta', 'Provinsi DI Yogyakarta') AND f.jenis = 'Realisasi'"
   ],
   "comments": [
-    "Query untuk mengambil baris mentah pendapatan di Kabupaten Majalengka. Menggunakan join ke dim_account untuk filter level 1 dan memfilter langsung di fact_apbd untuk nama pemda."
+    "Query 0: Mengambil baris belanja pegawai (level 3) dan PAD (level 2) untuk Pulau Jawa, kecuali DKI Jakarta dan DI Yogyakarta, untuk jenis Realisasi.",
+    "Query 1: Mengambil baris belanja pegawai (level 3) dan PAD (level 2) untuk DKI Jakarta dan DI Yogyakarta, untuk jenis Realisasi."
   ],
-  "notes_for_visualizer": "Data yang dikembalikan berisi detail pendapatan per transaksi/item untuk Kabupaten Majalengka. Visualizer dapat mengagregasi 'value_idr' berdasarkan atribut yang relevan (misalnya, 'tahun', 'jenis') untuk perbandingan.",
-  "notes_for_evaluator": "Evaluator perlu memeriksa apakah filter '4. Pendapatan' dan 'Kab. Majalengka' sudah tepat diterapkan, serta memastikan tidak ada agregasi yang dilakukan dalam query SQL ini."
+  "notes_for_visualizer": "Query 0 mengumpulkan data untuk Pulau Jawa di luar DKI Jakarta dan DI Yogyakarta. Query 1 mengumpulkan data spesifik untuk DKI Jakarta dan DI Yogyakarta. Visualizer perlu menggabungkan kedua set data ini dan melakukan agregasi rata-rata untuk 'belanja pegawai' (511. Belanja Pegawai) dan 'PAD' (41. PAD) untuk membandingkan kedua kelompok wilayah tersebut.",
+  "notes_for_evaluator": "Evaluator perlu memastikan bahwa filter wilayah (pulau Jawa, pengecualian DKI/DIY, dan spesifik DKI/DIY) sudah tepat. Juga pastikan filter jenis 'Realisasi' dan akun yang diambil (level 2 untuk PAD, level 3 untuk Belanja Pegawai) sudah sesuai dengan selection."
 }
