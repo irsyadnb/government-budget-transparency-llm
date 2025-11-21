@@ -1,0 +1,286 @@
+[
+  {
+    "index": 1,
+    "query": "tolong bandingkan belanja pegawai dan belanja modal per tahun ya.",
+    "feasible": true,
+    "reason_if_rejected": "",
+    "retrieval_embedding_text": "belanja pegawai; belanja modal",
+    "retrieval_hint": "measures: belanja pegawai, belanja modal",
+    "raw_intent": {
+      "query_original": "tolong bandingkan belanja pegawai dan belanja modal per tahun ya.",
+      "query_normalized": "Bandingkan belanja pegawai dan belanja modal per tahun.",
+      "feasible": true,
+      "reason_if_rejected": "",
+      "time": {
+        "from_year": null,
+        "to_year": null,
+        "raw": null
+      },
+      "measures": [
+        {
+          "name": "Belanja Pegawai",
+          "measure_type": "belanja",
+          "account_hints": [
+            "belanja pegawai"
+          ]
+        },
+        {
+          "name": "Belanja Modal",
+          "measure_type": "belanja",
+          "account_hints": [
+            "belanja modal"
+          ]
+        }
+      ],
+      "regions": {
+        "level": "unknown",
+        "include_pulau": [],
+        "include_provinsi": [],
+        "include_namapemda": [],
+        "exclude_provinsi": []
+      },
+      "operations": [
+        "trend",
+        "compare_groups"
+      ],
+      "top_n": null,
+      "constraints": {
+        "jenis": "both",
+        "region_level": null
+      },
+      "visualization_hint": {
+        "preferred": [
+          "line",
+          "bar"
+        ],
+        "comment": "Grafik per tahun menyiratkan tren."
+      },
+      "notes_for_sql_planner": "Pengguna ingin membandingkan 'belanja pegawai' dan 'belanja modal' dari waktu ke waktu (per tahun). Karena tahun tidak spesifik, gunakan seluruh data tahun yang tersedia. Wilayah juga tidak spesifik, gunakan seluruh Indonesia.",
+      "retrieval_embedding_text": "belanja pegawai; belanja modal",
+      "retrieval_hint": "measures: belanja pegawai, belanja modal"
+    }
+  },
+  {
+    "index": 2,
+    "query": "Trend PAD ari 2010 sampe 2020 dalam line chart, fokus ke lonjakan paling besar.",
+    "feasible": true,
+    "reason_if_rejected": "",
+    "retrieval_embedding_text": "PAD; Pendapatan Asli Daerah; tren; lonjakan",
+    "retrieval_hint": "measures: Pendapatan Asli Daerah (PAD); operation: trend; focus: lonjakan",
+    "raw_intent": {
+      "query_original": "Trend PAD ari 2010 sampe 2020 dalam line chart, fokus ke lonjakan paling besar.",
+      "query_normalized": "Tren Pendapatan Asli Daerah (PAD) dari 2010 sampai 2020 dalam line chart, fokus ke lonjakan paling besar.",
+      "feasible": true,
+      "reason_if_rejected": "",
+      "time": {
+        "from_year": 2010,
+        "to_year": 2020,
+        "raw": "2010 sampe 2020"
+      },
+      "measures": [
+        {
+          "name": "Pendapatan Asli Daerah (PAD)",
+          "measure_type": "pendapatan",
+          "account_hints": [
+            "PAD",
+            "Pendapatan Asli Daerah"
+          ]
+        }
+      ],
+      "regions": {
+        "level": "unknown",
+        "include_pulau": [],
+        "include_provinsi": [],
+        "include_namapemda": [],
+        "exclude_provinsi": []
+      },
+      "operations": [
+        "trend",
+        "growth"
+      ],
+      "top_n": null,
+      "constraints": {
+        "jenis": "both",
+        "region_level": null
+      },
+      "visualization_hint": {
+        "preferred": [
+          "line"
+        ],
+        "comment": "fokus ke lonjakan paling besar"
+      },
+      "notes_for_sql_planner": "Perlu mengidentifikasi lonjakan signifikan dalam tren PAD.",
+      "retrieval_embedding_text": "PAD; Pendapatan Asli Daerah; tren; lonjakan",
+      "retrieval_hint": "measures: Pendapatan Asli Daerah (PAD); operation: trend; focus: lonjakan"
+    }
+  },
+  {
+    "index": 3,
+    "query": "SiLPA seluruh provinsi Indonesia tahun 2015-2024, tunjukkan top 5 provinsi dengan SiLPA rata-rata terbesar.",
+    "feasible": true,
+    "reason_if_rejected": "",
+    "retrieval_embedding_text": "SiLPA",
+    "retrieval_hint": "measures: SiLPA",
+    "raw_intent": {
+      "query_original": "SiLPA seluruh provinsi Indonesia tahun 2015-2024, tunjukkan top 5 provinsi dengan SiLPA rata-rata terbesar.",
+      "query_normalized": "SiLPA seluruh provinsi Indonesia tahun 2015-2024, tunjukkan top 5 provinsi dengan SiLPA rata-rata terbesar.",
+      "feasible": true,
+      "reason_if_rejected": "",
+      "time": {
+        "from_year": 2015,
+        "to_year": 2024,
+        "raw": "2015-2024"
+      },
+      "measures": [
+        {
+          "name": "SiLPA",
+          "measure_type": "unknown",
+          "account_hints": [
+            "SiLPA"
+          ]
+        }
+      ],
+      "regions": {
+        "level": "provinsi",
+        "include_pulau": [],
+        "include_provinsi": [],
+        "include_namapemda": [],
+        "exclude_provinsi": []
+      },
+      "operations": [
+        "top_n",
+        "trend"
+      ],
+      "top_n": {
+        "n": 5,
+        "dimension": "provinsi"
+      },
+      "constraints": {
+        "jenis": "both",
+        "region_level": "provinsi"
+      },
+      "visualization_hint": {
+        "preferred": [
+          "bar"
+        ],
+        "comment": "Tampilkan top 5 provinsi dengan rata-rata SiLPA terbesar."
+      },
+      "notes_for_sql_planner": "Hitung rata-rata SiLPA per provinsi selama periode yang ditentukan, lalu urutkan dan ambil 5 teratas.",
+      "retrieval_embedding_text": "SiLPA",
+      "retrieval_hint": "measures: SiLPA"
+    }
+  },
+  {
+    "index": 4,
+    "query": "Belanja pegawai kab/kota di Kaltim, tampilkan rata-rata per kabupaten dan 5 tertinggi.",
+    "feasible": true,
+    "reason_if_rejected": "",
+    "retrieval_embedding_text": "belanja pegawai",
+    "retrieval_hint": "measures: belanja pegawai",
+    "raw_intent": {
+      "query_original": "Belanja pegawai kab/kota di Kaltim, tampilkan rata-rata per kabupaten dan 5 tertinggi.",
+      "query_normalized": "Belanja pegawai kabupaten/kota di Kalimantan Timur, tampilkan rata-rata per kabupaten dan 5 tertinggi.",
+      "feasible": true,
+      "reason_if_rejected": "",
+      "time": {
+        "from_year": null,
+        "to_year": null,
+        "raw": null
+      },
+      "measures": [
+        {
+          "name": "Belanja Pegawai",
+          "measure_type": "belanja",
+          "account_hints": [
+            "belanja pegawai"
+          ]
+        }
+      ],
+      "regions": {
+        "level": "kabkota",
+        "include_pulau": [],
+        "include_provinsi": [
+          "Kalimantan Timur"
+        ],
+        "include_namapemda": [],
+        "exclude_provinsi": []
+      },
+      "operations": [
+        "average",
+        "top_n"
+      ],
+      "top_n": {
+        "n": 5,
+        "dimension": "kabkota"
+      },
+      "constraints": {
+        "jenis": "both",
+        "region_level": "kabkota"
+      },
+      "visualization_hint": {
+        "preferred": [
+          "bar"
+        ],
+        "comment": "Tampilkan rata-rata dan top 5 untuk belanja pegawai di Kaltim."
+      },
+      "notes_for_sql_planner": "Hitung rata-rata belanja pegawai per kabkota di Kaltim, lalu cari 5 kabkota dengan belanja pegawai tertinggi.",
+      "retrieval_embedding_text": "belanja pegawai",
+      "retrieval_hint": "measures: belanja pegawai"
+    }
+  },
+  {
+    "index": 5,
+    "query": "Perbandingan pendapatan daerah Jawa Barat dengan rata-rata nasional, garis tren multi-year.",
+    "feasible": true,
+    "reason_if_rejected": "",
+    "retrieval_embedding_text": "pendapatan daerah",
+    "retrieval_hint": "measures: pendapatan daerah",
+    "raw_intent": {
+      "query_original": "Perbandingan pendapatan daerah Jawa Barat dengan rata-rata nasional, garis tren multi-year.",
+      "query_normalized": "Bandingkan pendapatan daerah Jawa Barat dengan rata-rata nasional, tampilkan tren multi-tahun.",
+      "feasible": true,
+      "reason_if_rejected": "",
+      "time": {
+        "from_year": null,
+        "to_year": null,
+        "raw": "multi-year"
+      },
+      "measures": [
+        {
+          "name": "Pendapatan Daerah",
+          "measure_type": "pendapatan",
+          "account_hints": [
+            "pendapatan daerah"
+          ]
+        }
+      ],
+      "regions": {
+        "level": "mixed",
+        "include_pulau": [],
+        "include_provinsi": [
+          "Provinsi Jawa Barat"
+        ],
+        "include_namapemda": [],
+        "exclude_provinsi": []
+      },
+      "operations": [
+        "trend",
+        "compare_groups"
+      ],
+      "top_n": null,
+      "constraints": {
+        "jenis": "both",
+        "region_level": "provinsi"
+      },
+      "visualization_hint": {
+        "preferred": [
+          "line"
+        ],
+        "comment": "Grafik garis untuk menunjukkan tren."
+      },
+      "notes_for_sql_planner": "Membandingkan pendapatan daerah Jawa Barat dengan rata-rata nasional perlu perhitungan agregat di level nasional. Tren multi-year mengindikasikan perlu agregasi data per tahun.",
+      "retrieval_embedding_text": "pendapatan daerah",
+      "retrieval_hint": "measures: pendapatan daerah"
+    }
+  }
+]

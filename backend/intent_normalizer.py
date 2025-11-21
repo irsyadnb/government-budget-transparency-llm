@@ -37,6 +37,8 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List
 
+from region_resolver import RegionResolver
+
 from dotenv import load_dotenv
 from google import genai
 
@@ -84,6 +86,8 @@ class IntentNormalizer:
         self.client = genai.Client(api_key=api_key)
         self.model_name = model_name
         self.rules_text = _load_rules_md()
+        
+        self.region_resolver = RegionResolver.from_default_csv()
 
     def _build_prompt(self, user_query: str) -> str:
         """
@@ -330,7 +334,6 @@ JSON:
     # ------------------------------------------------------------------
     # ENTRYPOINT
     # ------------------------------------------------------------------
-
     def normalize(self, user_query: str) -> Dict[str, Any]:
         """
         Endpoint utama:
@@ -339,6 +342,7 @@ JSON:
         - Memanggil Gemini
         - Meng-parse JSON intent
         - Post-processing
+        - Resolusi nama daerah (kab/kota) ke dim_region
         """
         prompt = self._build_prompt(user_query=user_query)
 
@@ -347,7 +351,6 @@ JSON:
             contents=prompt,
         )
 
-        # google-genai biasanya menyediakan .text sebagai gabungan semua parts
         raw_text = getattr(resp, "text", None)
         if not raw_text:
             # fallback defensif: coba ambil dari candidates kalau ada
@@ -362,4 +365,16 @@ JSON:
 
         intent = self._extract_json(raw_text)
         intent = self._postprocess_intent(intent)
+
+        # NEW: resolusi canonical untuk include_namapemda via dim_region.csv
+        try:
+            self.region_resolver.apply_to_intent(intent)
+        except Exception as e:
+            # Jangan matikan seluruh pipeline hanya karena resolver error.
+            # Biarkan intent tetap jalan tapi tambahkan catatan.
+            note = f"[region_resolver_error] {e}"
+            prev = (intent.get("notes_for_sql_planner") or "").strip()
+            intent["notes_for_sql_planner"] = (prev + "\n" + note).strip() if prev else note
+
         return intent
+

@@ -1,45 +1,49 @@
 {
-  "query_original": "pendapatan dair pajak tanah di jabar tahun 2020-25",
-  "query_normalized": "pendapatan daerah pajak tanah di Jawa Barat tahun 2020-2025",
+  "query_original": "bandingkan pendapatan di kabupaten majalebka",
+  "query_normalized": "Bandingkan pendapatan di Kabupaten Majalengka",
   "feasible": true,
   "reason_if_rejected": "",
   "time": {
-    "from_year": 2020,
-    "to_year": 2025,
-    "raw": "2020-25"
+    "from_year": null,
+    "to_year": null,
+    "raw": ""
   },
   "measures": [
     {
-      "name": "Pendapatan Daerah dari Pajak Tanah",
+      "name": "Pendapatan",
       "measure_type": "pendapatan",
       "account_hints": [
-        "pendapatan",
-        "pajak tanah"
+        "pendapatan"
       ]
     }
   ],
   "regions": {
-    "level": "provinsi",
+    "level": "kabkota",
     "include_pulau": [],
-    "include_provinsi": [
-      "Jawa Barat"
+    "include_provinsi": [],
+    "include_namapemda": [
+      "Kab. Majalengka"
     ],
-    "include_namapemda": [],
-    "exclude_provinsi": []
+    "exclude_pulau": [],
+    "exclude_provinsi": [],
+    "exclude_namapemda": []
   },
   "operations": [
-    "total"
+    "compare_groups"
   ],
-  "top_n": null,
+  "top_n": {
+    "n": null,
+    "dimension": null
+  },
   "constraints": {
     "jenis": null,
-    "region_level": "provinsi"
+    "region_level": "kabkota"
   },
   "visualization_hint": {
     "preferred": [],
     "comment": ""
   },
-  "notes_for_sql_planner": "Perlu klarifikasi apakah 'pajak tanah' merujuk pada akun spesifik dalam APBD atau merupakan agregasi dari beberapa akun pajak daerah.",
-  "retrieval_embedding_text": "pendapatan; pajak tanah",
-  "retrieval_hint": "measures: pendapatan, pajak tanah"
+  "notes_for_sql_planner": "Pengguna meminta perbandingan pendapatan di Kabupaten Majalengka. Karena tidak ada data pembanding lain yang disebutkan, ini mungkin berarti perbandingan antar akun pendapatan atau perbandingan dari waktu ke waktu jika ada data historis.",
+  "retrieval_embedding_text": "pendapatan",
+  "retrieval_hint": "measures: pendapatan; focus: Kabupaten Majalengka"
 }

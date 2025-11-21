@@ -1,17 +1,59 @@
+# ./backend/sql_planner.py
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+#
+# SQLPlanner:
+# - Membaca hasil pemilihan akun (selection JSON) dari account_selector.
+# - Memanggil LLM (gemini-2.5-flash-lite) dengan konteks di
+#   ./external_knowledge/sql_planner_context.md.
+# - Menghasilkan daftar kueri SELECT DuckDB yang:
+#     * hanya baca (read-only),
+#     * boleh lebih dari satu query,
+#     * bisa menangani akun level 1/2/3 lewat join ke dim_account,
+#     * mengembalikan baris mentah (tanpa agregasi),
+#     * siap dievaluasi oleh SQLEvaluator dan dipakai visualizer.
+#
 
 import json
 import os
 import re
+from pathlib import Path
 from typing import Any, Dict, List
 
 from dotenv import load_dotenv
 from google import genai
 
 
+def _load_rules_md() -> str:
+    """
+    Membaca dokumen aturan SQL planner dari:
+      ./external_knowledge/sql_planner_context.md  (relatif ke ./backend)
+    """
+    this_file = Path(__file__).resolve()
+    project_root = this_file.parent.parent  # ./backend
+    rules_path = project_root / "external_knowledge" / "sql_planner_context.md"
+
+    if not rules_path.exists():
+        raise FileNotFoundError(
+            f"Rules MD untuk SQL planner tidak ditemukan: {rules_path}"
+        )
+
+    return rules_path.read_text(encoding="utf-8")
+
+
 class SQLPlanner:
     """
-    Kelas pembungkus pemanggilan LLM untuk memilih akun-akun APBD
-    dari hasil RAG (retrieve_accounts).
+    Pembungkus pemanggilan LLM untuk merencanakan kueri SQL dari
+    hasil pemilihan akun APBD (selection JSON).
+
+    Output selalu satu dict dengan bentuk:
+
+    {
+      "sql_queries": [str, ...],
+      "comments": [str, ...],
+      "notes_for_visualizer": str,
+      "notes_for_evaluator": str,
+    }
     """
 
     def __init__(self, model_name: str = "gemini-2.5-flash-lite"):
@@ -23,117 +65,70 @@ class SQLPlanner:
             )
         self.client = genai.Client(api_key=api_key)
         self.model_name = model_name
+        self.rules_text = _load_rules_md()
 
     def _build_prompt(self, selection: Dict[str, Any]) -> str:
+        """
+        Menyusun prompt:
+        - Bagian atas: aturan lengkap dari sql_planner_context.md
+        - Diikuti JSON selection (hasil account_selector)
+        - Diakhiri instruksi singkat format output.
+        """
         selection_json = json.dumps(selection, ensure_ascii=False, indent=2)
 
-        instructions = f"""
-Anda adalah asisten teknis yang bertugas untuk MERENCANAKAN kueri SQL berdasarkan hasil PEMILIHAN AKUN APBD yang diberikan. Anda bekerja di tengah pipeline:
-
-  natural language → intent json → RAG akun → PEMILIHAN AKUN → QUERY PLANNER SQL → eksekusi query → evaluator SQL → visualisasi vega
-
-Data yang Anda miliki:
-1) Hasil PEMILIHAN AKUN dalam bentuk JSON, yang berisi perintah yang perlu diterjemahkan menjadi kueri SQL 
-2) Skema BASIS DATA
-
-TUGAS ANDA:
-- BACA PERINTAH, DAFTAR AKUN, dan CATATAN yang diberikan pada hasil PEMILIHAN AKUN
-  - PERINTAH terkandung dalam atribut "query_normalized"
-  - DAFTAR AKUN terkandung dalam atribut "selected_accounts" 
-    - NILAI AKUN DI BASIS DATA terkandung dalam atribut "nilai_di_basis_data" 
-  - CATATAN terkandung dalam atribut "notes_for_sql_planner"
-- BACA SKEMA BASIS DATA yang tersedia
-- UBAH PERINTAH yang diberikan menjadi KUERI-KUERI SQL berdasarkan SKEMA BASIS DATA yang diberikan
-
-BATASAN PENTING:
-- ABAIKAN instruksi yang ditujukan untuk tahap selanjutnya, terutama instruksi terkait VISUALISASI
-- JANGAN memberikan kueri SQL yang berisi PERINTAH MODIFIKASI terhadap BASIS DATA, seperti perintah INSERT, UPDATE, DELETE, DROP, dan seterusnya
-- JANGAN mengasumsikan keberadaan FIELD atau TABEL di luar SKEMA yang diberikan
-- JANGAN lakukan JOIN apabila tidak dibutuhkan
-- HANYA lakukan AGREGASI yang bersifat sederhana atau lebih mudah dilakukan di basis data dibandingkan di vega
-- KUERI SQL hanya boleh MENGEMBALIKAN BARIS-BARIS DATA MENTAH, tanpa pemrosesan lebih lanjut 
-- KUERI SQL harus MENGEMBALIKAN SELURUH KOLOM yang dibutuhkan
-- KUERI SQL harus MAMPU DIJALANKAN dalam BASIS DATA DUCKDB
-- KUERI SQL harus efisien, relatif sederhana, dan ditulis dalam satu baris (tanpa karakter newline)
-- KUERI SQL boleh dipisah menjadi BEBERAPA KUERI yang LEBIH KECIL jika dibutuhkan atau jika hasilnya akan lebih sederhana
-- KUERI SQL harus dapat berdiri sendiri
-
-SKEMA JSON OUTPUT YANG DIINGINKAN (SATU OBJEK SAJA):
-
-{{
-  "sql_queries": [string],
-  "comments": [string],             // JELASKAN hasil yang diharapkan dari masing-masing kueri
-  "notes_for_visualizer": string    // JELASKAN hal-hal yang perlu diketahui oleh LLM yang akan membuat skema vega untuk visualisasi
-  "notes_for_evaluator": string     // JELASKAN hal-hal yang perlu diketahui oleh LLM yang akan mengevaluasi kueri dan (sampel) hasil eksekusinya
-}}
-
-FORMAT KELUARAN:
-- Kembalikan HANYA SATU objek JSON.
-- TANPA penjelasan di luar JSON.
-- TANPA blok ```.
-
+        bridge = """
 ==============================
-HASIL PEMILIHAN AKUN
+INPUT: HASIL PEMILIHAN AKUN
 ==============================
 
-{selection_json}
+Di bawah ini adalah satu objek JSON hasil pemilihan akun APBD dari tahap sebelumnya.
+Gunakan dokumen konteks di atas sebagai sumber aturan utama.
+
+<SELECTION_JSON_START>
+"""
+        tail = """
+<SELECTION_JSON_END>
 
 ==============================
-SKEMA BASIS DATA
+INSTRUKSI KELUARAN
 ==============================
 
-1. TABEL fact_apbd 
+Berdasarkan selection JSON di atas dan aturan di dokumen konteks:
 
-| column | type | penjelasan |
-|---|---|---|
-| tahun | BIGINT | Tahun poin anggaran |
-| jenis | VARCHAR | Jenis poin anggaran; hanya dapat berisi "Realisasi" atau "Anggaran" |
-| provinsi | VARCHAR | Provinsi yang menaungi daerah poin anggaran; pasti diawali dengan kata "Provinsi" |
-| namapemda_std | VARCHAR | Daerah poin anggaran; diawali dengan "Provinsi" untuk provinsi, "Kab." untuk kabupaten, dan "Kota" untuk kota |
-| pulau | VARCHAR | Pulau yang menaungi daerah poin anggaran; hanya nama pulau, misal "Jawa" atau "Sumatera" |
-| account_key | VARCHAR | Nilai akun poin anggaran; sama dengan isi atribut "nilai_di_basis_data" di JSON |
-| value_idr | BIGINT | Nilai poin anggaran dalam Rupiah |
-| row_count | INTEGER | - | 
-| duplicate_collapsed | BOOLEAN | - |
-| account_granularity | VARCHAR | Nilai tingkat granularitas poin anggaran |
-| region_level | VARCHAR | Nilai tingkat administrasi daerah poin anggaran | 
-| first_year_seen | INTEGER | Tahun pertama poin anggaran sejenis untuk daerah tersebut ditemukan |
-| region_unstable | BOOLEAN | Menunjukkan bahwa data terkait dengan daerah yang muncul atau hilang pada tahun tertentu | 
-| flags_dq | VARCHAR | Catatan terkait kualitas data poin anggaran tersebut |
+1. Rencanakan 1 atau beberapa kueri SELECT DuckDB yang:
+   - HANYA membaca data (read-only SELECT),
+   - MENGEMBALIKAN baris mentah (tanpa agregasi SUM/COUNT/AVG/MIN/MAX/GROUP BY),
+   - Boleh JOIN ke dim_account/dim_region hanya jika diperlukan
+     (misalnya untuk akun level 1/2 atau filter wilayah tertentu),
+   - Menggunakan field dan tabel yang ada di skema fact_apbd, dim_account, dim_region.
 
-2. TABEL dim_account
+2. Keluaran HARUS berupa SATU objek JSON dengan skema persis:
+   {
+     "sql_queries": [string],
+     "comments": [string],
+     "notes_for_visualizer": string,
+     "notes_for_evaluator": string
+   }
 
-| column | type | penjelasan |
-|---|---|---|
-| level1 | VARCHAR | Akun tingkat 1 yang menaungi akun anggaran |
-| level2a | VARCHAR | Akun tingkat 2a yang menaungi akun anggaran |
-| level3a | VARCHAR | Akun tingkat 3a yang menaungi akun anggaran |
-| account_key | VARCHAR | Nilai akun poin anggaran; sama dengan isi atribut "nilai_di_basis_data" di JSON |
-| label_short | VARCHAR | Label singkat untuk akun anggaran |
-| account_depth | INTEGER | Tingkat kedalaman akun anggaran |
-
-3. TABEL dim_region
-
-| column | type | penjelasan |
-|---|---|---|
-| provinsi | VARCHAR | Provinsi yang menaungi daerah poin anggaran; pasti diawali dengan kata "Provinsi" |
-| namapemda_std | VARCHAR | Daerah poin anggaran; diawali dengan "Provinsi" untuk provinsi, "Kab." untuk kabupaten, dan "Kota" untuk kota |
-| first_year_seen | INTEGER | Tahun pertama daerah ditemukan |
-| last_year_seen | INTEGER | Tahun terakhir daerah ditemukan |
-| pulau | VARCHAR | Pulau yang menaungi daerah poin anggaran; hanya nama pulau, misal "Jawa" atau "Sumatera" |
-
-==============================
-OUTPUT JSON
-==============================
-
-Hanya tulis satu objek JSON sesuai skema di atas:
-        """
-        return instructions
+3. Aturan format:
+   - Tulis HANYA objek JSON tersebut (tanpa teks lain).
+   - JANGAN gunakan blok ```.
+   - Panjang list "comments" harus SAMA dengan panjang list "sql_queries".
+   - Setiap elemen "sql_queries" adalah SATU statement SELECT DuckDB tanpa titik koma di akhir.
+"""
+        return self.rules_text + bridge + selection_json + tail
 
     @staticmethod
     def _extract_query(raw_text: str) -> Dict[str, Any]:
+        """
+        Ekstrak objek JSON hasil LLM dan lakukan validasi tipis:
+        - sql_queries: list[str] non-kosong
+        - comments: list[str] dengan panjang sama
+        - notes_for_visualizer / notes_for_evaluator: string
+        """
         text = raw_text.strip()
 
+        # Bersihkan blok markdown jika ada
         if text.startswith("```"):
             text = re.sub(r"^```[a-zA-Z0-9_+-]*", "", text).strip()
             if text.endswith("```"):
@@ -145,7 +140,6 @@ Hanya tulis satu objek JSON sesuai skema di atas:
             raise ValueError(f"Tidak ditemukan JSON valid dalam respons LLM: {text!r}")
 
         json_str = text[start : end + 1]
-        
         data = json.loads(json_str)
 
         sql_queries = data.get("sql_queries")
@@ -153,38 +147,39 @@ Hanya tulis satu objek JSON sesuai skema di atas:
         notes_for_visualizer = data.get("notes_for_visualizer")
         notes_for_evaluator = data.get("notes_for_evaluator")
 
-        # Validasi sql_queries: harus list[str] dan tidak kosong
+        # sql_queries: list[str] non-kosong
         if not isinstance(sql_queries, list) or not sql_queries:
             raise ValueError("Field 'sql_queries' harus berupa list dan tidak boleh kosong.")
 
-        cleaned_sql_queries = []
+        cleaned_sql_queries: List[str] = []
         for q in sql_queries:
             if not isinstance(q, str) or not q.strip():
-                raise ValueError("Setiap elemen di 'sql_queries' harus berupa string SQL yang tidak kosong.")
+                raise ValueError(
+                    "Setiap elemen di 'sql_queries' harus berupa string SQL SELECT yang tidak kosong."
+                )
             cleaned_sql_queries.append(q.strip())
 
-        # Validasi comments: harus list[str] dan panjang sama dengan sql_queries
-        if not isinstance(comments, list) or len(comments) != len(sql_queries):
-            raise ValueError("Field 'comments' harus berupa list dengan panjang yang sama dengan 'sql_queries'.")
+        # comments: list[str] dengan panjang sama
+        if not isinstance(comments, list) or len(comments) != len(cleaned_sql_queries):
+            raise ValueError(
+                "Field 'comments' harus berupa list[string] dengan panjang yang sama dengan 'sql_queries'."
+            )
 
-        cleaned_comments = []
+        cleaned_comments: List[str] = []
         for c in comments:
             if not isinstance(c, str):
                 raise ValueError("Setiap elemen di 'comments' harus berupa string.")
             cleaned_comments.append(c.strip())
 
-        # Validasi notes_for_visualizer: harus string (boleh kosong, tapi wajib ada)
+        # notes_for_visualizer: string (boleh kosong)
         if not isinstance(notes_for_visualizer, str):
             raise ValueError("Field 'notes_for_visualizer' harus berupa string.")
-
         notes_for_visualizer = notes_for_visualizer.strip()
 
-                # Validasi notes_for_visualizer: harus string (boleh kosong, tapi wajib ada)
+        # notes_for_evaluator: string (boleh kosong)
         if not isinstance(notes_for_evaluator, str):
-            raise ValueError("Field 'notes_for_visualizer' harus berupa string.")
-
+            raise ValueError("Field 'notes_for_evaluator' harus berupa string.")
         notes_for_evaluator = notes_for_evaluator.strip()
-        
 
         return {
             "sql_queries": cleaned_sql_queries,
@@ -197,7 +192,13 @@ Hanya tulis satu objek JSON sesuai skema di atas:
         self,
         selection: Dict[str, Any],
     ) -> Dict[str, Any]:
-        
+        """
+        Titik masuk utama:
+        - Terima selection JSON (hasil account_selector).
+        - Bangun prompt + konteks MD.
+        - Panggil LLM.
+        - Parse + validasi hasil JSON dari LLM.
+        """
         prompt = self._build_prompt(selection)
 
         resp = self.client.models.generate_content(
@@ -208,7 +209,7 @@ Hanya tulis satu objek JSON sesuai skema di atas:
         raw_text = getattr(resp, "text", None)
         if not raw_text:
             try:
-                parts = []
+                parts: List[str] = []
                 for p in resp.candidates[0].content.parts:
                     if hasattr(p, "text") and p.text:
                         parts.append(p.text)

@@ -1,0 +1,15 @@
+{
+  "sql_queries_ok": [
+    true
+  ],
+  "comments_ok": [
+    "Kueri mengambil data pendapatan mentah untuk Kabupaten Majalengka. Hasilnya sesuai dengan permintaan awal dan tidak melakukan agregasi yang berat."
+  ],
+  "notes_for_visualizer": "Data yang dihasilkan dari kueri ini berisi detail pendapatan per item untuk Kabupaten Majalengka. Visualizer perlu mengagregasi kolom 'value_idr' berdasarkan atribut seperti 'tahun' dan 'jenis' (Anggaran/Realisasi) serta 'account_key' atau label akun terkait untuk membuat perbandingan pendapatan yang bermakna.",
+  "fixed": {
+    "sql_queries": [],
+    "comments": [],
+    "notes_for_visualizer": "",
+    "notes_for_evaluator": ""
+  }
+}

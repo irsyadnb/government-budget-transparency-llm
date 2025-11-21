@@ -1,0 +1,10 @@
+{
+  "sql_queries": [
+    "SELECT f.* FROM fact_apbd AS f JOIN dim_account AS a ON f.account_key = a.account_key WHERE a.level1 = '4. Pendapatan' AND f.namapemda_std = 'Kab. Majalengka'"
+  ],
+  "comments": [
+    "Query untuk mengambil baris mentah pendapatan di Kabupaten Majalengka. Menggunakan join ke dim_account untuk filter level 1 dan memfilter langsung di fact_apbd untuk nama pemda."
+  ],
+  "notes_for_visualizer": "Data yang dikembalikan berisi detail pendapatan per transaksi/item untuk Kabupaten Majalengka. Visualizer dapat mengagregasi 'value_idr' berdasarkan atribut yang relevan (misalnya, 'tahun', 'jenis') untuk perbandingan.",
+  "notes_for_evaluator": "Evaluator perlu memeriksa apakah filter '4. Pendapatan' dan 'Kab. Majalengka' sudah tepat diterapkan, serta memastikan tidak ada agregasi yang dilakukan dalam query SQL ini."
+}

@@ -137,6 +137,11 @@ ATURAN TAMBAHAN:
 - Jika menurut Anda tidak ada akun yang cocok:
   - set selected_accounts = [],
   - jelaskan alasannya di notes_for_sql_planner.
+- Jika ada beberapa akun dengan NAMA AKUN yang sama pada level berbeda
+  (misalnya "51. Belanja Pegawai" di level 2 dan "511. Belanja Pegawai" di level 3),
+  PILIH akun dengan level paling rinci (level angka terbesar / jalur paling dalam)
+  dan abaikan yang lebih kasar.
+
 
 FORMAT KELUARAN:
 - Kembalikan HANYA SATU objek JSON.
@@ -231,8 +236,6 @@ Hanya tulis satu objek JSON sesuai skema di atas:
             jalur = meta.get("jalur") or cand.get("jalur")
 
             # <-- NILAI DI BASIS DATA DIAMBIL DI SINI -->
-            # Idealnya embed_apbd.py menyimpan 'nilai_di_basis_data' di metadata.
-            # Kalau belum ada, fallback ke account_key/kode_unik biar tetap ada sesuatu.
             nilai_basis = (
                 meta.get("nilai_di_basis_data")
                 or meta.get("account_key")
@@ -261,6 +264,46 @@ Hanya tulis satu objek JSON sesuai skema di atas:
                 }
             )
 
+        # --- DEDUP NAMA AKUN LINTAS LEVEL: pilih level paling rinci ---
+        def _leaf_name_from_jalur(jalur_str: str) -> str:
+            if not jalur_str:
+                return ""
+            # Ambil segmen terakhir setelah "›"
+            seg = jalur_str.split("›")[-1].strip()
+            # Buang prefix kode numerik + titik, mis "511. Belanja Pegawai" → "Belanja Pegawai"
+            return re.sub(r"^\d+\.?\s*", "", seg)
+
+        grouped: Dict[tuple, Dict[str, Any]] = {}
+
+        def _level_value(item: Dict[str, Any]) -> int:
+            try:
+                return int(str(item.get("level") or "0"))
+            except ValueError:
+                return 0
+
+        for item in sanitized_selected:
+            leaf_name = _leaf_name_from_jalur(item.get("jalur") or "")
+            kategori = item.get("kategori") or ""
+            key = (leaf_name, kategori)
+
+            existing = grouped.get(key)
+            if not existing:
+                grouped[key] = item
+                continue
+
+            # Pilih yang lebih spesifik: level lebih besar, kalau sama lihat panjang jalur
+            cur_level = _level_value(item)
+            prev_level = _level_value(existing)
+
+            if cur_level > prev_level:
+                grouped[key] = item
+            elif cur_level == prev_level:
+                if len(item.get("jalur") or "") > len(existing.get("jalur") or ""):
+                    grouped[key] = item
+
+        sanitized_selected = list(grouped.values())
+        # --- END DEDUP ---
+
         raw_selection["selected_accounts"] = sanitized_selected
         raw_selection["all_candidate_base_ids"] = candidate_base_ids
 
@@ -269,6 +312,7 @@ Hanya tulis satu objek JSON sesuai skema di atas:
             raw_selection["notes_for_sql_planner"] = ""
 
         return raw_selection
+
 
     def select_accounts(
         self,
