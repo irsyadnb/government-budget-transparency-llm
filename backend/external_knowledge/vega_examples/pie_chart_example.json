@@ -1,0 +1,44 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Pie Chart with percentage tooltip",
+  "data": {
+    "values": [
+      {"category": "Category 1", "value": 4},
+      {"category": "Category 2", "value": 6},
+      {"category": "Category 3", "value": 10},
+      {"category": "Category 4", "value": 3},
+      {"category": "Category 5", "value": 7},
+      {"category": "Category 6", "value": 8}
+    ]
+  },
+  "mark": {"type": "arc", "tooltip": true},
+  "encoding": {
+    "theta": {
+      "field": "value", 
+      "type": "quantitative", 
+      "stack": "normalize"
+    },
+    "color": {
+      "field": "category", 
+      "type": "nominal"
+    },
+    "tooltip": [
+      {
+        "field": "category",
+        "type": "nominal",
+        "title": "Category"
+      },
+      {
+        "field": "value",
+        "type": "quantitative",
+        "title": "Value"
+      },
+      {
+        "field": "value",
+        "type": "quantitative",
+        "format": ".0%",
+        "title": "Percentage"
+      }
+    ]
+  }
+}

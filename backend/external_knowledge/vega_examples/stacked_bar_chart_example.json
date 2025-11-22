@@ -1,0 +1,47 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "values": [
+      {"date": "2023-01-01", "weather": "sun"},
+      {"date": "2023-01-02", "weather": "rain"},
+      {"date": "2023-01-03", "weather": "fog"},
+      {"date": "2023-02-01", "weather": "sun"},
+      {"date": "2023-02-02", "weather": "drizzle"},
+      {"date": "2023-03-01", "weather": "snow"},
+      {"date": "2023-03-02", "weather": "sun"},
+      {"date": "2023-04-01", "weather": "rain"},
+      {"date": "2023-04-02", "weather": "fog"},
+      {"date": "2023-05-01", "weather": "sun"},
+      {"date": "2023-05-02", "weather": "sun"},
+      {"date": "2023-06-01", "weather": "rain"},
+      {"date": "2023-06-02", "weather": "drizzle"},
+      {"date": "2023-07-01", "weather": "sun"},
+      {"date": "2023-08-01", "weather": "sun"},
+      {"date": "2023-09-01", "weather": "fog"},
+      {"date": "2023-10-01", "weather": "rain"},
+      {"date": "2023-11-01", "weather": "snow"}
+    ]
+  },
+  "mark": "bar",
+  "encoding": {
+    "x": {
+      "timeUnit": "month",
+      "field": "date",
+      "type": "ordinal",
+      "title": "Month of the year"
+    },
+    "y": {
+      "aggregate": "count",
+      "type": "quantitative"
+    },
+    "color": {
+      "field": "weather",
+      "type": "nominal",
+      "scale": {
+        "domain": ["sun", "fog", "drizzle", "rain", "snow"],
+        "range": ["#e7ba52", "#c7c7c7", "#aec7e8", "#1f77b4", "#9467bd"]
+      },
+      "title": "Weather type"
+    }
+  }
+}
