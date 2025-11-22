@@ -2,10 +2,11 @@
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 import duckdb
-from ..config import DUCKDB_PATH
-from ..deps import retriever
-from sqlguard.whitelist import from_duckdb
-from sqlguard.validator import validate_sql
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config import DUCKDB_PATH
 
 router = APIRouter()
 
@@ -28,27 +29,3 @@ def coverage(provinsi: str = Query(...), jenis: str = Query(...)):
     con.close()
     return {"provinsi": provinsi, "jenis": jenis,
             "rows": [{"year": y, "region_level": rl, "n": n} for y, rl, n in rows]}
-
-@router.get("/search")
-def search(q: str = Query(...), k: int = Query(5, ge=1, le=20)):
-    if retriever is None:
-        raise HTTPException(503, "Retriever not initialized. Run: python .\\rag\\builder.py")
-    results = retriever.retrieve(q, k=k)
-    # return compact preview
-    for r in results:
-        t = r["text"].replace("\n", " ")
-        r["preview"] = t[:220] + ("..." if len(t) > 220 else "")
-    return {"query": q, "k": k, "results": results}
-
-@router.post("/sqlguard")
-def sqlguard(req: SqlReq):
-    try:
-        wl = from_duckdb(DUCKDB_PATH, table="fact_apbd_v")
-        ok, errors, normalized = validate_sql(req.sql, wl)
-        if not ok:
-            raise HTTPException(status_code=400, detail={"errors": errors})
-        return {"ok": True, "normalized_sql": normalized}
-    except HTTPException:
-        raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))

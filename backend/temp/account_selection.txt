@@ -1,6 +1,6 @@
 {
-  "query_original": "Rata-rata belanja pegawai dan PAD di pulau jawa (kecuali dki dan jogja) dibandingkan dengan dki dan jogja",
-  "query_normalized": "Rata-rata belanja pegawai dan PAD di pulau Jawa (kecuali DKI Jakarta dan DI Yogyakarta) dibandingkan dengan DKI Jakarta dan DI Yogyakarta",
+  "query_original": "Bandingkan belanja pegawai antara pulau Jawa dan Sumatera 2019-2024, tampilkan share per tahun.",
+  "query_normalized": "Bandingkan belanja pegawai antara pulau Jawa dan Sumatera 2019–2024, tampilkan share per tahun.",
   "selection_strategy": "strict",
   "selected_accounts": [
     {
@@ -12,21 +12,10 @@
       "jalur": "5 Belanja › 51 Belanja Pegawai",
       "nilai_di_basis_data": "511. Belanja Pegawai",
       "role": "primary",
-      "reason": "Akun ini secara spesifik merepresentasikan 'belanja pegawai' sesuai dengan intent pengguna."
-    },
-    {
-      "base_id": "APBD:2025:4.41",
-      "kode_unik": "4.41",
-      "kategori": "Pendapatan",
-      "level": "2",
-      "versi": "2025",
-      "jalur": "4 Pendapatan",
-      "nilai_di_basis_data": "41. PAD",
-      "role": "primary",
-      "reason": "Akun ini merupakan representasi utama dari 'PAD' yang diminta oleh pengguna."
+      "reason": "Akun ini adalah representasi paling rinci dari 'Belanja Pegawai' yang diminta dalam intent, dan merupakan fokus utama perbandingan."
     }
   ],
-  "notes_for_sql_planner": "Perlu melakukan agregasi rata-rata belanja pegawai (5.51.511) dan PAD (4.41) untuk dua kelompok wilayah: (1) Pulau Jawa di luar DKI Jakarta dan DI Yogyakarta, dan (2) DKI Jakarta dan DI Yogyakarta. Perbandingan antar kedua kelompok ini akan dilakukan.",
+  "notes_for_sql_planner": "Perlu melakukan perbandingan belanja pegawai (akun 511) antara wilayah Jawa dan Sumatera untuk periode 2019-2024. Output perlu menampilkan share per tahun. Wilayah 'Jawa' dan 'Sumatera' perlu diinterpretasikan dan dipetakan ke dalam query SQL berdasarkan data yang tersedia.",
   "all_candidate_base_ids": [
     "APBD:2025:5.51",
     "APBD:2025:5.51.511",
@@ -35,14 +24,6 @@
     "APBD:2025:5.52",
     "APBD:2025:5.52.512",
     "APBD:2025:5.54.513",
-    "APBD:2025:5.53.520",
-    "APBD:2025:4.41",
-    "APBD:2025:4.41.414",
-    "APBD:2025:4",
-    "APBD:2025:4.41.411",
-    "APBD:2025:4.43",
-    "APBD:2025:4.41.413",
-    "APBD:2025:4.43.433",
-    "APBD:2025:4.42"
+    "APBD:2025:5.53.520"
   ]
 }

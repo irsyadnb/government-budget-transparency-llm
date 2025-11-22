@@ -1,0 +1,28 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "A scatterplot showing horsepower and miles per gallon for various cars.",
+  "data": {
+    "values": [
+      {"Horsepower": 130, "Miles_per_Gallon": 18},
+      {"Horsepower": 165, "Miles_per_Gallon": 15},
+      {"Horsepower": 150, "Miles_per_Gallon": 18},
+      {"Horsepower": 140, "Miles_per_Gallon": 16},
+      {"Horsepower": 198, "Miles_per_Gallon": 14},
+      {"Horsepower": 220, "Miles_per_Gallon": 14},
+      {"Horsepower": 215, "Miles_per_Gallon": 14},
+      {"Horsepower": 225, "Miles_per_Gallon": 14},
+      {"Horsepower": 190, "Miles_per_Gallon": 15},
+      {"Horsepower": 115, "Miles_per_Gallon": 24},
+      {"Horsepower": 95, "Miles_per_Gallon": 24},
+      {"Horsepower": 97, "Miles_per_Gallon": 23},
+      {"Horsepower": 85, "Miles_per_Gallon": 25},
+      {"Horsepower": 88, "Miles_per_Gallon": 25},
+      {"Horsepower": 90, "Miles_per_Gallon": 26}
+    ]
+  },
+  "mark": "point",
+  "encoding": {
+    "x": {"field": "Horsepower", "type": "quantitative"},
+    "y": {"field": "Miles_per_Gallon", "type": "quantitative"}
+  }
+}

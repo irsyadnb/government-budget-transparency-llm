@@ -1,12 +1,12 @@
 {
-  "query_original": "Rata-rata belanja pegawai dan PAD di pulau jawa (kecuali dki dan jogja) dibandingkan dengan dki dan jogja",
-  "query_normalized": "Rata-rata belanja pegawai dan PAD di pulau Jawa (kecuali DKI Jakarta dan DI Yogyakarta) dibandingkan dengan DKI Jakarta dan DI Yogyakarta",
+  "query_original": "Bandingkan belanja pegawai antara pulau Jawa dan Sumatera 2019-2024, tampilkan share per tahun.",
+  "query_normalized": "Bandingkan belanja pegawai antara pulau Jawa dan Sumatera 2019–2024, tampilkan share per tahun.",
   "feasible": true,
   "reason_if_rejected": "",
   "time": {
-    "from_year": null,
-    "to_year": null,
-    "raw": ""
+    "from_year": 2019,
+    "to_year": 2024,
+    "raw": "2019-2024"
   },
   "measures": [
     {
@@ -15,51 +15,37 @@
       "account_hints": [
         "belanja pegawai"
       ]
-    },
-    {
-      "name": "PAD",
-      "measure_type": "pendapatan",
-      "account_hints": [
-        "PAD"
-      ]
     }
   ],
   "regions": {
     "level": "mixed",
     "include_pulau": [
-      "Jawa"
+      "Jawa",
+      "Sumatera"
     ],
-    "include_provinsi": [
-      "Provinsi DKI Jakarta",
-      "Provinsi DI Yogyakarta"
-    ],
+    "include_provinsi": [],
     "include_namapemda": [],
     "exclude_pulau": [],
-    "exclude_provinsi": [
-      "Provinsi DKI Jakarta",
-      "Provinsi DI Yogyakarta"
-    ],
+    "exclude_provinsi": [],
     "exclude_namapemda": []
   },
   "operations": [
     "compare_groups",
-    "trend"
+    "share"
   ],
-  "top_n": {
-    "n": null,
-    "dimension": null
-  },
+  "top_n": null,
   "constraints": {
-    "jenis": "both",
+    "jenis": null,
     "region_level": "provinsi"
   },
   "visualization_hint": {
     "preferred": [
+      "line",
       "bar"
     ],
-    "comment": "Perbandingan rata-rata belanja pegawai dan PAD antara kelompok wilayah Jawa (tanpa DKI & Jogja) dengan DKI & Jogja"
+    "comment": "Tampilkan share per tahun, kemungkinan grafik garis atau bar chart."
   },
-  "notes_for_sql_planner": "Perlu menghitung rata-rata untuk 'belanja pegawai' dan 'PAD'. Wilayah Jawa dipecah menjadi dua grup: (1) Pulau Jawa di luar DKI Jakarta dan DI Yogyakarta, dan (2) DKI Jakarta dan DI Yogyakarta. Operasi utama adalah perbandingan antar grup.",
-  "retrieval_embedding_text": "belanja pegawai; PAD",
-  "retrieval_hint": "measures: belanja pegawai, PAD"
+  "notes_for_sql_planner": "Membutuhkan perbandingan belanja pegawai antar pulau Jawa dan Sumatera dari tahun 2019-2024, dengan visualisasi persentase (share) per tahun.",
+  "retrieval_embedding_text": "belanja pegawai",
+  "retrieval_hint": "measures: belanja pegawai"
 }
