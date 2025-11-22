@@ -2,83 +2,91 @@
 
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
-import type { VisualizationSpec } from "vega-embed";
-import type { View } from "vega";
 import vegaEmbed from "vega-embed";
 
-interface VisualizationProps extends React.HTMLAttributes<HTMLDivElement> {
+interface VisualizationProps {
   className?: string;
-  /** Optional title shown in the center of the title bar */
   windowTitle?: string;
-  /** If true, the window height shrinks to fit the visualization. If false, viz fills available height */
   fitToSpec?: boolean;
-  /** Vega or Vega-Lite specification JSON received from an API */
-  spec?: VisualizationSpec;
-  /** When true, show a spinner in the content area */
+  spec?: any;
   loading?: boolean;
-  /** Optional error string to display in the content area */
   errorMessage?: string | null;
 }
 
 export default function Visualization({
   className,
   windowTitle,
-  children,
   fitToSpec = true,
-  spec: specProp,
+  spec,
   loading = false,
   errorMessage,
-  ...props
 }: VisualizationProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // You can hook a spinner later using local state if desired
+  const viewRef = useRef<any>(null);
 
   useEffect(() => {
-    // Only embed when we have a spec provided from outside
-    if (!specProp) return;
-    if (!containerRef.current) return;
-    let view: View | undefined;
-    vegaEmbed(containerRef.current, specProp, {
-      actions: false,
-      renderer: "canvas",
-      theme: "dark",
-      // Suppress Vega's internal console logs to avoid Next.js RSC serialization issues
-      logLevel: 0,
-    })
-      .then((res) => {
-        view = res.view;
-        // Clear any previous internal error once rendering succeeds
-        setError(null);
-      })
-      .catch((e: unknown) => {
-        const message =
-          typeof e === "object" && e && "message" in e
-            ? String((e as { message: unknown }).message)
-            : String(e);
-        // Log only strings to avoid RSC serializing complex objects (like Set)
-        console.error("Vega embed error:", message);
-        setError(message || "Failed to render visualization.");
-      });
+    // Clean up previous visualization when spec changes or is cleared
+    if (viewRef.current) {
+      try {
+        viewRef.current.finalize?.();
+        viewRef.current = null;
+      } catch {
+        // ignore
+      }
+    }
+    
+    // Clear the container
+    if (containerRef.current) {
+      containerRef.current.innerHTML = '';
+    }
+
+    if (!spec || !containerRef.current) return;
+
+    let isMounted = true;
+
+    (async () => {
+      try {
+        const res = await vegaEmbed(containerRef.current!, spec, {
+          actions: false,
+          renderer: "canvas",
+          theme: "dark",
+          logLevel: 0,
+        });
+
+        if (isMounted) {
+          viewRef.current = res.view;
+          setError(null);
+        }
+      } catch (e: unknown) {
+        if (isMounted) {
+          const message =
+            typeof e === "object" && e && "message" in e
+              ? String((e as { message: unknown }).message)
+              : String(e);
+          console.error("Vega embed error:", message);
+          setError(message || "Failed to render visualization.");
+        }
+      }
+    })();
 
     return () => {
+      isMounted = false;
       try {
-        view?.finalize?.();
+        viewRef.current?.finalize?.();
       } catch {
         // ignore
       }
     };
-    // We intentionally ignore prop changes except for the spec reference
-  }, [specProp]);
+  }, [spec]);
 
   return (
     <div
       className={cn(
-        "flex flex-col rounded-xl bg-white/40 backdrop-blur-md border border-gray-200/70 shadow-[0_10px_30px_rgba(2,6,23,0.2)] overflow-hidden",
+        "flex flex-col rounded-xl bg-white/40 backdrop-blur-md border border-gray-200/70 shadow-[0_10px_30px_rgba(2,6,23,0.2)] overflow-y-scroll",
         className,
         fitToSpec ? "h-fit" : "h-full"
       )}
-      {...props}
     >
       {/* Title bar */}
       <div className="flex items-center gap-3 px-3 h-10 shrink-0 bg-[rgb(49,45,42)]">
@@ -100,13 +108,13 @@ export default function Visualization({
       <div
         className={cn(
           "p-4 bg-[rgb(30,30,30)] text-gray-100",
-          fitToSpec ? undefined : "flex-1 overflow-auto min-h-0"
+          fitToSpec ? "min-h-[400px]" : "flex-1 overflow-auto min-h-[500px]"
         )}
       >
         {loading ? (
           <div
             className={cn(
-              "w-full flex items-center justify-center",
+              "w-full flex items-center justify-center py-20",
               fitToSpec ? undefined : "h-full"
             )}
           >
@@ -119,15 +127,16 @@ export default function Visualization({
           <div className="mb-3 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
             {errorMessage || error}
           </div>
-        ) : specProp ? (
+        ) : spec ? (
           <div
             ref={containerRef}
             className={cn("w-full", fitToSpec ? undefined : "h-full")}
           />
-        ) : null}
-
-        {/* Keep rendering any children below the chart if provided */}
-        {children}
+        ) : (
+          <div className="w-full flex items-center justify-center py-20 text-gray-500 text-sm">
+            No visualization available
+          </div>
+        )}
       </div>
     </div>
   );

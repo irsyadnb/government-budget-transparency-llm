@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 
 interface InputBarProps {
@@ -15,6 +15,13 @@ export default function InputBar({ submitted, onSubmit }: InputBarProps) {
 
   const [inputValue, setInputValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  
+  // Reset local state when parent resets
+  useEffect(() => {
+    if (submitted === false) {
+      setLocalSubmitted(false);
+    }
+  }, [submitted]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,10 +32,10 @@ export default function InputBar({ submitted, onSubmit }: InputBarProps) {
         setLocalSubmitted(true);
         console.log("Submitted:", inputValue);
       }
+      // Clear the input after submit
+      setInputValue("");
     }
   };
-
-  // Reset logic can be reintroduced via onReset if needed by parent.
 
   return (
     <div className="w-full max-w-2xl mx-auto px-4">

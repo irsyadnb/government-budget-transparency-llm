@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import QueryProvider from "@/components/query-provider";
 
 const myFont = localFont({
   src: "../next/font/local/PixelatedEleganceRegular-ovyAA.ttf",
@@ -19,8 +18,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={myFont.className}>
-        <QueryProvider>{children}</QueryProvider>
+      <body>
+        {children}
       </body>
     </html>
   );
