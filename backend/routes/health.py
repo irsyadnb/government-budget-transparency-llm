@@ -1,23 +1,34 @@
-# backend/routes/debug.py
-from fastapi import APIRouter, Query
-import duckdb
-from ..config import DUCKDB_PATH
+# backend/routes/health.py
+from fastapi import APIRouter
+import sys
+from pathlib import Path
+import os
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config import DUCKDB_PATH, CHROMA_DB_PATH
 
 router = APIRouter()
 
-@router.get("/coverage")
-def coverage(provinsi: str = Query(...), jenis: str = Query(...)):
-    sql = """
-      SELECT year, region_level, COUNT(*) AS n
-      FROM fact_apbd_v
-      WHERE lower(regexp_replace(trim(provinsi), '^provinsi\\s+', '')) =
-            lower(regexp_replace(trim(?), '^provinsi\\s+', ''))
-        AND lower(trim(jenis)) = lower(trim(?))
-      GROUP BY year, region_level
-      ORDER BY year, region_level
-    """
-    con = duckdb.connect(DUCKDB_PATH, read_only=True)
-    rows = con.execute(sql, [provinsi, jenis]).fetchall()
-    con.close()
-    return {"provinsi": provinsi, "jenis": jenis,
-            "rows": [{"year": y, "region_level": rl, "n": n} for y, rl, n in rows]}
+@router.get("/health")
+def health_check():
+    """Health check endpoint untuk monitoring service."""
+    duckdb_exists = os.path.exists(DUCKDB_PATH)
+    chromadb_exists = os.path.exists(CHROMA_DB_PATH)
+    
+    status = "healthy" if (duckdb_exists and chromadb_exists) else "degraded"
+    
+    return {
+        "status": status,
+        "service": "APBD Explorer API",
+        "version": "1.0.0",
+        "databases": {
+            "duckdb": {
+                "path": DUCKDB_PATH,
+                "exists": duckdb_exists,
+            },
+            "chromadb": {
+                "path": CHROMA_DB_PATH,
+                "exists": chromadb_exists,
+            }
+        }
+    }
