@@ -1,4 +1,4 @@
-# ./backend/sql_planner.py
+# ./backend/warehouse/sql_planner.py
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
@@ -10,7 +10,6 @@ from typing import Any, Dict, List
 
 from dotenv import load_dotenv
 from google import genai
-
 from google.genai import types
 
 
@@ -36,6 +35,22 @@ class SQLPlanner:
     Pembungkus pemanggilan LLM untuk merencanakan kueri SQL dari
     hasil pemilihan akun APBD (selection JSON).
 
+    Input:
+      - selection: hasil gabungan intent normalizer + account selector,
+        kira-kira berisi:
+        {
+          "query_normalized": ...,
+          "time": {...},
+          "regions": {...},
+          "constraints": {...},
+          "operations": [...],
+          "top_n": {...},
+          "visualization_hint": {...},
+          "selection_strategy": ...,
+          "selected_accounts": [...],
+          "notes_for_sql_planner": "..."
+        }
+
     Output selalu satu dict dengan bentuk:
 
     {
@@ -46,7 +61,7 @@ class SQLPlanner:
     }
     """
 
-    def __init__(self, model_name: str = "gemini-2.5-flash-lite"):
+    def __init__(self, model_name: str = "gemini-2.5-flash"):
         load_dotenv()
         api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
         if not api_key:
@@ -61,7 +76,7 @@ class SQLPlanner:
         """
         Menyusun prompt:
         - Bagian atas: aturan lengkap dari sql_planner_context.md
-        - Diikuti JSON selection (hasil account_selector)
+        - Diikuti JSON selection (hasil gabungan intent + selected_accounts)
         - Diakhiri instruksi singkat format output.
         """
         selection_json = json.dumps(selection, ensure_ascii=False, indent=2)
@@ -72,6 +87,7 @@ INPUT: HASIL PEMILIHAN AKUN
 ==============================
 
 Di bawah ini adalah satu objek JSON hasil pemilihan akun APBD dari tahap sebelumnya.
+Objek ini SUDAH mencakup informasi waktu, wilayah, constraints, dan daftar akun.
 Gunakan dokumen konteks di atas sebagai sumber aturan utama.
 
 <SELECTION_JSON_START>
@@ -186,29 +202,112 @@ Berdasarkan selection JSON di atas dan aturan di dokumen konteks:
             "notes_for_evaluator": notes_for_evaluator,
         }
 
+    @staticmethod
+    def _enforce_filters_on_plan(
+        selection: Dict[str, Any],
+        plan: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """
+        Hard guard di Python:
+        - Jika selection.time / selection.regions / selection.constraints ada,
+          tapi LLM lupa menambahkan filter ke SQL, paksa ditambahkan di akhir WHERE.
+        - Tidak menyentuh klausa yang sudah ada (deteksi via string sederhana).
+        """
+        time = selection.get("time") or {}
+        regions = selection.get("regions") or {}
+        constraints = selection.get("constraints") or {}
+
+        from_year = time.get("from_year")
+        to_year = time.get("to_year")
+
+        include_pulau = regions.get("include_pulau") or []
+        include_prov = regions.get("include_provinsi") or []
+        include_namapemda = regions.get("include_namapemda") or []
+
+        jenis = constraints.get("jenis")
+
+        fixed_queries: List[str] = []
+        for raw_sql in plan.get("sql_queries") or []:
+            sql = raw_sql.strip()
+            if not sql:
+                fixed_queries.append(sql)
+                continue
+
+            upper = sql.upper()
+
+            has_where = " WHERE " in upper or upper.endswith("WHERE")
+            has_jenis = "F.JENIS" in upper
+            has_tahun = "F.TAHUN" in upper
+            has_pulau = "F.PULAU" in upper
+            has_prov = "F.PROVINSI" in upper
+            has_namapemda = "F.NAMAPEMDA_STD" in upper
+
+            clauses: List[str] = []
+
+            # 1) jenis
+            if jenis in ("Anggaran", "Realisasi") and not has_jenis:
+                clauses.append(f"f.jenis = '{jenis}'")
+
+            # 2) tahun
+            if (from_year is not None) and (to_year is not None) and not has_tahun:
+                clauses.append(f"f.tahun BETWEEN {from_year} AND {to_year}")
+
+            # 3) wilayah — hanya kalau selection memang punya include_*
+            if (include_pulau or include_prov or include_namapemda) and not (
+                has_pulau or has_prov or has_namapemda
+            ):
+                region_parts: List[str] = []
+                if include_pulau:
+                    vals = "', '".join(include_pulau)
+                    region_parts.append(f"f.pulau IN ('{vals}')")
+                if include_prov:
+                    vals = "', '".join(include_prov)
+                    region_parts.append(f"f.provinsi IN ('{vals}')")
+                if include_namapemda:
+                    vals = "', '".join(include_namapemda)
+                    region_parts.append(f"f.namapemda_std IN ('{vals}')")
+                if region_parts:
+                    clauses.append("(" + " OR ".join(region_parts) + ")")
+
+            if not clauses:
+                fixed_queries.append(sql)
+                continue
+
+            extra = " AND ".join(clauses)
+            if has_where:
+                fixed_sql = sql + " AND " + extra
+            else:
+                fixed_sql = sql + " WHERE " + extra
+
+            fixed_queries.append(fixed_sql)
+
+        plan["sql_queries"] = fixed_queries
+        return plan
+
     def create_query(
         self,
         selection: Dict[str, Any],
     ) -> Dict[str, Any]:
         """
         Titik masuk utama:
-        - Terima selection JSON (hasil account_selector).
+        - Terima selection JSON (hasil gabungan intent + account_selector).
         - Bangun prompt + konteks MD.
         - Panggil LLM dengan konfigurasi deterministik.
         - Parse + validasi hasil JSON dari LLM.
+        - Hard-guard: paksa filter jenis/tahun/wilayah mengikuti selection.
         """
         prompt = self._build_prompt(selection)
 
         resp = self.client.models.generate_content(
             model=self.model_name,
-            contents=prompt,  # boleh string, boleh list of str/Content
+            contents=prompt,
             config=types.GenerateContentConfig(
                 temperature=0.0,
                 top_p=0.0,
                 top_k=1,
                 # max_output_tokens=2048,
             ),
-)       
+        )
 
         raw_text = getattr(resp, "text", None)
         if not raw_text:
@@ -221,5 +320,9 @@ Berdasarkan selection JSON di atas dan aturan di dokumen konteks:
             except Exception as e:
                 raise RuntimeError(f"Tidak dapat mengekstrak teks dari respons Gemini: {e}")
 
-        query = self._extract_query(raw_text)
-        return query
+        plan = self._extract_query(raw_text)
+
+        # Hard guard: paksa filter tahun/jenis/wilayah ikut selection
+        plan = self._enforce_filters_on_plan(selection, plan)
+
+        return plan

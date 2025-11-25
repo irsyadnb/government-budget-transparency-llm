@@ -1,10 +1,10 @@
 {
   "sql_queries": [
-    "SELECT f.* FROM fact_apbd AS f WHERE f.account_key = '511. Belanja Pegawai' AND f.pulau IN ('Jawa', 'Sumatera') AND f.tahun BETWEEN 2019 AND 2024"
+    "SELECT f.* FROM fact_apbd AS f WHERE f.provinsi IN ('Provinsi DKI Jakarta') AND f.account_key = '511. Belanja Pegawai'"
   ],
   "comments": [
-    "Mengambil baris mentah belanja pegawai (511. Belanja Pegawai) untuk pulau Jawa dan Sumatera dari tahun 2019 hingga 2024."
+    "Query 0: mengambil baris fact_apbd untuk Belanja Pegawai di Provinsi DKI Jakarta, tanpa filter tahun karena tidak ada rentang yang ditentukan."
   ],
-  "notes_for_visualizer": "Data ini akan digunakan untuk menghitung share belanja pegawai per tahun di pulau Jawa dan Sumatera. Visualizer perlu mengagregasi value_idr per tahun dan per pulau, lalu menghitung persentase dari total belanja pegawai di kedua pulau tersebut.",
-  "notes_for_evaluator": "Pastikan filter akun ('511. Belanja Pegawai'), filter pulau ('Jawa', 'Sumatera'), dan filter tahun (2019-2024) sudah diterapkan dengan benar. Tidak ada filter 'jenis' yang diterapkan karena tidak diminta."
+  "notes_for_visualizer": "Kueri ini mengembalikan baris mentah untuk Belanja Pegawai di DKI Jakarta. Visualizer perlu mengagregasi 'value_idr' berdasarkan 'tahun' untuk menampilkan tren dari tahun ke tahun.",
+  "notes_for_evaluator": "Memastikan filter 'provinsi' dan 'account_key' sudah tepat. Tidak ada filter 'tahun' karena tidak ada rentang yang ditentukan. Tidak ada filter 'jenis' karena constraints.jenis adalah null."
 }

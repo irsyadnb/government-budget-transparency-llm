@@ -1,12 +1,12 @@
 {
-  "query_original": "Bandingkan belanja pegawai antara pulau Jawa dan Sumatera 2019-2024, tampilkan share per tahun.",
-  "query_normalized": "Bandingkan belanja pegawai antara pulau Jawa dan Sumatera 2019–2024, tampilkan share per tahun.",
+  "query_original": "Belanja pegawai dki dari tahun ke tahun",
+  "query_normalized": "Belanja pegawai DKI dari tahun ke tahun",
   "feasible": true,
   "reason_if_rejected": "",
   "time": {
-    "from_year": 2019,
-    "to_year": 2024,
-    "raw": "2019-2024"
+    "from_year": null,
+    "to_year": null,
+    "raw": ""
   },
   "measures": [
     {
@@ -18,34 +18,33 @@
     }
   ],
   "regions": {
-    "level": "mixed",
-    "include_pulau": [
-      "Jawa",
-      "Sumatera"
+    "level": "provinsi",
+    "include_pulau": [],
+    "include_provinsi": [
+      "Provinsi DKI Jakarta"
     ],
-    "include_provinsi": [],
     "include_namapemda": [],
     "exclude_pulau": [],
     "exclude_provinsi": [],
     "exclude_namapemda": []
   },
   "operations": [
-    "compare_groups",
-    "share"
+    "trend"
   ],
-  "top_n": null,
+  "top_n": {
+    "n": null,
+    "dimension": null
+  },
   "constraints": {
-    "jenis": null,
-    "region_level": "provinsi"
+    "jenis": null
   },
   "visualization_hint": {
     "preferred": [
-      "line",
-      "bar"
+      "line"
     ],
-    "comment": "Tampilkan share per tahun, kemungkinan grafik garis atau bar chart."
+    "comment": ""
   },
-  "notes_for_sql_planner": "Membutuhkan perbandingan belanja pegawai antar pulau Jawa dan Sumatera dari tahun 2019-2024, dengan visualisasi persentase (share) per tahun.",
+  "notes_for_sql_planner": "",
   "retrieval_embedding_text": "belanja pegawai",
-  "retrieval_hint": "measures: belanja pegawai"
+  "retrieval_hint": "focus: belanja pegawai"
 }

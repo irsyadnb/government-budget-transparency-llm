@@ -16,7 +16,7 @@
 # - Menyimpan hasil tiap langkah ke ./backend/temp:
 #     - intent.txt
 #     - retrieval.txt
-#     - account_selection.txt
+#     - account_selection.txt          (SEKARANG: intent + selected_accounts)
 #     - sql_query.txt
 #     - sql_execution_initial.txt
 #     - sql_execution_llm_repair.txt
@@ -93,6 +93,61 @@ def _open_duckdb_connection() -> duckdb.DuckDBPyConnection:
 # -----------------------------
 # Pipeline end-to-end
 # -----------------------------
+
+
+def _build_selection_for_planner(
+    intent: Dict[str, Any],
+    selection_raw: Dict[str, Any],
+) -> Dict[str, Any]:
+    """
+    Menggabungkan intent JSON (time/regions/constraints/operations/visualization_hint)
+    dengan hasil AccountSelector (selected_accounts, notes_for_sql_planner, dst)
+    menjadi satu objek 'selection' yang dipakai SQLPlanner + SQLExecutor + SQLEvaluator.
+    """
+    time = intent.get("time") or {}
+    regions = intent.get("regions") or {}
+    constraints = intent.get("constraints") or {}
+    top_n = intent.get("top_n") or {}
+    visualization_hint = intent.get("visualization_hint") or {}
+
+    selection_for_planner: Dict[str, Any] = {
+        # --- dari intent normalizer ---
+        "query_normalized": intent.get("query_normalized"),
+        "time": {
+            "from_year": time.get("from_year"),
+            "to_year": time.get("to_year"),
+            "raw": time.get("raw") or "",
+        },
+        "regions": {
+            "level": regions.get("level") or "unknown",
+            "include_pulau": regions.get("include_pulau") or [],
+            "include_provinsi": regions.get("include_provinsi") or [],
+            "include_namapemda": regions.get("include_namapemda") or [],
+            "exclude_pulau": regions.get("exclude_pulau") or [],
+            "exclude_provinsi": regions.get("exclude_provinsi") or [],
+            "exclude_namapemda": regions.get("exclude_namapemda") or [],
+        },
+        "constraints": {
+            "jenis": constraints.get("jenis"),
+            "region_level": constraints.get("region_level"),
+        },
+        "operations": intent.get("operations") or [],
+        "top_n": {
+            "n": top_n.get("n"),
+            "dimension": top_n.get("dimension"),
+        },
+        "visualization_hint": {
+            "preferred": visualization_hint.get("preferred") or [],
+            "comment": visualization_hint.get("comment") or "",
+        },
+
+        # --- dari AccountSelector ---
+        "selection_strategy": selection_raw.get("selection_strategy"),
+        "selected_accounts": selection_raw.get("selected_accounts") or [],
+        "notes_for_sql_planner": selection_raw.get("notes_for_sql_planner") or "",
+    }
+
+    return selection_for_planner
 
 
 def run_full_test(query: str, top_k_retrieval: int = 8) -> None:
@@ -182,12 +237,12 @@ def run_full_test(query: str, top_k_retrieval: int = 8) -> None:
     # 3) Account selection (LLM pemilih akun)
     print("=== LANGKAH 3: PEMILIHAN AKUN (ACCOUNT SELECTOR) ===")
     selector = AccountSelector()
-    selection: Dict[str, Any] = selector.select_accounts(intent, retrieval_results)
+    selection_raw: Dict[str, Any] = selector.select_accounts(intent, retrieval_results)
 
-    selected_accounts = selection.get("selected_accounts") or []
-    print(f"selection_strategy : {selection.get('selection_strategy')}")
+    selected_accounts = selection_raw.get("selected_accounts") or []
+    print(f"selection_strategy : {selection_raw.get('selection_strategy')}")
     print(f"jumlah selected    : {len(selected_accounts)}")
-    notes_sql = selection.get("notes_for_sql_planner") or ""
+    notes_sql = selection_raw.get("notes_for_sql_planner") or ""
     print(f"notes_for_sql_planner (ringkas): {notes_sql[:160]}...")
     print()
 
@@ -202,15 +257,18 @@ def run_full_test(query: str, top_k_retrieval: int = 8) -> None:
         print(f"    reason : {snippet}")
         print()
 
+    # 3b) gabungkan intent + selection_raw → selection_for_planner
+    selection_for_planner = _build_selection_for_planner(intent=intent, selection_raw=selection_raw)
+
     selection_path = temp_dir / "account_selection.txt"
-    _save_text(selection_path, json.dumps(selection, ensure_ascii=False, indent=2))
-    print(f"[FILE] Hasil pemilihan akun disimpan ke: {selection_path}")
+    _save_text(selection_path, json.dumps(selection_for_planner, ensure_ascii=False, indent=2))
+    print(f"[FILE] Hasil pemilihan akun (gabung intent) disimpan ke: {selection_path}")
     print()
 
     # 4) SQL Planner
     print("=== LANGKAH 4: PERANCANGAN KUERI SQL (SQL PLANNER) ===")
     planner = SQLPlanner()
-    sql_plan: Dict[str, Any] = planner.create_query(selection)
+    sql_plan: Dict[str, Any] = planner.create_query(selection_for_planner)
 
     print("SQL Planner output (ringkas):")
     print(f"- jumlah sql_queries      : {len(sql_plan.get('sql_queries') or [])}")
@@ -251,7 +309,7 @@ def run_full_test(query: str, top_k_retrieval: int = 8) -> None:
         exec_bundle = execute_with_llm_repair(
             con=con,
             queries=sql_queries,
-            selection=selection,
+            selection=selection_for_planner,
             planner_output=sql_plan,
         )
     finally:
@@ -325,7 +383,7 @@ def run_full_test(query: str, top_k_retrieval: int = 8) -> None:
 
     evaluator = SQLEvaluator()
     evaluation = evaluator.evaluate_query(
-        selection=selection,
+        selection=selection_for_planner,
         planner_output=sql_plan,
         results=results_for_eval,
     )

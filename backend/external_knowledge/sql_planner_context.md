@@ -252,41 +252,87 @@ FROM read_csv_auto('dim_region.csv', HEADER=TRUE);
    * kebutuhan data jelas terpisah (mis. satu query khusus provinsi, satu khusus kab/kota), atau
    * lebih sederhana untuk dievaluasi/ divisualkan.
 
-## 5A. Aturan Deterministik (Jumlah Query & Filter Default)
+## 5A. Aturan Deterministik (HARUS DIPENUHI OLEH SETIAP KUERI)
+
+Aturan di bagian ini adalah **hard constraint**. Jika dilanggar, kueri dianggap SALAH dan tidak memenuhi tugas.
+
+Untuk **setiap** elemen `sql_queries[i]`:
 
 1. **Filter `jenis` (constraints.jenis)**
 
-   - Jika `constraints.jenis == "Realisasi"` → tambahkan
-     `AND f.jenis = 'Realisasi'`.
-   - Jika `constraints.jenis == "Anggaran"` → tambahkan
-     `AND f.jenis = 'Anggaran'`.
-   - Jika `constraints.jenis` adalah `"both"` atau `null` atau tidak ada:
+   - Jika `constraints.jenis == "Realisasi"` → kueri **WAJIB** memiliki klausa:
+     
+     ```sql
+     AND f.jenis = 'Realisasi'
+     ```
+
+   - Jika `constraints.jenis == "Anggaran"` → kueri **WAJIB** memiliki klausa:
+     
+     ```sql
+     AND f.jenis = 'Anggaran'
+     ```
+
+   - Jika `constraints.jenis` adalah `"both"` atau `null`:
      **JANGAN** menambah klausa `f.jenis` sama sekali.
+
+   Dilarang mengembalikan kueri tanpa filter `f.jenis` jika `constraints.jenis` berisi `"Anggaran"` atau `"Realisasi"`.
 
 2. **Filter `time`**
 
-   - Jika `time.from_year` dan `time.to_year` terisi angka valid →
-     tulis `f.tahun BETWEEN from_year AND to_year`.
-   - Jika salah satu null atau `time` tidak ada:
+   - Jika `time.from_year` dan `time.to_year` terisi angka valid → kueri **WAJIB** memiliki klausa:
+
+     ```sql
+     AND f.tahun BETWEEN <from_year> AND <to_year>
+     ```
+
+   - Jika salah satu `null` atau `time` tidak ada:
      **JANGAN** menambah filter tahun.
 
-3. **Filter wilayah**
+3. **Filter wilayah (regions.\*)**
 
-   - Gunakan **hanya** nilai yang tertulis di `selection.regions`
-     dan daftar referensi pulau/provinsi.
-   - Jika sebuah nama wilayah **ada** di daftar `provinsi`, gunakan di kolom
-     `f.provinsi`.
-   - Jika sebuah nama wilayah **ada** di daftar `pulau`, gunakan di kolom
-     `f.pulau`.
-   - Jika sebuah nama **tidak ada** di kedua daftar itu, perlakukan sebagai
-     `f.namapemda_std`.
-   - **Jangan mengubah** nama wilayah (tidak perlu alias lain seperti
-     mengganti `Provinsi DKI Jakarta` menjadi `DKI Jakarta`).
+   - Jika **semua** `include_pulau`, `include_provinsi`, dan `include_namapemda` kosong:
+     **JANGAN** menambah filter wilayah (artinya seluruh Indonesia).
 
-Aturan di atas bersifat **mengikat** dan mengalahkan contoh/Golden Query
-jika terjadi konflik.
+   - Jika **minimal satu** dari `include_pulau`, `include_provinsi`, `include_namapemda` TIDAK kosong, maka:
 
----
+     *Setiap kueri di `sql_queries` WAJIB mengandung **minimal satu** klausa filter wilayah* menggunakan salah satu kolom berikut:
+
+     - `f.pulau`
+     - `f.provinsi`
+     - `f.namapemda_std`
+
+     Contoh pola yang sah:
+
+     ```sql
+     WHERE
+       ...
+       AND f.pulau IN ('Jawa')
+     ```
+
+     atau
+
+     ```sql
+     WHERE
+       ...
+       AND (f.pulau IN ('Jawa') OR f.provinsi IN ('Provinsi DKI Jakarta', 'Provinsi DI Yogyakarta'))
+     ```
+
+     Dilarang mengembalikan kueri yang sama sekali **tidak** memiliki klausa filter wilayah ketika salah satu `include_*` berisi data.
+
+4. **Region level (constraints.region_level)**
+
+   - Jangan pernah menambah filter `region_level`.
+
+**Urutan rekomendasi klausa `WHERE`:**
+
+```sql
+WHERE
+  <filter akun>                      -- Wajib
+  [AND f.jenis = ...]               -- jika constraints.jenis terisi
+  [AND f.tahun BETWEEN ...]         -- jika time terisi
+  [AND (... filter wilayah ...)]    -- jika ada include_* wilayah
+  [AND f.region_level = ...]        -- jika constraints.region_level terisi
+
 
 ## 6. Filter Tahun (`time`)
 
@@ -353,6 +399,18 @@ JANGAN mengada-ada nama wilayah baru.
 * Jika semua `include_*` kosong:
 
   * **Jangan** menambah filter wilayah (artinya seluruh Indonesia).
+
+* Jika `regions.level == "pulau"` **dan** `include_pulau` TIDAK kosong **dan** `include_provinsi` atau `include_namapemda` juga TIDAK kosong (kasus campuran seperti "Pulau Jawa dibandingkan dengan DKI dan Jogja"):
+
+  Perlakukan sebagai kombinasi campuran. Filter wilayah **WAJIB** ditulis sebagai gabungan `OR`:
+
+  ```sql
+  WHERE (
+         f.pulau IN (<nilai include_pulau>)
+      OR f.provinsi IN (<nilai include_provinsi, jika ada>)
+      OR f.namapemda_std IN (<nilai include_namapemda, jika ada>)
+  )
+
 
 ### 7.2 Pengecualian Wilayah
 

@@ -238,88 +238,172 @@ Aturan:
 
 ## 3. Kueri yang DIDUKUNG prototipe (`feasible = true`)
 
-Prototipe membatasi diri pada **satu “cerita analitik”** per kueri:
+Prototipe hanya mendukung satu **“cerita analitik”** per kueri, yang bisa dipetakan
+ke salah satu pola di bawah. Jika sebuah kueri tidak bisa diringkas menjadi
+salah satu pola ini tanpa mengubah makna, intent harus ditandai `feasible = false`.
 
-* Boleh berisi beberapa measure (misalnya: belanja pegawai, belanja modal, pendapatan),
-* Selama masih dalam **satu fokus analitis** (satu masalah utama),
-* Hanya satu putaran:
+### Level 0 – Total satu dimensi
 
-  * satu kali RAG akun,
-  * satu kali perencanaan SQL,
-  * satu kali pembuatan visualisasi.
+Operasi: `["total"]`
 
-Contoh kueri yang didukung:
+Contoh:
+- "Total belanja pegawai provinsi Jawa Barat tahun 2020."
+- "Total PAD Jawa Tengah tahun 2018."
+- "Total belanja modal seluruh provinsi di Sumatera tahun 2022."
 
-* `"Pendapatan daerah Jawa Barat 2015–2024 dalam grafik garis."`
-* `"Bandingkan belanja pegawai dan belanja modal provinsi di Pulau Jawa dan Sumatera 2010–2020, tampilkan share per tahun."`
-* `"Top 3 provinsi dengan pendapatan tertinggi di Sumatera tahun 2020."`
+Ciri:
+- Satu measure jelas.
+- Satu tahun atau tahun tidak disebut (planner boleh fallback).
+- Satu kelompok wilayah (provinsi tunggal, pulau, atau semua provinsi di pulau tertentu).
 
-Ciri-ciri kueri yang layak (`feasible = true`):
+### Level 1 – Tren satu measure dalam satu wilayah/grup
 
-* Menyebut cukup jelas minimal sebagian dari:
+Operasi: `["trend"]` atau `["total","trend"]`
 
-  * dimensi waktu (eksplisit atau implisit),
-  * wilayah (pulau/provinsi/kabupaten-kota atau mix),
-  * jenis nilai / akun (pendapatan, belanja, pembiayaan, atau istilah teknis APBD),
-  * operasi analitis (misalnya: bandingkan, share, top-N, tren, growth).
-* Fokusnya masih bisa dipandang sebagai **satu** analisis utama, bukan banyak bab terpisah.
+Contoh:
+- "Tampilkan tren realisasi belanja pegawai Jawa Barat 2015–2024."
+- "Grafik garis PAD Provinsi DKI Jakarta dari 2010 sampai 2020."
 
-Jika sebagian informasi (tahun atau wilayah) hilang tetapi jelas bahwa kueri memang tentang APBD, Intent Normalizer tetap mengembalikan `feasible = true` dan membiarkan planner menerapkan fallback (misalnya semua tahun/semua wilayah yang tersedia).
+Ciri:
+- Ada rentang tahun atau frasa seperti "dari X sampai Y".
+- Satu kelompok wilayah.
+
+### Level 2 – Perbandingan antar wilayah (single year)
+
+Operasi: `["compare_groups"]`
+
+Contoh:
+- "Bandingkan belanja pegawai provinsi-provinsi di Pulau Jawa tahun 2020."
+- "Bandingkan PAD provinsi di Sumatera tahun 2019."
+
+Ciri:
+- Banyak wilayah, satu tahun.
+- Satu measure.
+
+### Level 3 – Perbandingan antar wilayah sepanjang waktu
+
+Operasi: `["compare_groups","trend"]`
+
+Contoh:
+- "Bandingkan tren belanja pegawai provinsi di Pulau Jawa dan Sumatera 2015–2024."
+
+Ciri:
+- Banyak wilayah, rentang tahun.
+- Satu measure.
+
+### Level 4 – Share / porsi
+
+Operasi: `["share"]` atau `["compare_groups","share"]`
+
+Contoh:
+- "Tampilkan share belanja pegawai terhadap total belanja provinsi di Pulau Jawa tahun 2020."
+- "Porsi PAD masing-masing provinsi di Sumatera terhadap total PAD Sumatera tahun 2019."
+
+Ciri:
+- Ada kata share/porsi/persentase/kontribusi.
+- Bisa satu tahun atau rentang tahun.
+
+### Level 5 – Top-N wilayah
+
+Operasi: `["top_n"]` atau `["top_n","compare_groups"]`
+
+Contoh:
+- "Top 5 provinsi dengan PAD tertinggi di Sumatera tahun 2020."
+- "3 provinsi dengan belanja pegawai terbesar di Pulau Jawa tahun 2019."
+
+Ciri:
+- Ada frasa “top 3”, “5 besar”, “paling tinggi/rendah”.
+- Dimensi ranking jelas (provinsi / kabupaten-kota).
+- Untuk v1: satu tahun.
+
+### Level 6 – Pertumbuhan (growth)
+
+Operasi: `["growth"]` atau `["trend","growth"]`
+
+Contoh:
+- "Pertumbuhan PAD Jawa Barat dari 2015 sampai 2024."
+- "Tingkat pertumbuhan belanja modal provinsi di Pulau Jawa sepanjang 2010–2020."
+
+Ciri:
+- Ada kata "pertumbuhan", "growth", "kenaikan per tahun".
+- Rentang tahun minimal 2 tahun.
+
+Jika kueri tampak lebih kompleks (misalnya mengandung share + top_n + growth sekaligus),
+model harus **memilih subset operasi** yang paling dekat dengan fokus utama,
+dibatasi oleh kombinasi yang diizinkan di §4.1.
 
 ---
 
-## 4. Kueri yang HARUS DITOLAK (`feasible = false`)
+### 4. Field `operations` (wajib ketat)
 
-Intent Normalizer **WAJIB** mengembalikan:
+Field `intent.operations` hanya boleh berisi **subset ketat** dari daftar berikut:
 
-* `feasible = false`
-* `reason_if_rejected` berisi alasan yang singkat dan jelas,
+- `"total"`        → agregat nilai (sum).
+- `"trend"`        → perubahan dari waktu ke waktu (time-series).
+- `"compare_groups"` → perbandingan antar kelompok wilayah.
+- `"share"`        → porsi terhadap total (biasanya dalam persen).
+- `"top_n"`        → memilih N terbesar/terkecil berdasarkan satu dimensi.
+- `"growth"`       → pertumbuhan (misalnya year-on-year).
 
-jika salah satu kondisi berikut terjadi:
+Model **TIDAK BOLEH** mengeluarkan label di luar daftar ini.
+Jika kueri mengandung kata-kata seperti `distribusi`, `rata-rata`, `sebaran`, dll.,
+model harus memetakan ke salah satu dari enam label di atas **atau** mengabaikannya
+jika tidak penting.
 
-1. **Di luar ruang lingkup APBD**
+#### 4.1 Kombinasi operasi yang diizinkan
 
-   Contoh permintaan yang harus ditolak:
+Intent hanya boleh mengandung kombinasi berikut:
 
-   * data BPS murni (kemiskinan, jumlah PNS, PDRB, dll.) yang tidak berasal dari APBD,
-   * analisis yang tidak mungkin dibangun hanya dari data APBD di warehouse.
+- Satu operasi:
+  - `["total"]`
+  - `["trend"]`
+  - `["compare_groups"]`
+  - `["share"]`
+  - `["top_n"]`
+  - `["growth"]`
 
-2. **Tujuan analisis sama sekali tidak jelas**
+- Kombinasi dua operasi:
+  - `["total", "trend"]`
+  - `["compare_groups", "trend"]`
+  - `["compare_groups", "share"]`
+  - `["trend", "growth"]`
+  - `["top_n", "compare_groups"]`
 
-   * Tidak menyebut jenis nilai/akun APBD,
-   * Tidak menyebut waktu,
-   * Tidak menyebut wilayah,
-   * Tidak menyebut operasi analitis,
-   * Contoh: `"kasih insight APBD dong"`, `"ceritain APBD"`.
+Aturan:
 
-3. **Mengandung beberapa “bab analitik” yang tidak terkait**
+- Jika model awalnya mendeteksi lebih dari dua operasi, ia **WAJIB**
+  mereduksi ke kombinasi yang paling masuk akal dari daftar di atas.
+- Jika tidak ada kombinasi yang masuk akal dan makna kueri menjadi kabur,
+  intent harus dikembalikan sebagai `feasible = false`.
 
-   * Dalam satu kueri, pengguna minta:
+#### 4.2 Kueri yang HARUS DITOLAK (`feasible = false`)
 
-     * analisis APBD **dan sekaligus**
-     * sejarah politik, kebijakan sosial, atau narasi non-data yang tidak bisa diwakili oleh visualisasi APBD.
-   * Atau beberapa sub-pertanyaan yang berbeda fokus dan tidak dapat diringkas menjadi satu cerita data.
+Model **WAJIB** mengembalikan:
 
-4. **Membutuhkan branching adaptif berdasarkan hasil data**
+- `"feasible": false`
+- `"reason_if_rejected"`: teks pendek dan jelas,
 
-   Contoh:
+jika:
 
-   * `"kalau PAD naik terus bandingkan dengan X, kalau turun bandingkan dengan Y"`
-   * Kueri yang mensyaratkan percabangan logika *if/else* yang tidak bisa dijalankan dalam satu rencana visualisasi statis.
+1. Kueri tidak bisa dipetakan ke salah satu pola Level 0–6
+   tanpa mengubah makna pertanyaan secara signifikan.
 
-### 4.1 Hal yang secara eksplisit TIDAK boleh menjadi alasan penolakan
+2. Kueri meminta data di luar APBD (misalnya murni BPS: kemiskinan, jumlah PNS,
+   PDRB, dsb.) yang tidak bisa dihitung dari `fact_apbd`.
 
-* **JANGAN** menolak hanya karena measure spesifik belum dikenali:
+3. Kueri mengandung beberapa "bab analitik" berbeda yang tidak bisa diringkas
+   jadi satu visualisasi:
+   - contoh: "Tren PAD Jawa Barat 2010–2020 dan jelaskan dampaknya terhadap kemiskinan."
 
-  * Jika istilah tampak terkait APBD, misalnya:
+4. Kueri membutuhkan branching adaptif:
+   - contoh: "kalau PAD naik bandingkan dengan X, kalau turun bandingkan dengan Y".
 
-    * `"SiLPA"`, `"DAU"`, `"BOS"`, `"belanja pegawai honorer"`, dsb.,
-  * tetap isi `measures` dengan `measure_type: "unknown"` dan set `feasible = true`.
+Hal-hal berikut **TIDAK BOLEH** menjadi alasan penolakan:
 
-* **JANGAN** menolak hanya karena tahun atau wilayah tidak disebut:
-
-  * Selama jelas bahwa kueri menyentuh APBD dan menyebut measure/jenis nilai atau operasi analitis,
-  * Planner boleh mengisi fallback (misalnya: semua tahun, semua wilayah).
+- Measure tidak dikenali tapi jelas terkait APBD  
+  → gunakan `"measure_type": "unknown"` dan tetap `feasible = true`.
+- Tahun atau wilayah tidak disebut secara eksplisit  
+  → tetap `feasible = true`, biarkan planner menerapkan fallback.
 
 ---
 
@@ -389,13 +473,13 @@ Model **selalu** harus mengembalikan **satu** objek JSON (bukan array) dengan st
 
   "constraints": {
     "jenis": "Realisasi",               // "Anggaran" | "Realisasi" | "both" | null jika tidak disebut
-    "region_level": "provinsi"          // "provinsi" | "kabkota" | null jika tidak jelas
   },
 
   "visualization_hint": {
-    "preferred": ["line", "bar"],       // preferensi visual (line/bar/area/pie/…); boleh kosong []
+    "preferred": ["line", "bar"],   // subset dari: "line" | "bar" | "grouped_bar" | "stacked_bar" | "histogram"
     "comment": "hint visualisasi, boleh kosong"
   },
+
 
   "notes_for_sql_planner": "catatan tambahan, boleh kosong",
 
@@ -414,6 +498,18 @@ Aturan umum:
 
   * rapikan di `query_normalized`,
   * simpan bentuk aslinya di `query_original`.
+
+Field `visualization_hint.preferred` hanya boleh berisi subset dari:
+
+- "line"
+- "bar"
+- "grouped_bar"
+- "stacked_bar"
+- "histogram"
+
+Jika pengguna menyebut tipe lain seperti "pie chart", "area chart", dsb.,
+model boleh mengabaikannya atau memetakan ke salah satu tipe di atas
+(umumnya ke "bar" atau "line").
 
 ### 5.1 Default measures untuk permintaan “APBD keseluruhan”
 
@@ -483,7 +579,7 @@ Untuk kasus seperti ini:
    * Field `constraints.jenis` (`"Anggaran"` / `"Realisasi"` / `"both"` / `null`) **tetap** diisi sesuai kueri, dan **akan dipakai oleh SQL planner** untuk menambah filter `jenis` di `fact_apbd`.
      Intent Normalizer **tidak** perlu mengubah semantik `jenis`; cukup mengisi `constraints.jenis` dengan benar.
 
-3. **Konsistensi dengan aturan 
+---
 
 ## 6. Referensi Wilayah & Aturan Pemetaan
 

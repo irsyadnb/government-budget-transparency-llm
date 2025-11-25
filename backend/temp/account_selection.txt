@@ -1,6 +1,38 @@
 {
-  "query_original": "Bandingkan belanja pegawai antara pulau Jawa dan Sumatera 2019-2024, tampilkan share per tahun.",
-  "query_normalized": "Bandingkan belanja pegawai antara pulau Jawa dan Sumatera 2019–2024, tampilkan share per tahun.",
+  "query_normalized": "Belanja pegawai DKI dari tahun ke tahun",
+  "time": {
+    "from_year": null,
+    "to_year": null,
+    "raw": ""
+  },
+  "regions": {
+    "level": "provinsi",
+    "include_pulau": [],
+    "include_provinsi": [
+      "Provinsi DKI Jakarta"
+    ],
+    "include_namapemda": [],
+    "exclude_pulau": [],
+    "exclude_provinsi": [],
+    "exclude_namapemda": []
+  },
+  "constraints": {
+    "jenis": null,
+    "region_level": null
+  },
+  "operations": [
+    "trend"
+  ],
+  "top_n": {
+    "n": null,
+    "dimension": null
+  },
+  "visualization_hint": {
+    "preferred": [
+      "line"
+    ],
+    "comment": ""
+  },
   "selection_strategy": "strict",
   "selected_accounts": [
     {
@@ -12,18 +44,8 @@
       "jalur": "5 Belanja › 51 Belanja Pegawai",
       "nilai_di_basis_data": "511. Belanja Pegawai",
       "role": "primary",
-      "reason": "Akun ini adalah representasi paling rinci dari 'Belanja Pegawai' yang diminta dalam intent, dan merupakan fokus utama perbandingan."
+      "reason": "Akun ini paling spesifik merepresentasikan 'Belanja Pegawai' sesuai permintaan pengguna, yang dicari dari tahun ke tahun."
     }
   ],
-  "notes_for_sql_planner": "Perlu melakukan perbandingan belanja pegawai (akun 511) antara wilayah Jawa dan Sumatera untuk periode 2019-2024. Output perlu menampilkan share per tahun. Wilayah 'Jawa' dan 'Sumatera' perlu diinterpretasikan dan dipetakan ke dalam query SQL berdasarkan data yang tersedia.",
-  "all_candidate_base_ids": [
-    "APBD:2025:5.51",
-    "APBD:2025:5.51.511",
-    "APBD:2025:5.54",
-    "APBD:2025:5",
-    "APBD:2025:5.52",
-    "APBD:2025:5.52.512",
-    "APBD:2025:5.54.513",
-    "APBD:2025:5.53.520"
-  ]
+  "notes_for_sql_planner": "Pengguna meminta tren 'dari tahun ke tahun', oleh karena itu SQL planner perlu mengelompokkan hasil berdasarkan tahun."
 }

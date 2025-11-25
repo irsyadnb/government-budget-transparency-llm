@@ -87,6 +87,7 @@ class VegaSchemaExecutor:
         Memeriksa:
         - Data tidak kosong (jika menggunakan values)
         - Field dalam encoding sesuai dengan field dalam data
+          ATAU field turunan yang didefinisikan di transform.as
         """
         data = vega_spec.get("data", {})
         
@@ -99,19 +100,43 @@ class VegaSchemaExecutor:
                 warnings.warn("Data values kosong. Visualisasi mungkin tidak menampilkan apa-apa.")
                 return
             
-            # Ambil field yang tersedia dari data
+            available_fields = set()
+
+            # 1) Field mentah dari data.values
             if values and isinstance(values[0], dict):
-                available_fields = set(values[0].keys())
-                
-                # Periksa encoding menggunakan field yang tersedia
-                encoding = vega_spec.get("encoding", {})
+                # Ambil union key dari beberapa row awal (tidak harus semua)
+                for row in values[:10]:
+                    if isinstance(row, dict):
+                        available_fields.update(row.keys())
+
+            # 2) Field turunan dari transform.as
+            transforms = vega_spec.get("transform", [])
+            if isinstance(transforms, dict):
+                transforms = [transforms]
+
+            for t in transforms:
+                if not isinstance(t, dict):
+                    continue
+                if "as" in t:
+                    as_field = t["as"]
+                    if isinstance(as_field, str):
+                        available_fields.add(as_field)
+                    elif isinstance(as_field, (list, tuple)):
+                        for name in as_field:
+                            if isinstance(name, str):
+                                available_fields.add(name)
+
+            # Periksa encoding menggunakan field yang tersedia
+            encoding = vega_spec.get("encoding", {})
+            if isinstance(encoding, dict):
                 for channel, channel_def in encoding.items():
                     if isinstance(channel_def, dict):
                         field_name = channel_def.get("field")
                         if field_name and field_name not in available_fields:
                             raise VegaSchemaValidationError(
-                                f"Field '{field_name}' dalam encoding.{channel} tidak ditemukan dalam data."
+                                f"Field '{field_name}' dalam encoding.{channel} tidak ditemukan dalam data maupun transform."
                             )
+
 
     def _sanitize_spec(self, vega_spec: Dict[str, Any]) -> Dict[str, Any]:
         """
