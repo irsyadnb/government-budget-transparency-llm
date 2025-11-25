@@ -173,7 +173,6 @@ def infer_kategori_for_retrieval(intent: Dict[str, Any]) -> str:
     Versi lama (fallback) untuk menentukan filter metadata 'kategori':
 
     1) Dari measure_type (jika semua konsisten → satu kategori).
-    2) Jika gagal, dari retrieval_embedding_text + retrieval_hint.
     """
     measures = intent.get("measures") or []
     types = set()
@@ -188,8 +187,7 @@ def infer_kategori_for_retrieval(intent: Dict[str, Any]) -> str:
         return types.pop()
 
     ret_text = str(intent.get("retrieval_embedding_text") or "")
-    ret_hint = str(intent.get("retrieval_hint") or "")
-    kat = _detect_kategori_from_text(ret_text + " " + ret_hint)
+    kat = _detect_kategori_from_text(ret_text )
     return kat or ""
 
 

@@ -11,8 +11,6 @@
 #     4) Menyiapkan teks untuk satu kali RAG akun APBD:
 #          (a) `retrieval_embedding_text` → teks ORIGINAL/TERNORMALISASI dari pengguna
 #              yang relevan dengan akun (tanpa sinonim/ekspansi).
-#          (b) `retrieval_hint` → ringkasan singkat (berbasis apa yang pengguna minta)
-#              untuk membantu LLM pemilih akun.
 #
 # Prinsip penting:
 # - JANGAN menghalusinasikan apa yang ingin dicari:
@@ -70,7 +68,6 @@ class IntentNormalizer:
     - feasible (bool)
     - reason_if_rejected (str; boleh kosong jika feasible = true)
     - retrieval_embedding_text (str; non-kosong, berisi frasa dari kueri)
-    - retrieval_hint (str; non-kosong, ringkasan fokus akun)
     """
 
     def __init__(self, model_name: str = "gemini-2.5-flash"):
@@ -115,8 +112,6 @@ Ingat:
   yang paling relevan dengan konsep yang diminta.
 - `retrieval_embedding_text` hanya boleh memuat kata/frasa yang berasal dari
   kueri (setelah perbaikan typo). Jangan menambah sinonim baru.
-- `retrieval_hint` boleh merangkum measure yang disebut pengguna, tetapi
-  tetap berdasarkan kata/frasa dari kueri (tanpa mengarang akun baru).
 
 Kueri:
 """
@@ -137,9 +132,7 @@ Jika permintaan tidak bisa dipenuhi, set:
 
 Selalu isi:
 - `retrieval_embedding_text` (teks untuk di-embed pada vector store akun,
-  berisi kata/frasa dari kueri),
-- `retrieval_hint` (ringkasan singkat fokus akun/konsep fiskal, masih
-  berbasis kata/frasa kueri).
+  berisi kata/frasa dari kueri)
 
 JSON:
 """
@@ -209,15 +202,12 @@ JSON:
 
     def _build_retrieval_fallbacks(self, intent: Dict[str, Any]) -> None:
         """
-        Jika LLM tidak mengisi retrieval_embedding_text / retrieval_hint:
+        Jika LLM tidak mengisi retrieval_embedding_text:
 
         - retrieval_embedding_text:
           - gunakan frasa/istilah dari kueri pengguna (query_normalized),
             khususnya bagian yang terkait measures.
           - tidak boleh menambah sinonim/istilah baru.
-        - retrieval_hint:
-          - ringkasan measures yang disebut pengguna (berbasis name/hints),
-            tetap menggunakan kata dari kueri.
         """
         qe = self._ensure_string(intent, "query_original", "")
         qn = self._ensure_string(intent, "query_normalized", qe or "")
@@ -262,38 +252,12 @@ JSON:
             emb_text = "; ".join(phrase_tokens) if phrase_tokens else (qn or qe or "")
             intent["retrieval_embedding_text"] = emb_text
 
-        # retrieval_hint
-        hint = intent.get("retrieval_hint")
-        if not isinstance(hint, str) or not hint.strip():
-            # Ringkasan: "measures: belanja pegawai, belanja modal, pendapatan"
-            measure_names: List[str] = []
-            for m in measures:
-                if not isinstance(m, dict):
-                    continue
-                name = m.get("name")
-                if isinstance(name, str) and name.strip():
-                    measure_names.append(name.strip())
-            measure_names = uniq(measure_names)
-
-            if measure_names:
-                hint = "measures: " + ", ".join(measure_names)
-            else:
-                hint = qn or qe or ""
-
-            intent["retrieval_hint"] = hint
-
-        # Hard guarantee terakhir
-        if not intent.get("retrieval_embedding_text"):
-            intent["retrieval_embedding_text"] = qn or qe or ""
-        if not intent.get("retrieval_hint"):
-            intent["retrieval_hint"] = qn or qe or ""
-
     def _postprocess_intent(self, intent: Dict[str, Any]) -> Dict[str, Any]:
         """
         Jaminan akhir:
         - feasible pasti bool
         - intent terlalu kabur → feasible=false + alasannya
-        - retrieval_embedding_text / retrieval_hint selalu terisi
+        - retrieval_embedding_text selalu terisi
         """
         if not isinstance(intent, dict):
             raise ValueError(f"Respons LLM bukan JSON object: {intent!r}")
