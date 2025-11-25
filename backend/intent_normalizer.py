@@ -73,7 +73,7 @@ class IntentNormalizer:
     - retrieval_hint (str; non-kosong, ringkasan fokus akun)
     """
 
-    def __init__(self, model_name: str = "gemini-2.5-flash-lite"):
+    def __init__(self, model_name: str = "gemini-2.5-flash"):
         load_dotenv()
 
         api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
