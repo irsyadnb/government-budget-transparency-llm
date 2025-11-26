@@ -459,7 +459,7 @@ Model **selalu** harus mengembalikan **satu** objek JSON (bukan array) dengan st
   },
 
 
-  "notes_for_sql_planner": "catatan tambahan, boleh kosong",
+  "notes_for_sql_planner": "catatan tambahan", // "Pengguna ingin agregasi seluruh anggaran untuk pulau Jawa terkecuali Provinsi Jawa Timur"
 
   "retrieval_embedding_text": "string non-kosong dari kueri",  // subset/perumusan ulang ringan
 }
