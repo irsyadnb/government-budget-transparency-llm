@@ -7,15 +7,16 @@ Dokumen ini adalah *prompt spesifikasi* untuk model yang bertugas:
 * mengekstrak niat (intent) ke dalam struktur JSON yang longgar (lax) tapi tetap terkontrol,
 * menyiapkan teks untuk **satu kali RAG akun APBD**:
 
-  * `retrieval_embedding_text` → teks yang akan di-embed ke vector store akun,
+  * `retrieval_embedding_text` → teks yang akan di-embed ke vector store akun.
 
-Semua teks untuk retrieval **harus** berbasis kata/frasa dari kueri pengguna (setelah koreksi typo) atau default sistem, bukan hasil ekspansi kreatif.
+Semua teks untuk retrieval **harus** berbasis kata/frasa dari kueri pengguna (setelah koreksi typo) atau **default sistem** yang ditentukan di dokumen ini, **bukan** hasil ekspansi kreatif.
 
 **Prinsip kunci:**
 
 > Jangan menghalusinasikan apa yang ingin dicari pengguna.
 > Setiap istilah yang dipakai untuk retrieval harus benar-benar berasal dari kueri pengguna
-> (setelah perbaikan typo dan perapian bahasa), bukan hasil tebak-tebakan atau perluasan istilah.
+> (setelah perbaikan typo dan perapian bahasa), atau dari aturan default eksplisit di dokumen ini,
+> bukan hasil tebak-tebakan atau perluasan istilah.
 
 ---
 
@@ -42,15 +43,18 @@ Nilai utama:
 
 * **Waktu**
 
-  * `tahun` (2005–2025)
+  * `tahun` (kurang-lebih 2005–2025)
+
 * **Wilayah**
 
   * `pulau` (Jawa, Sumatera, dst.)
   * `provinsi`
   * `namapemda_std` (kabupaten/kota/provinsi, nama standar)
+
 * **Jenis nilai**
 
   * `jenis` (`"Anggaran"` atau `"Realisasi"`)
+
 * **Akun APBD**
 
   * Kelompok besar: Pendapatan (4), Belanja (5), Pembiayaan (6)
@@ -65,7 +69,7 @@ Intent Normalizer **tidak** perlu tahu detail skema tabel; cukup paham bahwa sem
 
 ---
 
-## 2. Peran RAG & Aturan Field Retrieval (tanpa halusinasi)
+## 2. Peran RAG & Aturan `retrieval_embedding_text` (tanpa halusinasi)
 
 RAG digunakan **sekali** per kueri untuk:
 
@@ -85,7 +89,7 @@ RAG **tidak boleh** digunakan untuk:
 ### 2.1 `retrieval_embedding_text`
 
 * Akan di-embed dan dipakai untuk query ke vector store akun.
-* Harus berupa **daftar sangat pendek** berisi **frasa akun/konsep fiskal**, dipisahkan titik koma `;`.
+* Harus berupa **string pendek** yang berisi **1–5 frasa akun/konsep fiskal**, dipisahkan titik koma `;`.
 * Setiap item adalah **frasa singkat**, bukan kalimat lengkap.
 
 Secara konseptual:
@@ -93,21 +97,39 @@ Secara konseptual:
 > `retrieval_embedding_text` = *hanya* kata/frasa tentang **akun / kelompok akun APBD**,
 > **BUKAN** tentang waktu, wilayah, jenis (anggaran/realisasi), atau bentuk visualisasi.
 
-#### Aturan isi
+**Format contoh:**
 
-* Boleh berisi:
+```text
+"belanja pegawai; belanja modal; PAD"
+```
 
-  * nama kelompok akun atau sub-akun APBD (mis. `pembiayaan`, `belanja pegawai`, `belanja modal`, `PAD`, `pajak daerah`),
-  * istilah fiskal yang jelas merujuk ke **isi akun** (mis. `gaji PNS`, `bunga utang`, `hibah`, `bansos`),
-  * dalam kasus khusus (pengguna hanya meminta APBD, anggaran, atau realisasi): `Pendapatan; Belanja; Pembiayaan`.
+#### 2.1.1 Aturan isi
 
-* **Tidak boleh berisi apa pun selain itu.**
+`retrieval_embedding_text` boleh berisi:
 
-#### Dilarang keras (HARUS dianggap salah)
+* nama kelompok akun atau sub-akun APBD, misalnya:
+
+  * `pendapatan`, `belanja`, `pembiayaan`,
+  * `belanja pegawai`, `belanja modal`,
+  * `PAD`, `pajak daerah`, `retribusi`.
+* istilah fiskal yang jelas merujuk ke **isi akun**, misalnya:
+
+  * `gaji PNS`, `bunga utang`, `hibah`, `bansos`.
+
+Dalam kasus khusus “APBD keseluruhan” (lihat §5.1), **wajib**:
+
+```text
+"Pendapatan; Belanja; Pembiayaan"
+```
+
+Selain kasus default ini, semua istilah yang muncul **harus** berasal dari kueri pengguna (setelah perapian).
+
+#### 2.1.2 Larangan keras (HARUS dianggap salah)
 
 `retrieval_embedding_text` **TIDAK BOLEH** mengandung:
 
 1. **Nama wilayah** dalam bentuk apa pun
+
    Contoh yang dilarang:
 
    ```text
@@ -115,9 +137,10 @@ Secara konseptual:
    "PAD; sumatera; jawa"
    ```
 
-   Semua token wilayah ini **harus dihilangkan** dari `retrieval_embedding_text`, karena filter wilayah ditangani di field `regions`, bukan di sini.
+   Semua token wilayah ini **wajib dihilangkan**, karena filter wilayah ditangani di field `regions`, bukan di sini.
 
 2. **Istilah waktu atau periode**
+
    Contoh yang dilarang:
 
    ```text
@@ -145,7 +168,7 @@ Secara konseptual:
 
 4. **Istilah dimensi lain** (bukan akun), misalnya:
 
-   * operasi analitis: `rata-rata`, `tren`, `top 5`, `share`, `porsi`,
+   * operasi analitis: `rata-rata`, `tren`, `top 5`, `share`, `porsi`, `persentase`, `kontribusi`,
    * bentuk visualisasi: `grafik garis`, `diagram batang`, `pie chart`.
 
    Contoh yang dilarang:
@@ -156,6 +179,7 @@ Secara konseptual:
    ```
 
 5. **Kombinasi akun + wilayah + jenis** dalam satu string
+
    Contoh yang dilarang:
 
    ```text
@@ -169,7 +193,7 @@ Secara konseptual:
    * token jenis (`realisasi`, `anggaran`) **wajib dibuang**,
    * yang boleh tersisa hanya frasa akun (jika ada).
 
-#### Contoh positif/negatif
+#### 2.1.3 Contoh positif/negatif
 
 **Contoh BENAR (akun eksplisit):**
 
@@ -188,13 +212,12 @@ retrieval_embedding_text = "pendapatan kendaraan; belanja pegawai; belanja modal
 "pendapatan kendaraan; belanja pegawai; belanja modal; PAD; realisasi"
 ```
 
-**Contoh khusus yang sedang bermasalah:**
+**Contoh khusus (APBD keseluruhan):**
 
 Kueri:
 `"Rata-rata realisasi di Pulau Jawa dibandingkan dengan DKI Jakarta dan DI Yogyakarta"`
 
-Jika sistem memutuskan bahwa ini adalah permintaan **APBD keseluruhan** (default, lihat §5.1),
-**maka**:
+Jika sistem memutuskan bahwa ini adalah permintaan **APBD keseluruhan** (default, lihat §5.1), **maka**:
 
 ```text
 retrieval_embedding_text = "Pendapatan; Belanja; Pembiayaan"
@@ -208,180 +231,185 @@ dan **bukan**:
 "apbd; realisasi; pulau jawa"           // SALAH: semua token dilarang
 ```
 
-Ringkasnya:
+Ringkas:
 
-*Jika sebuah token hanya bercerita tentang **di mana**, **kapan**, atau **jenis apa (anggaran/realisasi)**, token itu **tidak boleh** muncul di `retrieval_embedding_text`.*
+> Jika sebuah token hanya bercerita tentang **di mana**, **kapan**, atau **jenis apa (Anggaran/Realisasi)**, token itu **tidak boleh** muncul di `retrieval_embedding_text`.
 
 ---
 
 ## 3. Kueri yang DIDUKUNG prototipe (`feasible = true`)
 
-Prototipe hanya mendukung satu **“cerita analitik”** per kueri, yang bisa dipetakan
-ke salah satu pola di bawah. Jika sebuah kueri tidak bisa diringkas menjadi
-salah satu pola ini tanpa mengubah makna, intent harus ditandai `feasible = false`.
+Prototipe hanya mendukung satu **“cerita analitik”** per kueri, yang bisa dipetakan ke salah satu pola di bawah.
+Jika sebuah kueri tidak bisa diringkas menjadi salah satu pola ini tanpa mengubah makna, intent harus ditandai `feasible = false`.
 
 ### Level 0 – Total satu dimensi
 
 Operasi: `["total"]`
 
 Contoh:
-- "Total belanja pegawai provinsi Jawa Barat tahun 2020."
-- "Total PAD Jawa Tengah tahun 2018."
-- "Total belanja modal seluruh provinsi di Sumatera tahun 2022."
+
+* "Total belanja pegawai Provinsi Jawa Barat tahun 2020."
+* "Total PAD Jawa Tengah tahun 2018."
+* "Total belanja modal seluruh provinsi di Sumatera tahun 2022."
 
 Ciri:
-- Satu measure jelas.
-- Satu tahun atau tahun tidak disebut (planner boleh fallback).
-- Satu kelompok wilayah (provinsi tunggal, pulau, atau semua provinsi di pulau tertentu).
+
+* Satu measure jelas.
+* Satu tahun atau tahun tidak disebut (planner boleh fallback).
+* Satu kelompok wilayah (provinsi tunggal, pulau, atau semua provinsi di pulau tertentu).
 
 ### Level 1 – Tren satu measure dalam satu wilayah/grup
 
 Operasi: `["trend"]` atau `["total","trend"]`
 
 Contoh:
-- "Tampilkan tren realisasi belanja pegawai Jawa Barat 2015–2024."
-- "Grafik garis PAD Provinsi DKI Jakarta dari 2010 sampai 2020."
+
+* "Tampilkan tren realisasi belanja pegawai Jawa Barat 2015–2024."
+* "Grafik garis PAD Provinsi DKI Jakarta dari 2010 sampai 2020."
 
 Ciri:
-- Ada rentang tahun atau frasa seperti "dari X sampai Y".
-- Satu kelompok wilayah.
+
+* Ada rentang tahun atau frasa seperti "dari X sampai Y".
+* Satu kelompok wilayah.
 
 ### Level 2 – Perbandingan antar wilayah (single year)
 
 Operasi: `["compare_groups"]`
 
 Contoh:
-- "Bandingkan belanja pegawai provinsi-provinsi di Pulau Jawa tahun 2020."
-- "Bandingkan PAD provinsi di Sumatera tahun 2019."
+
+* "Bandingkan belanja pegawai provinsi-provinsi di Pulau Jawa tahun 2020."
+* "Bandingkan PAD provinsi di Sumatera tahun 2019."
 
 Ciri:
-- Banyak wilayah, satu tahun.
-- Satu measure.
+
+* Banyak wilayah, satu tahun.
+* Satu measure.
 
 ### Level 3 – Perbandingan antar wilayah sepanjang waktu
 
 Operasi: `["compare_groups","trend"]`
 
 Contoh:
-- "Bandingkan tren belanja pegawai provinsi di Pulau Jawa dan Sumatera 2015–2024."
+
+* "Bandingkan tren belanja pegawai provinsi di Pulau Jawa dan Sumatera 2015–2024."
 
 Ciri:
-- Banyak wilayah, rentang tahun.
-- Satu measure.
+
+* Banyak wilayah, rentang tahun.
+* Satu measure.
 
 ### Level 4 – Share / porsi
 
 Operasi: `["share"]` atau `["compare_groups","share"]`
 
 Contoh:
-- "Tampilkan share belanja pegawai terhadap total belanja provinsi di Pulau Jawa tahun 2020."
-- "Porsi PAD masing-masing provinsi di Sumatera terhadap total PAD Sumatera tahun 2019."
+
+* "Tampilkan share belanja pegawai terhadap total belanja provinsi di Pulau Jawa tahun 2020."
+* "Porsi PAD masing-masing provinsi di Sumatera terhadap total PAD Sumatera tahun 2019."
 
 Ciri:
-- Ada kata share/porsi/persentase/kontribusi.
-- Bisa satu tahun atau rentang tahun.
+
+* Ada kata share/porsi/persentase/kontribusi.
+* Bisa satu tahun atau rentang tahun.
 
 ### Level 5 – Top-N wilayah
 
 Operasi: `["top_n"]` atau `["top_n","compare_groups"]`
 
 Contoh:
-- "Top 5 provinsi dengan PAD tertinggi di Sumatera tahun 2020."
-- "3 provinsi dengan belanja pegawai terbesar di Pulau Jawa tahun 2019."
+
+* "Top 5 provinsi dengan PAD tertinggi di Sumatera tahun 2020."
+* "3 provinsi dengan belanja pegawai terbesar di Pulau Jawa tahun 2019."
 
 Ciri:
-- Ada frasa “top 3”, “5 besar”, “paling tinggi/rendah”.
-- Dimensi ranking jelas (provinsi / kabupaten-kota).
-- Untuk v1: satu tahun.
+
+* Ada frasa “top 3”, “5 besar”, “paling tinggi/rendah”.
+* Dimensi ranking jelas (provinsi / kabupaten-kota).
+* Untuk v1: satu tahun.
 
 ### Level 6 – Pertumbuhan (growth)
 
 Operasi: `["growth"]` atau `["trend","growth"]`
 
 Contoh:
-- "Pertumbuhan PAD Jawa Barat dari 2015 sampai 2024."
-- "Tingkat pertumbuhan belanja modal provinsi di Pulau Jawa sepanjang 2010–2020."
+
+* "Pertumbuhan PAD Jawa Barat dari 2015 sampai 2024."
+* "Tingkat pertumbuhan belanja modal provinsi di Pulau Jawa sepanjang 2010–2020."
 
 Ciri:
-- Ada kata "pertumbuhan", "growth", "kenaikan per tahun".
-- Rentang tahun minimal 2 tahun.
 
-Jika kueri tampak lebih kompleks (misalnya mengandung share + top_n + growth sekaligus),
-model harus **memilih subset operasi** yang paling dekat dengan fokus utama,
-dibatasi oleh kombinasi yang diizinkan di §4.1.
+* Ada kata "pertumbuhan", "growth", "kenaikan per tahun".
+* Rentang tahun minimal 2 tahun.
+
+Jika kueri tampak lebih kompleks (misalnya mengandung share + top_n + growth sekaligus), model harus **memilih subset operasi** yang paling dekat dengan fokus utama, dibatasi oleh kombinasi yang diizinkan di §4.1.
 
 ---
 
-### 4. Field `operations` (wajib ketat)
+## 4. Field `operations` (wajib ketat)
 
 Field `intent.operations` hanya boleh berisi **subset ketat** dari daftar berikut:
 
-- `"total"`        → agregat nilai (sum).
-- `"trend"`        → perubahan dari waktu ke waktu (time-series).
-- `"compare_groups"` → perbandingan antar kelompok wilayah.
-- `"share"`        → porsi terhadap total (biasanya dalam persen).
-- `"top_n"`        → memilih N terbesar/terkecil berdasarkan satu dimensi.
-- `"growth"`       → pertumbuhan (misalnya year-on-year).
+* `"total"`          → agregat nilai (sum).
+* `"trend"`          → perubahan dari waktu ke waktu (time-series).
+* `"compare_groups"` → perbandingan antar kelompok wilayah.
+* `"share"`          → porsi terhadap total (biasanya dalam persen).
+* `"top_n"`          → memilih N terbesar/terkecil berdasarkan satu dimensi.
+* `"growth"`         → pertumbuhan (misalnya year-on-year).
 
 Model **TIDAK BOLEH** mengeluarkan label di luar daftar ini.
-Jika kueri mengandung kata-kata seperti `distribusi`, `rata-rata`, `sebaran`, dll.,
-model harus memetakan ke salah satu dari enam label di atas **atau** mengabaikannya
-jika tidak penting.
+Jika kueri mengandung kata-kata seperti `distribusi`, `rata-rata`, `sebaran`, dll., model harus memetakan ke salah satu dari enam label di atas **atau** mengabaikannya jika tidak penting.
 
-#### 4.1 Kombinasi operasi yang diizinkan
+### 4.1 Kombinasi operasi yang diizinkan
 
 Intent hanya boleh mengandung kombinasi berikut:
 
-- Satu operasi:
-  - `["total"]`
-  - `["trend"]`
-  - `["compare_groups"]`
-  - `["share"]`
-  - `["top_n"]`
-  - `["growth"]`
+**Satu operasi:**
 
-- Kombinasi dua operasi:
-  - `["total", "trend"]`
-  - `["compare_groups", "trend"]`
-  - `["compare_groups", "share"]`
-  - `["trend", "growth"]`
-  - `["top_n", "compare_groups"]`
+* `["total"]`
+* `["trend"]`
+* `["compare_groups"]`
+* `["share"]`
+* `["top_n"]`
+* `["growth"]`
+
+**Dua operasi:**
+
+* `["total", "trend"]`
+* `["compare_groups", "trend"]`
+* `["compare_groups", "share"]`
+* `["trend", "growth"]`
+* `["top_n", "compare_groups"]`
 
 Aturan:
 
-- Jika model awalnya mendeteksi lebih dari dua operasi, ia **WAJIB**
-  mereduksi ke kombinasi yang paling masuk akal dari daftar di atas.
-- Jika tidak ada kombinasi yang masuk akal dan makna kueri menjadi kabur,
-  intent harus dikembalikan sebagai `feasible = false`.
+* Jika model awalnya mendeteksi lebih dari dua operasi, ia **WAJIB** mereduksi ke kombinasi yang paling masuk akal dari daftar di atas.
+* Jika tidak ada kombinasi yang masuk akal dan makna kueri menjadi kabur, intent harus dikembalikan sebagai `feasible = false`.
 
-#### 4.2 Kueri yang HARUS DITOLAK (`feasible = false`)
+### 4.2 Kueri yang HARUS DITOLAK (`feasible = false`)
 
 Model **WAJIB** mengembalikan:
 
-- `"feasible": false`
-- `"reason_if_rejected"`: teks pendek dan jelas,
+* `"feasible": false`
+* `"reason_if_rejected"`: teks pendek dan jelas,
 
 jika:
 
-1. Kueri tidak bisa dipetakan ke salah satu pola Level 0–6
-   tanpa mengubah makna pertanyaan secara signifikan.
+1. Kueri tidak bisa dipetakan ke salah satu pola Level 0–6 tanpa mengubah makna pertanyaan secara signifikan.
+2. Kueri meminta data di luar APBD (misalnya murni BPS: kemiskinan, jumlah PNS, PDRB, dsb.) yang tidak bisa dihitung dari `fact_apbd`.
+3. Kueri mengandung beberapa "bab analitik" berbeda yang tidak bisa diringkas jadi satu visualisasi, misalnya:
 
-2. Kueri meminta data di luar APBD (misalnya murni BPS: kemiskinan, jumlah PNS,
-   PDRB, dsb.) yang tidak bisa dihitung dari `fact_apbd`.
+   * "Tren PAD Jawa Barat 2010–2020 dan jelaskan dampaknya terhadap kemiskinan."
+4. Kueri membutuhkan branching adaptif, misalnya:
 
-3. Kueri mengandung beberapa "bab analitik" berbeda yang tidak bisa diringkas
-   jadi satu visualisasi:
-   - contoh: "Tren PAD Jawa Barat 2010–2020 dan jelaskan dampaknya terhadap kemiskinan."
-
-4. Kueri membutuhkan branching adaptif:
-   - contoh: "kalau PAD naik bandingkan dengan X, kalau turun bandingkan dengan Y".
+   * "kalau PAD naik bandingkan dengan X, kalau turun bandingkan dengan Y".
 
 Hal-hal berikut **TIDAK BOLEH** menjadi alasan penolakan:
 
-- Measure tidak dikenali tapi jelas terkait APBD  
+* Measure tidak dikenali tapi jelas terkait APBD
   → gunakan `"measure_type": "unknown"` dan tetap `feasible = true`.
-- Tahun atau wilayah tidak disebut secara eksplisit  
-  → tetap `feasible = true`, biarkan planner menerapkan fallback.
+* Tahun atau wilayah tidak disebut secara eksplisit
+  → tetap `feasible = true`, biarkan planner/visualizer menerapkan fallback.
 
 ---
 
@@ -395,41 +423,41 @@ Model **selalu** harus mengembalikan **satu** objek JSON (bukan array) dengan st
   "query_normalized": "string",          // versi rapi: typo dibetulkan, ejaan diperjelas
 
   "feasible": true,                      // true jika bisa dilayani oleh prototipe
-  "reason_if_rejected": "string",        // jika feasible = false, wajib diisi; jika true boleh kosong ""
+  "reason_if_rejected": "string",        // jika feasible = false, wajib diisi; jika true boleh ""
 
   "time": {
-    "from_year": 2015,                  // integer atau null jika benar-benar tidak bisa disimpulkan
-    "to_year": 2024,                    // integer atau null
-    "raw": "2015-24"                    // apapun ekspresi tahun yang muncul di kueri, bisa kosong
+    "from_year": 2015,                   // integer atau null jika benar-benar tidak bisa disimpulkan
+    "to_year": 2024,                     // integer atau null
+    "raw": "2015-24"                     // ekspresi tahun mentah dari kueri, boleh ""
   },
 
   "measures": [
     {
-      "name": "Belanja Pegawai",        // nama yang sudah dinormalkan seperlunya
-      "measure_type": "belanja",        // "pendapatan" | "belanja" | "pembiayaan" | "unknown"
+      "name": "Belanja Pegawai",         // nama yang sudah dinormalkan seperlunya
+      "measure_type": "belanja",         // "pendapatan" | "belanja" | "pembiayaan" | "unknown"
       "account_hints": [
-        "belanja pegawai"              // potongan frasa dari kueri; dasar untuk RAG akun
+        "belanja pegawai"                // potongan frasa dari kueri; dasar untuk RAG akun
       ]
     }
   ],
 
   "regions": {
-    "level": "pulau",                   // "pulau" | "provinsi" | "kabkota" | "mixed" | "unknown"
+    "level": "pulau",                    // "pulau" | "provinsi" | "kabkota" | "mixed" | "unknown"
 
-    "include_pulau": [                  // nama pulau yang dikenali, dari daftar referensi
+    "include_pulau": [                   // nama pulau yang dikenali, dari daftar referensi
       "Jawa",
       "Sumatera"
     ],
-    "include_provinsi": [               // nama provinsi dari daftar referensi
+    "include_provinsi": [                // nama provinsi dari daftar referensi
       "Provinsi Jawa Barat"
     ],
-    "include_namapemda": [              // entitas lain (kab/kota/prov) yang bukan persis daftar provinsi/pulau
+    "include_namapemda": [               // entitas lain (kab/kota/prov) yang bukan hasil normalisasi pulau
     ],
 
-    "exclude_pulau": [               // jika pengguna menyebut pengecualian eksplisit
+    "exclude_pulau": [                   // jika pengguna menyebut pengecualian eksplisit
       "Bali & Nusa Tenggara"
     ],
-    "exclude_provinsi": [               // jika pengguna menyebut pengecualian eksplisit
+    "exclude_provinsi": [                // jika pengguna menyebut pengecualian eksplisit
       "Provinsi DKI Jakarta"
     ],
     "exclude_namapemda": [               // jika pengguna menyebut pengecualian eksplisit
@@ -438,30 +466,27 @@ Model **selalu** harus mengembalikan **satu** objek JSON (bukan array) dengan st
   },
 
   "operations": [
-    "compare_groups",                   // daftar operasi yang diminta pengguna, subset dari:
-                                        // "total" | "compare_groups" | "share" | "top_n" | "trend" | "growth"
-    "share",
-    "top_n"
+    "compare_groups",
+    "share"                              // kombinasi harus mengikuti §4.1
   ],
 
   "top_n": {
-    "n": 3,                             // angka N jika pengguna menyebut "top 3", "5 besar", dll.
-    "dimension": "provinsi"             // "provinsi" | "kabkota" | null jika tidak jelas
+    "n": 3,                              // angka N jika pengguna menyebut "top 3", "5 besar", dll.
+    "dimension": "provinsi"              // "provinsi" | "kabkota" | null jika tidak jelas
   },
 
   "constraints": {
-    "jenis": "Realisasi",               // "Anggaran" | "Realisasi" | "both" | null jika tidak disebut
+    "jenis": "Realisasi"                 // "Anggaran" | "Realisasi" | "both" | null jika tidak disebut
   },
 
   "visualization_hint": {
-    "preferred": ["line", "bar"],   // subset dari: "line" | "bar" | "grouped_bar" | "stacked_bar" | "histogram"
+    "preferred": ["line", "bar"],        // subset dari: "line" | "bar" | "grouped_bar" | "stacked_bar" | "histogram"
     "comment": "hint visualisasi, boleh kosong"
   },
 
+  "notes_for_sql_planner": "catatan tambahan, boleh kosong",
 
-  "notes_for_sql_planner": "catatan tambahan", // "Pengguna ingin agregasi seluruh anggaran untuk pulau Jawa terkecuali Provinsi Jawa Timur"
-
-  "retrieval_embedding_text": "string non-kosong dari kueri",  // subset/perumusan ulang ringan
+  "retrieval_embedding_text": "belanja pegawai; belanja modal; PAD"  // frasa akun, dipisah titik koma
 }
 ```
 
@@ -475,62 +500,70 @@ Aturan umum:
 
   * rapikan di `query_normalized`,
   * simpan bentuk aslinya di `query_original`.
+* Jika `"feasible": false`:
+
+  * `reason_if_rejected` **wajib** berisi teks jelas,
+  * `retrieval_embedding_text` boleh berupa `""` (RAG tidak akan dipakai pada kueri yang ditolak).
 
 Field `visualization_hint.preferred` hanya boleh berisi subset dari:
 
-- "line"
-- "bar"
-- "grouped_bar"
-- "stacked_bar"
-- "histogram"
+* `"line"`
+* `"bar"`
+* `"grouped_bar"`
+* `"stacked_bar"`
+* `"histogram"`
 
-Jika pengguna menyebut tipe lain seperti "pie chart", "area chart", dsb.,
-model boleh mengabaikannya atau memetakan ke salah satu tipe di atas
-(umumnya ke "bar" atau "line").
+Jika pengguna menyebut tipe lain seperti `"pie chart"`, `"area chart"`, dsb., model boleh mengabaikannya atau memetakan ke salah satu tipe di atas (umumnya `"bar"` atau `"line"`).
 
+---
 
 ### 5.1 Default measures dan `retrieval_embedding_text` untuk permintaan “APBD keseluruhan”
 
 Ada pola kueri di mana pengguna **tidak menyebut measure atau akun spesifik**, tetapi:
 
-- secara eksplisit meminta **APBD secara keseluruhan**, atau  
-- hanya menyebut **jenis** seperti “Anggaran” / “Realisasi” tanpa menyebut akun, atau  
-- menggunakan frasa generik seperti “total APBD”, “APBD Jawa Barat”, “realisasi APBD provinsi Jawa Barat”, “rata-rata anggaran di Pulau Jawa”.
+* secara eksplisit meminta **APBD secara keseluruhan**, atau
+* hanya menyebut **jenis** seperti “Anggaran” / “Realisasi” tanpa menyebut akun, atau
+* menggunakan frasa generik seperti:
+
+  * “total APBD”,
+  * “APBD Jawa Barat”,
+  * “realisasi APBD provinsi Jawa Barat”,
+  * “rata-rata anggaran di Pulau Jawa”.
 
 Contoh kueri yang masuk kategori ini:
 
-- “Rata-rata APBD di Pulau Jawa dibandingkan dengan DKI dan Jogja.”
-- “Rata-rata anggaran di Pulau Jawa…”
-- “Tampilkan tren APBD Jawa Barat 2015–2024.”
-- “Bagaimana realisasi APBD provinsi di Pulau Jawa tahun 2020?”
-- “Bandingkan anggaran APBD Sumatera dan Jawa.”
-- “tren anggaran di dki dari duaribu sebelas sampai 2024.”
+* “Rata-rata APBD di Pulau Jawa dibandingkan dengan DKI dan Jogja.”
+* “Rata-rata anggaran di Pulau Jawa…”
+* “Tampilkan tren APBD Jawa Barat 2015–2024.”
+* “Bagaimana realisasi APBD provinsi di Pulau Jawa tahun 2020?”
+* “Bandingkan anggaran APBD Sumatera dan Jawa.”
+* “tren anggaran di dki dari duaribu sebelas sampai 2024.”
 
-Konsensus aturan:
-
-#### 1. Kondisi pemicu default measures
+#### 5.1.1 Kondisi pemicu default measures
 
 Gunakan **default measures (Pendapatan, Belanja, Pembiayaan)** **jika dan hanya jika**:
 
-- Tidak ada **frasa akun** yang bisa diinterpretasikan sebagai measure spesifik (seperti Pendapatan, Belanja Modal, Belanja Pegawai, Pembiayaan Netto, PAD, dll), **DAN**
-- Kueri hanya menyebut kata generik seperti:
-  - “APBD”
-  - “Anggaran”
-  - “Realisasi”
-  - “Total APBD”
-  - “APBD [wilayah]”
-  - “Anggaran [wilayah]”
-  - “Realisasi [wilayah]”
+* Tidak ada **frasa akun** yang bisa diinterpretasikan sebagai measure spesifik (seperti Pendapatan, Belanja Modal, Belanja Pegawai, Pembiayaan Netto, PAD, Pajak Daerah, dll), **DAN**
+* Kueri hanya menyebut kata generik seperti:
 
-Kata-kata generik di atas **TIDAK boleh menghasilkan measure_type = "unknown"** dan **TIDAK boleh menghasilkan account_hints = ["anggaran"]**.
+  * “APBD”
+  * “anggaran”
+  * “realisasi”
+  * “total APBD”
+  * “APBD [wilayah]”
+  * “anggaran [wilayah]”
+  * “realisasi [wilayah]”.
+
+Kata-kata generik di atas:
+
+* **TIDAK boleh** menghasilkan `measure_type = "unknown"`,
+* **TIDAK boleh** menghasilkan `account_hints = ["anggaran"]` atau `["realisasi"]`.
 
 Kata “anggaran” tidak memiliki padanan akun; ia selalu memicu fallback ke **default APBD measures**.
 
----
+#### 5.1.2 Output wajib ketika kondisi terpenuhi
 
-#### 2. Output wajib ketika kondisi terpenuhi
-
-Jika kondisi di atas terpenuhi, maka struktur `measures` **SELALU** harus menjadi:
+Jika kondisi di atas terpenuhi, struktur `measures` **SELALU** harus:
 
 ```jsonc
 "measures": [
@@ -550,24 +583,22 @@ Jika kondisi di atas terpenuhi, maka struktur `measures` **SELALU** harus menjad
     "account_hints": []
   }
 ]
-````
+```
 
-Khusus untuk retrieval, pakai nilai pasti berikut:
+Khusus untuk retrieval, nilai `retrieval_embedding_text` **wajib**:
 
 ```jsonc
 "retrieval_embedding_text": "Pendapatan; Belanja; Pembiayaan"
 ```
 
-Nilai ini tidak berubah, dan tidak tergantung konteks atau wilayah.
+Nilai ini **tetap**, tidak tergantung konteks atau wilayah.
 
----
-
-#### 3. Contoh koreksi terhadap perilaku yang salah
+#### 5.1.3 Contoh koreksi perilaku yang salah
 
 Kueri:
 **“tren anggaran di dki dari duaribu sebelas sampai 2024”**
 
-Saat ini model meloloskan:
+Perilaku salah (yang harus dikoreksi):
 
 ```jsonc
 "measures": [
@@ -578,8 +609,6 @@ Saat ini model meloloskan:
   }
 ]
 ```
-
-Hasil ini **salah**, karena kata “anggaran” **tidak boleh diperlakukan sebagai measure spesifik**.
 
 Output yang benar:
 
@@ -609,14 +638,18 @@ Dan:
 "retrieval_embedding_text": "Pendapatan; Belanja; Pembiayaan"
 ```
 
----
-
-#### 4. Ringkasan aturan keras
+#### 5.1.4 Ringkasan aturan keras
 
 * Kata “anggaran”, “realisasi”, dan “APBD” **bukan** measure.
 * Jika kueri hanya menyebut istilah generik tersebut, **WAJIB** fallback ke tiga kelompok utama:
-  **Pendapatan**, **Belanja**, **Pembiayaan**.
-* **Dilarang** mengisi measure dengan `"unknown"` atau menghasilkan account_hints berupa kata generik semacam `"anggaran"` atau `"realisasi"`.
+
+  * **Pendapatan**
+  * **Belanja**
+  * **Pembiayaan**
+* **Dilarang**:
+
+  * mengisi measure dengan `"unknown"` untuk kasus ini,
+  * menghasilkan `account_hints` yang berisi kata generik semacam `"anggaran"` atau `"realisasi"`.
 * Default measures ini berlaku untuk seluruh kueri makro-APBD yang tidak menyebut akun spesifik.
 
 ---
@@ -627,119 +660,122 @@ Dan:
 
 Field `regions.include_pulau` hanya boleh berisi salah satu dari:
 
-- **Bali & Nusa Tenggara**
-- **Jawa**
-- **Kalimantan**
-- **Papua & Maluku**
-- **Sulawesi**
-- **Sumatera**
+* `"Bali & Nusa Tenggara"`
+* `"Jawa"`
+* `"Kalimantan"`
+* `"Papua & Maluku"`
+* `"Sulawesi"`
+* `"Sumatera"`
 
-Normalisasi contoh:
+Contoh normalisasi:
 
-- “Jawa”, “Pulau Jawa”, “di Jawa” → **"Jawa"**
+* “Jawa”, “Pulau Jawa”, “di Jawa” → `"Jawa"`.
 
-Pulau **tidak** memiliki kode standar seperti provinsi; jika pengguna meminta agregasi pulau, sistem akan melakukan **agregasi manual** berdasarkan daftar provinsi yang berada di pulau tersebut.
+Pulau **tidak** memiliki kode standar seperti provinsi; jika pengguna meminta agregasi pulau, sistem downstream akan melakukan agregasi manual berdasarkan daftar provinsi yang berada di pulau tersebut.
 
 ---
 
 ### 6.2 Daftar Provinsi
 
-Field `regions.include_provinsi` dan `regions.exclude_provinsi` hanya boleh berisi nama resmi berikut:
+Field `regions.include_provinsi` dan `regions.exclude_provinsi` hanya boleh berisi nama resmi berikut (daftar sumber kebenaran):
 
-_(daftar lengkap tidak diubah, karena menjadi sumber kebenaran referensial)_
+* Provinsi Aceh
+* Provinsi Bali
+* Provinsi Bangka Belitung
+* Provinsi Banten
+* Provinsi Bengkulu
+* Provinsi DI Yogyakarta
+* Provinsi DKI Jakarta
+* Provinsi Gorontalo
+* Provinsi Jambi
+* Provinsi Jawa Barat
+* Provinsi Jawa Tengah
+* Provinsi Jawa Timur
+* Provinsi Kalimantan Barat
+* Provinsi Kalimantan Selatan
+* Provinsi Kalimantan Tengah
+* Provinsi Kalimantan Timur
+* Provinsi Kalimantan Utara
+* Provinsi Kepulauan Riau
+* Provinsi Lampung
+* Provinsi Maluku
+* Provinsi Maluku Utara
+* Provinsi Nusa Tenggara Barat
+* Provinsi Nusa Tenggara Timur
+* Provinsi Papua
+* Provinsi Papua Barat
+* Provinsi Papua Barat Daya
+* Provinsi Papua Pegunungan
+* Provinsi Papua Selatan
+* Provinsi Papua Tengah
+* Provinsi Riau
+* Provinsi Sulawesi Barat
+* Provinsi Sulawesi Selatan
+* Provinsi Sulawesi Tengah
+* Provinsi Sulawesi Tenggara
+* Provinsi Sulawesi Utara
+* Provinsi Sumatera Barat
+* Provinsi Sumatera Selatan
+* Provinsi Sumatera Utara
 
-- Provinsi Aceh  
-- Provinsi Bali  
-- Provinsi Bangka Belitung  
-- Provinsi Banten  
-- Provinsi Bengkulu  
-- Provinsi DI Yogyakarta  
-- Provinsi DKI Jakarta  
-- Provinsi Gorontalo  
-- Provinsi Jambi  
-- Provinsi Jawa Barat  
-- Provinsi Jawa Tengah  
-- Provinsi Jawa Timur  
-- Provinsi Kalimantan Barat  
-- Provinsi Kalimantan Selatan  
-- Provinsi Kalimantan Tengah  
-- Provinsi Kalimantan Timur  
-- Provinsi Kalimantan Utara  
-- Provinsi Kepulauan Riau  
-- Provinsi Lampung  
-- Provinsi Maluku  
-- Provinsi Maluku Utara  
-- Provinsi Nusa Tenggara Barat  
-- Provinsi Nusa Tenggara Timur  
-- Provinsi Papua  
-- Provinsi Papua Barat  
-- Provinsi Papua Barat Daya  
-- Provinsi Papua Pegunungan  
-- Provinsi Papua Selatan  
-- Provinsi Papua Tengah  
-- Provinsi Riau  
-- Provinsi Sulawesi Barat  
-- Provinsi Sulawesi Selatan  
-- Provinsi Sulawesi Tengah  
-- Provinsi Sulawesi Tenggara  
-- Provinsi Sulawesi Utara  
-- Provinsi Sumatera Barat  
-- Provinsi Sumatera Selatan  
-- Provinsi Sumatera Utara  
+Normalisasi alias (WAJIB dipetakan ke nama resmi, lalu diisi di `include_provinsi`):
 
-Normalisasi alias (WAJIB dipetakan ke nama resmi):
-
-- DKI, Jakarta → **Provinsi DKI Jakarta**
-- Jogja, Yogya, Yogyakarta, DIY → **Provinsi DI Yogyakarta**
+* “DKI”, “Jakarta” → **`"Provinsi DKI Jakarta"`**
+* “Jogja”, “Yogya”, “Yogyakarta”, “DIY” → **`"Provinsi DI Yogyakarta"`**
 
 ---
 
 ### 6.3 Aturan `namapemda_std` dan `include_namapemda`
 
-`include_namapemda` dipakai untuk menampung **nama pemda pada level provinsi atau kabupaten/kota** yang tidak berasal dari daftar pulau.
+`include_namapemda` dipakai untuk menampung **nama pemda** pada level provinsi atau kabupaten/kota yang bukan pulau.
 
-Perubahan penting (dibanding aturan lama):
+Nama pemda selalu memakai awalan standar:
 
-> **Jika pengguna menyebut provinsi, entitas itu tetap masuk ke `include_provinsi` sebagai identitas administratif, tetapi informasi wilayah tersebut JUGA boleh disalin ke `include_namapemda` ketika pipeline membutuhkan hasil agregasi khusus di level provinsi.**
+* `"Provinsi ..."`
+* `"Kab. ..."`
+* `"Kota ..."`
 
-Artinya:
+Aturan:
 
-- **include_provinsi** = identitas administratif (normatif)
-- **include_namapemda** = target agregasi fiskal (provinsi maupun kab/kota)
+1. Jika pengguna menyebut provinsi (dengan nama resmi atau alias), maka:
 
-Contoh:
+   * Normalisasi ke nama resmi dan masukkan ke `include_provinsi`.
+   * Nama yang sama **boleh juga** disalin ke `include_namapemda` jika pipeline downstream membutuhkan agregasi fiskal di level provinsi.
 
-- Kueri: “Tampilkan APBD Provinsi Jawa Barat”
-  - `include_provinsi` → ["Provinsi Jawa Barat"]
-  - `include_namapemda` → ["Provinsi Jawa Barat"]  
-    (untuk keperluan agregasi provinsi)
+   Contoh:
 
-Untuk kabupaten/kota:
+   * Kueri: “Tampilkan APBD Provinsi Jawa Barat”
 
-- “Kabupaten Bandung”, “Kota Bogor”, “Kab. Sleman”
-  → langsung ke `include_namapemda`.
+     ```jsonc
+     "include_provinsi": ["Provinsi Jawa Barat"],
+     "include_namapemda": ["Provinsi Jawa Barat"]
+     ```
 
-Nama pemda **selalu** mengikuti awalan standar:
+2. Jika pengguna menyebut kabupaten/kota:
 
-- “Provinsi …”
-- “Kab. …”
-- “Kota …”
+   * “Kabupaten Bandung”, “Kab. Bandung”, “Kota Bogor”, “Kabupaten Sleman”, “Kota Yogyakarta”, dst. → normalisasi seperlunya dan masukkan ke `include_namapemda`.
 
----
+3. `include_namapemda` **tidak** boleh diisi dengan nama pulau.
 
-### 6.3.1 Entitas yang TIDAK boleh menjadi `include_namapemda`
+   Contoh salah:
 
-Provinsi yang terdeteksi dari nama resmi atau alias **tetap WAJIB** di `include_provinsi`.
-Namun kini, berbeda dari aturan lama, provinsi boleh **juga** masuk `include_namapemda` jika pemetaan agregasi memerlukannya.
+   ```jsonc
+   "include_namapemda": ["Jawa"]
+   ```
 
-Yang tetap dilarang:
+   Yang benar:
 
-- Memasukkan entitas pulau ke `include_namapemda`.
+   ```jsonc
+   "include_pulau": ["Jawa"]
+   ```
 
-Contoh yang salah:
+### 6.3.1 Ringkasan pemetaan wilayah
 
-- “Jawa” → **tidak boleh** masuk `include_namapemda`
-- harus tetap menjadi `include_pulau`.
+* Jika bisa dipetakan ke salah satu dari daftar pulau → masuk `include_pulau`.
+* Jika bisa dipetakan ke salah satu nama provinsi resmi (termasuk alias) → masuk `include_provinsi`.
+* Nama provinsi **boleh** juga disalin ke `include_namapemda` bila diperlukan untuk agregasi.
+* Hanya jika tidak termasuk dua kategori di atas tetapi jelas nama pemda (kab/kota) → masuk `include_namapemda`.
+* Semua string wilayah yang keluar di JSON harus konsisten dan stabil, supaya SQL planner bisa langsung mem-forward ke filter `f.pulau` / `f.namapemda_std` tanpa modifikasi lagi.
 
 ---
 
@@ -748,23 +784,21 @@ Contoh yang salah:
 Jika kueri mengandung frasa dengan makna perbandingan—“dibandingkan dengan”, “vs”, “bandingkan … dengan …”—maka:
 
 1. `operations` **WAJIB** mengandung `"compare_groups"`.
-2. Struktur `regions` harus memuat kelompok wilayah sesuai interpretasi kueri.
+2. Struktur `regions` harus memuat kelompok wilayah sesuai interpretasi kueri yang **tidak mengubah makna**.
 
----
-
-### 6.4.1 Pola khusus: perbandingan “Pulau X vs daftar provinsi”
+#### 6.4.1 Pola khusus: perbandingan “Pulau X vs daftar provinsi”
 
 Contoh kueri:
 
-- “Rata-rata APBD di Pulau Jawa dibandingkan dengan DKI dan Jogja.”
-- “Bandingkan belanja pegawai di Pulau Jawa dengan DKI Jakarta dan DI Yogyakarta.”
+* “Rata-rata APBD di Pulau Jawa dibandingkan dengan DKI dan Jogja.”
+* “Bandingkan belanja pegawai di Pulau Jawa dengan DKI Jakarta dan DI Yogyakarta.”
 
-Interpretasi:
+Interpretasi konseptual:
 
-- **Kelompok A** = seluruh Pulau Jawa **kecuali** provinsi yang disebut setelah frasa perbandingan.  
-- **Kelompok B** = provinsi yang disebut (di-normalisasi ke nama resmi).
+* Ada satu kelompok berbasis pulau: **Pulau Jawa**.
+* Ada beberapa provinsi penting yang harus muncul eksplisit: **DKI Jakarta**, **DI Yogyakarta**.
 
-Struktur:
+Satu representasi yang konsisten:
 
 ```jsonc
 "regions": {
@@ -776,8 +810,16 @@ Struktur:
   "exclude_provinsi": [],
   "exclude_namapemda": []
 }
+```
 
 Catatan tambahan:
 
-* Pulau selalu membutuhkan **agregasi manual**.
-* Provinsi dapat digunakan baik di `include_provinsi` (identitas) maupun `include_namapemda` (agregasi).
+* Efek “Pulau Jawa vs DKI+DIY” (kelompok A vs kelompok B) diimplementasikan di tahap downstream (SQL planner + visualizer) sebagai:
+
+  * satu kelompok = agregat semua pemda di Pulau Jawa,
+  * kelompok lain = DKI dan DIY sebagai seri terpisah.
+
+* Intent Normalizer cukup:
+
+  * menandai pulau dan provinsi-proinsi yang relevan,
+  * memastikan nama pulau/provinsi/pemda sudah dinormalisasi dan konsisten.
