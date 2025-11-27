@@ -9,10 +9,11 @@
 #     2) RAG akun APBD (ChromaDB + Gemini embedding)
 #     3) Account selector (LLM)
 #     4) SQL planner (LLM)
-#     5) SQL executor + LLM repair (DuckDB)
-#     6) SQL evaluator (LLM)
-#     7) Vega schema planner (LLM)
-#     8) Vega schema executor (validation)
+#     5) SQL executor (DuckDB, TANPA LLM)
+#     6) SQL fix/repair (LLM) — hanya jika eksekusi awal gagal
+#     7) SQL evaluator (LLM) — hanya jika setelah repair masih gagal
+#     8) Vega schema planner (rule-based + LLM narrative)
+#     9) Vega schema executor (validation)
 #
 # Cara pakai (dari root project):
 #   python ./backend/orchestrator.py --query "teks kueri ..."
@@ -73,6 +74,51 @@ def _open_duckdb_connection(duckdb_path: Path) -> duckdb.DuckDBPyConnection:
     """
     print(f"[DEBUG] Open DuckDB at: {duckdb_path}")
     return duckdb.connect(str(duckdb_path))
+
+
+def _execute_sql_initial(
+    con: duckdb.DuckDBPyConnection,
+    queries: List[str],
+) -> Dict[str, Dict[str, Any]]:
+    """
+    Eksekusi SQL awal TANPA LLM.
+
+    Return dict:
+      {
+        "0": {
+          "sql": "...",
+          "error": None | str,
+          "row_count": int,
+          "cols": [..],
+          "rows": [..],
+        },
+        ...
+      }
+    """
+    results: Dict[str, Dict[str, Any]] = {}
+
+    for idx, sql in enumerate(queries):
+        key = str(idx)
+        try:
+            cur = con.execute(sql)
+            rows = cur.fetchall()
+            cols = [d[0] for d in (cur.description or [])]
+            results[key] = {
+                "sql": sql,
+                "error": None,
+                "row_count": len(rows),
+                "cols": cols,
+                "rows": rows,
+            }
+        except Exception as e:
+            results[key] = {
+                "sql": sql,
+                "error": str(e),
+                "row_count": 0,
+                "cols": [],
+                "rows": [],
+            }
+    return results
 
 
 # -----------------------------
@@ -149,10 +195,11 @@ class Orchestrator:
     - Step 2: RAG akun (ChromaDB) → account_candidates
     - Step 3: AccountSelector (LLM) → selected_accounts
     - Step 4: SQLPlanner (LLM) → sql_plan
-    - Step 5: SQLExecutor + LLM repair (DuckDB) → execution_results
-    - Step 6: SQLEvaluator (LLM) → evaluation
-    - Step 7: VegaSchemaPlanner (LLM) → vega_spec
-    - Step 8: VegaSchemaExecutor → validated_vega
+    - Step 5: SQLExecutor (DuckDB, tanpa LLM) → initial_results
+    - Step 6: LLM repair (execute_with_llm_repair) → fixed_results (opsional, hanya jika error)
+    - Step 7: SQLEvaluator (LLM, opsional, hanya jika setelah repair masih gagal)
+    - Step 8: VegaSchemaPlanner → vega_spec (+ narrative/insights)
+    - Step 9: VegaSchemaExecutor → validated_vega
     """
 
     def __init__(
@@ -202,7 +249,7 @@ class Orchestrator:
 
         Parameter:
         - user_query: query dari pengguna dalam bahasa natural
-        - skip_visualization: jika True, skip step Vega (hanya sampai SQL evaluation)
+        - skip_visualization: jika True, skip step Vega (hanya sampai SQL evaluation/exec)
 
         Return:
         - dict dengan struktur ringkas:
@@ -213,10 +260,10 @@ class Orchestrator:
             "selection": {...},
             "sql_plan": {...},
             "sql_execution": {...},
-            "sql_evaluation": {...},
+            "sql_evaluation": {...},   # hanya jika evaluator dipanggil
             "vega_schema": {...},
             "visualization": {...},
-            "pipeline_version": "v2-sql-eval-viz",
+            "pipeline_version": "v3-sql-repair-on-fail",
             "status": "...",
             "user_query": "...",
             "error": "...",   # opsional
@@ -224,14 +271,13 @@ class Orchestrator:
           }
         """
         result: Dict[str, Any] = {
-            "pipeline_version": "v2-sql-eval-viz",
+            "pipeline_version": "v3-sql-repair-on-fail",
             "user_query": user_query,
         }
 
         # ---------- Step 1: Intent Normalization ----------
         print("\n=== Step 1: Intent Normalization ===")
         try:
-            # Gunakan signature baru (positional) seperti di sql_executor_test
             intent = self.intent_normalizer.normalize(user_query)
             result["intent"] = intent
 
@@ -399,12 +445,12 @@ class Orchestrator:
             result["status"] = "failed_sql_planning"
             return result
 
-        # ---------- Step 5: SQL Execution + LLM repair ----------
-        print("=== Step 5: EKSEKUSI KUERI SQL + LLM REPAIR ===")
+        # ---------- Step 5: SQL Execution (NO LLM) + optional LLM repair ----------
+        print("=== Step 5: EKSEKUSI KUERI SQL (NO LLM + OPTIONAL LLM REPAIR) ===")
         sql_queries = sql_plan.get("sql_queries") or []
 
         if not sql_queries:
-            print("Tidak ada sql_queries dari planner; lewati eksekusi DuckDB dan evaluator.")
+            print("Tidak ada sql_queries dari planner; lewati eksekusi DuckDB, evaluator, dan viz.")
             if self.save_debug_files:
                 exec_initial_path = self.temp_dir / "sql_execution_initial.txt"
                 exec_repair_path = self.temp_dir / "sql_execution_llm_repair.txt"
@@ -412,7 +458,7 @@ class Orchestrator:
                 eval_path = self.temp_dir / "sql_evaluation.txt"
 
                 _save_text(exec_initial_path, "// sql_queries kosong; tidak ada eksekusi.\n")
-                _save_text(exec_repair_path, "// sql_queries kosong; tidak ada LLM repair.\n")
+                _save_text(exec_repair_path, "// sql_queries kosong; LLM repair tidak dipanggil.\n")
                 _save_text(exec_fixed_path, "// sql_queries kosong; tidak ada eksekusi perbaikan.\n")
                 _save_text(eval_path, "// sql_queries kosong; evaluator tidak dijalankan.\n")
 
@@ -427,75 +473,105 @@ class Orchestrator:
             return result
 
         try:
+            # Eksekusi awal TANPA LLM
             con = _open_duckdb_connection(self.duckdb_path)
             try:
-                exec_bundle = execute_with_llm_repair(
-                    con=con,
-                    queries=sql_queries,
-                    selection=selection_for_planner,
-                    planner_output=sql_plan,
-                )
+                initial_results = _execute_sql_initial(con, sql_queries)
             finally:
                 con.close()
 
-            initial_results = exec_bundle.get("initial_results") or {}
-            llm_repair = exec_bundle.get("llm_repair")
-            fixed_results = exec_bundle.get("fixed_results") or {}
-
-            print("Ringkasan eksekusi awal:")
+            print("Ringkasan eksekusi awal (tanpa LLM):")
+            initial_has_error = False
             for key, res in initial_results.items():
+                err = res.get("error")
+                if err:
+                    initial_has_error = True
                 print(
-                    f"- Query #{key}: error={res.get('error')!r}, "
+                    f"- Query #{key}: error={repr(err)}, "
                     f"row_count={res.get('row_count')}, "
                     f"cols={len(res.get('cols') or [])}"
                 )
             print()
 
-            if llm_repair is None:
-                print("LLM repair tidak dijalankan (semua kueri tampak OK atau tidak perlu perbaikan).")
-            else:
-                print("LLM repair info:")
-                print(f"- should_retry : {llm_repair.get('should_retry')}")
-                print(f"- fixed_sql    : {len(llm_repair.get('fixed_sql') or [])} kueri")
-                print(f"- notes        : {(llm_repair.get('notes') or '')[:200]}...")
-                print()
-
-            if fixed_results:
-                print("Ringkasan eksekusi kueri perbaikan:")
-                for key, res in fixed_results.items():
-                    print(
-                        f"- Fixed Query #{key}: error={res.get('error')!r}, "
-                        f"row_count={res.get('row_count')}, "
-                        f"cols={len(res.get('cols') or [])}"
-                    )
-                print()
-            else:
-                print("Tidak ada kueri perbaikan yang dieksekusi (atau semua perbaikan gagal dijalankan).")
-                print()
-
             if self.save_debug_files:
                 exec_initial_path = self.temp_dir / "sql_execution_initial.txt"
-                exec_repair_path = self.temp_dir / "sql_execution_llm_repair.txt"
-                exec_fixed_path = self.temp_dir / "sql_execution_fixed.txt"
-
                 _save_text(exec_initial_path, json.dumps(initial_results, ensure_ascii=False, indent=2))
-                _save_text(
-                    exec_repair_path,
-                    json.dumps(llm_repair, ensure_ascii=False, indent=2)
-                    if llm_repair is not None
-                    else "null\n",
-                )
-                _save_text(
-                    exec_fixed_path,
-                    json.dumps(fixed_results, ensure_ascii=False, indent=2)
-                    if fixed_results is not None
-                    else "null\n",
-                )
-
-                print(f"[FILE] Hasil eksekusi awal disimpan ke : {exec_initial_path}")
-                print(f"[FILE] Info LLM repair disimpan ke    : {exec_repair_path}")
-                print(f"[FILE] Hasil eksekusi perbaikan ke    : {exec_fixed_path}")
+                print(f"[FILE] Hasil eksekusi awal (tanpa LLM) disimpan ke : {exec_initial_path}")
                 print()
+
+            llm_repair = None
+            fixed_results: Dict[str, Dict[str, Any]] = {}
+
+            # Panggil LLM REPAIR HANYA jika ada error di eksekusi awal
+            if initial_has_error:
+                print("Beberapa kueri gagal, mencoba LLM repair...")
+                con = _open_duckdb_connection(self.duckdb_path)
+                try:
+                    exec_bundle = execute_with_llm_repair(
+                        con=con,
+                        queries=sql_queries,
+                        selection=selection_for_planner,
+                        planner_output=sql_plan,
+                    )
+                finally:
+                    con.close()
+
+                llm_repair = exec_bundle.get("llm_repair")
+                fixed_results = exec_bundle.get("fixed_results") or {}
+
+                if llm_repair is None:
+                    print("LLM repair dipanggil tetapi tidak mengembalikan informasi perbaikan.")
+                else:
+                    print("LLM repair info:")
+                    print(f"- should_retry : {llm_repair.get('should_retry')}")
+                    print(f"- fixed_sql    : {len(llm_repair.get('fixed_sql') or [])} kueri")
+                    print(f"- notes        : {(llm_repair.get('notes') or '')[:200]}...")
+                    print()
+
+                if fixed_results:
+                    print("Ringkasan eksekusi kueri perbaikan:")
+                    for key, res in fixed_results.items():
+                        print(
+                            f"- Fixed Query #{key}: error={repr(res.get('error'))}, "
+                            f"row_count={res.get('row_count')}, "
+                            f"cols={len(res.get('cols') or [])}"
+                        )
+                    print()
+                else:
+                    print("Tidak ada hasil eksekusi perbaikan (fixed_results kosong).")
+                    print()
+
+                if self.save_debug_files:
+                    exec_repair_path = self.temp_dir / "sql_execution_llm_repair.txt"
+                    exec_fixed_path = self.temp_dir / "sql_execution_fixed.txt"
+
+                    _save_text(
+                        exec_repair_path,
+                        json.dumps(llm_repair, ensure_ascii=False, indent=2)
+                        if llm_repair is not None
+                        else "null\n",
+                    )
+                    _save_text(
+                        exec_fixed_path,
+                        json.dumps(fixed_results, ensure_ascii=False, indent=2)
+                        if fixed_results
+                        else "null\n",
+                    )
+
+                    print(f"[FILE] Info LLM repair disimpan ke    : {exec_repair_path}")
+                    print(f"[FILE] Hasil eksekusi perbaikan ke    : {exec_fixed_path}")
+                    print()
+            else:
+                print("Semua kueri sukses tanpa error; LLM repair tidak dipanggil.")
+                print()
+                if self.save_debug_files:
+                    exec_repair_path = self.temp_dir / "sql_execution_llm_repair.txt"
+                    exec_fixed_path = self.temp_dir / "sql_execution_fixed.txt"
+                    _save_text(exec_repair_path, "// LLM repair tidak dipanggil; semua kueri sukses.\n")
+                    _save_text(exec_fixed_path, "// Tidak ada eksekusi perbaikan; semua kueri sukses.\n")
+                    print(f"[FILE] LLM repair tidak dipanggil, catatan ke : {exec_repair_path}")
+                    print(f"[FILE] SQL execution fixed kosong ke        : {exec_fixed_path}")
+                    print()
 
             result["sql_execution"] = {
                 "initial_results": initial_results,
@@ -508,50 +584,79 @@ class Orchestrator:
             result["status"] = "failed_sql_execution"
             return result
 
-        # ---------- Step 6: SQL Evaluator (LLM) ----------
-        print("=== LANGKAH 6: SQL EVALUATOR (LLM) ===")
+        # ---------- Step 6: SQL Evaluator (LLM — hanya jika setelah repair masih gagal) ----------
+        print("=== LANGKAH 6: SQL EVALUATOR (LLM, ONLY ON FAILED REPAIR) ===")
 
-        results_for_eval = fixed_results if fixed_results else initial_results
-        if not results_for_eval:
-            print("Tidak ada hasil eksekusi (awal maupun perbaikan) untuk dievaluasi.")
+        # Hasil yang dipakai downstream: prioritaskan fixed_results jika ada baris sukses
+        def _has_success(res_dict: Dict[str, Dict[str, Any]]) -> bool:
+            return any(
+                (not r.get("error")) and (r.get("row_count") or 0) > 0
+                for r in res_dict.values()
+            )
 
+        initial_results = result["sql_execution"]["initial_results"]
+        fixed_results = result["sql_execution"]["fixed_results"] or {}
+
+        initial_has_error = any(r.get("error") for r in initial_results.values())
+        fixed_has_error = any(r.get("error") for r in fixed_results.values()) if fixed_results else False
+
+        # Pilih hasil yang dipakai untuk viz (kalau ada success di fixed_results, pakai itu)
+        if fixed_results and _has_success(fixed_results):
+            results_for_viz = fixed_results
+        else:
+            results_for_viz = initial_results
+
+        # Evaluator HANYA dipanggil kalau:
+        # - ada error di eksekusi awal, DAN
+        # - setelah LLM repair (jika dipanggil) masih ada error / tidak ada hasil sukses
+        should_run_evaluator = False
+        if initial_has_error:
+            if not fixed_results:
+                # ada error, tidak ada fixed_results -> repair gagal / tidak jalan
+                should_run_evaluator = True
+            else:
+                # repair dipanggil, cek apakah masih ada error atau tidak ada sukses sama sekali
+                if fixed_has_error or not _has_success(fixed_results):
+                    should_run_evaluator = True
+
+        if not should_run_evaluator:
+            print("Evaluator tidak dipanggil (tidak ada error residual setelah eksekusi/repair).")
             if self.save_debug_files:
                 eval_path = self.temp_dir / "sql_evaluation.txt"
-                _save_text(eval_path, "// tidak ada hasil eksekusi; evaluator dilewati.\n")
+                _save_text(
+                    eval_path,
+                    "// Evaluator tidak dipanggil; semua kueri OK atau sudah berhasil diperbaiki.\n",
+                )
                 print(f"[FILE] Hasil evaluator kosong disimpan ke: {eval_path}")
                 print()
+        else:
+            try:
+                evaluator = SQLEvaluator()
+                evaluation = evaluator.evaluate_query(
+                    selection=selection_for_planner,
+                    planner_output=sql_plan,
+                    results=fixed_results or initial_results,
+                )
+                result["sql_evaluation"] = evaluation
 
-            result["status"] = "no_sql_results_for_evaluation"
-            result["warning"] = "Tidak ada hasil eksekusi SQL untuk dievaluasi."
-            return result
-
-        try:
-            evaluator = SQLEvaluator()
-            evaluation = evaluator.evaluate_query(
-                selection=selection_for_planner,
-                planner_output=sql_plan,
-                results=results_for_eval,
-            )
-            result["sql_evaluation"] = evaluation
-
-            print("Ringkasan evaluator:")
-            ok_flags = evaluation.get("sql_queries_ok") or []
-            comments_ok = evaluation.get("comments_ok") or []
-            for idx, ok in enumerate(ok_flags):
-                comment = comments_ok[idx] if idx < len(comments_ok) else ""
-                print(f"- Query #{idx}: ok={ok}, komentar={comment[:160]}...")
-            print()
-
-            if self.save_debug_files:
-                eval_path = self.temp_dir / "sql_evaluation.txt"
-                _save_text(eval_path, json.dumps(evaluation, ensure_ascii=False, indent=2))
-                print(f"[FILE] Hasil evaluator SQL disimpan ke : {eval_path}")
+                print("Ringkasan evaluator (dipanggil karena eksekusi+repair masih bermasalah):")
+                ok_flags = evaluation.get("sql_queries_ok") or []
+                comments_ok = evaluation.get("comments_ok") or []
+                for idx, ok in enumerate(ok_flags):
+                    comment = comments_ok[idx] if idx < len(comments_ok) else ""
+                    print(f"- Query #{idx}: ok={ok}, komentar={comment[:160]}...")
                 print()
 
-        except Exception as e:
-            result["error"] = f"SQL evaluation failed: {str(e)}"
-            result["status"] = "failed_sql_evaluation"
-            return result
+                if self.save_debug_files:
+                    eval_path = self.temp_dir / "sql_evaluation.txt"
+                    _save_text(eval_path, json.dumps(evaluation, ensure_ascii=False, indent=2))
+                    print(f"[FILE] Hasil evaluator SQL disimpan ke : {eval_path}")
+                    print()
+
+            except Exception as e:
+                result["error"] = f"SQL evaluation failed: {str(e)}"
+                result["status"] = "failed_sql_evaluation"
+                return result
 
         # Skip visualization jika diminta
         if skip_visualization:
@@ -560,7 +665,7 @@ class Orchestrator:
 
         # ---------- Step 7: Vega Schema Planning ----------
         print("=== LANGKAH 7: VEGA SCHEMA PLANNING ===")
-        execution_results_for_viz = results_for_eval
+        execution_results_for_viz = results_for_viz
 
         # Cek apakah ada data untuk divisualisasikan
         has_data = any(
@@ -568,7 +673,7 @@ class Orchestrator:
             for r in execution_results_for_viz.values()
         )
         if not has_data:
-            result["warning"] = "Query berhasil dijalankan tetapi tidak mengembalikan data."
+            result["warning"] = "Query berhasil dieksekusi tetapi tidak mengembalikan baris data."
             result["status"] = "no_data"
             return result
 
@@ -626,7 +731,8 @@ def main():
     parser = argparse.ArgumentParser(
         description=(
             "Orchestrator pipeline APBD lengkap: "
-            "Intent → RAG → Selection → SQL Planner → SQL Exec+Repair → SQL Evaluator → Vega."
+            "Intent → RAG → Selection → SQL Planner → SQL Exec → "
+            "optional LLM Repair → optional SQL Evaluator → Vega."
         )
     )
     parser.add_argument(
@@ -643,7 +749,7 @@ def main():
     parser.add_argument(
         "--skip-viz",
         action="store_true",
-        help="Skip visualization step (hanya sampai SQL evaluation).",
+        help="Skip visualization step (hanya sampai SQL eksekusi/evaluasi).",
     )
     parser.add_argument(
         "--duckdb-path",
@@ -710,8 +816,11 @@ def main():
 
         if "sql_execution" in result:
             exec_res = result["sql_execution"].get("initial_results", {})
-            success_count = sum(1 for r in exec_res.values() if not r.get("error"))
-            print(f"  Query results: {success_count}/{len(exec_res)} queries successful")
+            success_count = sum(
+                1 for r in exec_res.values()
+                if not r.get("error") and (r.get("row_count") or 0) > 0
+            )
+            print(f"  Query results (initial): {success_count}/{len(exec_res)} queries successful")
 
         if not args.skip_viz and "visualization" in result:
             print("  Visualization: ✓ Schema validated")

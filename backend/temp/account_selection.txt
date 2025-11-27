@@ -1,36 +1,46 @@
 {
-  "query_normalized": "Belanja pegawai DKI dari tahun ke tahun",
+  "query_normalized": "Realisasi gaji PNS, pendapatan sawit, dan pajak bangunan di Pulau Jawa (kecuali Provinsi DKI Jakarta dan Provinsi DI Yogyakarta) dibandingkan dengan Provinsi Bali dan Provinsi Aceh",
   "time": {
     "from_year": null,
     "to_year": null,
     "raw": ""
   },
   "regions": {
-    "level": "provinsi",
-    "include_pulau": [],
-    "include_provinsi": [
-      "Provinsi DKI Jakarta"
+    "level": "mixed",
+    "include_pulau": [
+      "Jawa"
     ],
-    "include_namapemda": [],
+    "include_provinsi": [
+      "Provinsi Bali",
+      "Provinsi Aceh"
+    ],
+    "include_namapemda": [
+      "Provinsi Bali",
+      "Provinsi Aceh"
+    ],
     "exclude_pulau": [],
-    "exclude_provinsi": [],
-    "exclude_namapemda": []
+    "exclude_provinsi": [
+      "Provinsi DKI Jakarta",
+      "Provinsi DI Yogyakarta"
+    ],
+    "exclude_namapemda": [
+      "Provinsi DKI Jakarta",
+      "Provinsi DI Yogyakarta"
+    ]
   },
   "constraints": {
-    "jenis": null,
+    "jenis": "Realisasi",
     "region_level": null
   },
   "operations": [
-    "trend"
+    "compare_groups"
   ],
   "top_n": {
     "n": null,
     "dimension": null
   },
   "visualization_hint": {
-    "preferred": [
-      "line"
-    ],
+    "preferred": [],
     "comment": ""
   },
   "selection_strategy": "strict",
@@ -44,8 +54,30 @@
       "jalur": "5 Belanja › 51 Belanja Pegawai",
       "nilai_di_basis_data": "511. Belanja Pegawai",
       "role": "primary",
-      "reason": "Akun ini paling spesifik merepresentasikan 'Belanja Pegawai' sesuai permintaan pengguna, yang dicari dari tahun ke tahun."
+      "reason": "Akun ini paling spesifik untuk 'Gaji PNS' karena berada di level 3 dalam hierarki belanja."
+    },
+    {
+      "base_id": "APBD:2025:4.41.411",
+      "kode_unik": "4.41.411",
+      "kategori": "Pendapatan",
+      "level": "3",
+      "versi": "2025",
+      "jalur": "4 Pendapatan › 41 PAD",
+      "nilai_di_basis_data": "411. Pajak Daerah",
+      "role": "primary",
+      "reason": "Akun ini paling spesifik untuk 'Pajak Bangunan' karena merupakan bagian dari PAD (Pajak Daerah) di level 3."
+    },
+    {
+      "base_id": "APBD:2025:4.43.433",
+      "kode_unik": "4.43.433",
+      "kategori": "Pendapatan",
+      "level": "3",
+      "versi": "2025",
+      "jalur": "4 Pendapatan › 43 Pendapatan Lainnya",
+      "nilai_di_basis_data": "433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+      "role": "primary",
+      "reason": "Dokumentasi akun ini menyebutkan 'pendapatan khusus seperti bonus produksi panas bumi, bagi hasil IUPK', yang merupakan contoh pendanaan spesifik dan paling mendekati 'Pendapatan Sawit' jika diasumsikan sawit adalah komoditas spesifik yang menghasilkan pendapatan daerah."
     }
   ],
-  "notes_for_sql_planner": "Pengguna meminta tren 'dari tahun ke tahun', oleh karena itu SQL planner perlu mengelompokkan hasil berdasarkan tahun."
+  "notes_for_sql_planner": "Region filtering will be handled by the SQL planner. The accounts selected are the most specific ones available for each measure in the intent. The 'Pendapatan Sawit' is mapped to 'Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-undangan' due to the lack of a direct match for 'sawit' and the document's mention of commodity-specific revenues."
 }

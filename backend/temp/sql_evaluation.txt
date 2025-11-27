@@ -3,9 +3,9 @@
     true
   ],
   "comments_ok": [
-    "Kueri berhasil dieksekusi dan sesuai dengan niat pengguna untuk melihat tren belanja pegawai DKI Jakarta dari tahun ke tahun. Data yang dikembalikan adalah baris mentah yang dapat diagregasi oleh visualizer."
+    "Kueri sudah sesuai dengan niat pengguna dan planner. Filter wilayah dan akun sudah tepat."
   ],
-  "notes_for_visualizer": "Kueri ini mengembalikan data mentah untuk 'Belanja Pegawai' di 'Provinsi DKI Jakarta'. Visualizer perlu mengagregasi kolom 'value_idr' berdasarkan kolom 'tahun' untuk menampilkan tren dari tahun ke tahun. Perhatikan bahwa ada beberapa baris dengan 'duplicate_collapsed' bernilai 'True', yang mungkin perlu dipertimbangkan dalam agregasi.",
+  "notes_for_visualizer": "Data yang diambil mencakup realisasi belanja pegawai, pajak daerah, dan pendapatan lain-lain untuk wilayah Pulau Jawa (kecuali DKI Jakarta dan DI Yogyakarta), Provinsi Bali, dan Provinsi Aceh. Visualizer perlu mengagregasi data berdasarkan tahun, akun, dan nama pemda untuk perbandingan.",
   "fixed": {
     "sql_queries": null,
     "comments": null,

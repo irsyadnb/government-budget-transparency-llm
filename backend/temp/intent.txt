@@ -1,6 +1,6 @@
 {
-  "query_original": "Belanja pegawai dki dari tahun ke tahun",
-  "query_normalized": "Belanja pegawai DKI dari tahun ke tahun",
+  "query_original": "realisasi gaji pns,  paendapatan sawit, dan pajak bangunan di daerah jawa (kecuali dki dan jogja) dibandingkan dengan provinsi bali dan aceh",
+  "query_normalized": "Realisasi gaji PNS, pendapatan sawit, dan pajak bangunan di Pulau Jawa (kecuali Provinsi DKI Jakarta dan Provinsi DI Yogyakarta) dibandingkan dengan Provinsi Bali dan Provinsi Aceh",
   "feasible": true,
   "reason_if_rejected": "",
   "time": {
@@ -10,41 +10,64 @@
   },
   "measures": [
     {
-      "name": "Belanja Pegawai",
+      "name": "Gaji PNS",
       "measure_type": "belanja",
       "account_hints": [
-        "belanja pegawai"
+        "gaji pns"
+      ]
+    },
+    {
+      "name": "Pendapatan Sawit",
+      "measure_type": "pendapatan",
+      "account_hints": [
+        "pendapatan sawit"
+      ]
+    },
+    {
+      "name": "Pajak Bangunan",
+      "measure_type": "pendapatan",
+      "account_hints": [
+        "pajak bangunan"
       ]
     }
   ],
   "regions": {
-    "level": "provinsi",
-    "include_pulau": [],
-    "include_provinsi": [
-      "Provinsi DKI Jakarta"
+    "level": "mixed",
+    "include_pulau": [
+      "Jawa"
     ],
-    "include_namapemda": [],
+    "include_provinsi": [
+      "Provinsi Bali",
+      "Provinsi Aceh"
+    ],
+    "include_namapemda": [
+      "Provinsi Bali",
+      "Provinsi Aceh"
+    ],
     "exclude_pulau": [],
-    "exclude_provinsi": [],
-    "exclude_namapemda": []
+    "exclude_provinsi": [
+      "Provinsi DKI Jakarta",
+      "Provinsi DI Yogyakarta"
+    ],
+    "exclude_namapemda": [
+      "Provinsi DKI Jakarta",
+      "Provinsi DI Yogyakarta"
+    ]
   },
   "operations": [
-    "trend"
+    "compare_groups"
   ],
   "top_n": {
     "n": null,
     "dimension": null
   },
   "constraints": {
-    "jenis": null
+    "jenis": "Realisasi"
   },
   "visualization_hint": {
-    "preferred": [
-      "line"
-    ],
+    "preferred": [],
     "comment": ""
   },
   "notes_for_sql_planner": "",
-  "retrieval_embedding_text": "belanja pegawai",
-  "retrieval_hint": "focus: belanja pegawai"
+  "retrieval_embedding_text": "gaji pns; pendapatan sawit; pajak bangunan"
 }
