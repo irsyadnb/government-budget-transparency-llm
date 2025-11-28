@@ -194,6 +194,17 @@ def _build_chart_context(selection: Dict[str, Any], dataset: AnalyticDataset) ->
     n_jenis = len(_distinct_jenis(dataset))
     n_measures = len(_distinct_measures(dataset))
 
+    # Jika cardinality == 0, dimensi tersebut tidak ada di data aktual
+    # Set ke None agar tidak dipakai di encoding
+    if n_years == 0:
+        time_dim = None
+    if n_regions == 0:
+        region_dim = None
+    if n_jenis == 0:
+        jenis_dim = None
+    if n_measures == 0:
+        measure_dim = None
+
     operations = selection.get("operations") or []
 
     return _ChartContext(
@@ -292,20 +303,18 @@ def _plan_chart_core(selection: Dict[str, Any], dataset: AnalyticDataset) -> Cha
 
     # Base: kalau ada compare dan dua dimensi terlibat, pilih salah satu sebagai primary_dim, satu lagi group_dim
     if chart_type in {"line", "grouped_bar", "bar"}:
-        # case: time + region
-        if ctx.time_dim and ctx.region_dim:
+        # Prioritas 1: Jika ada multi_jenis (Anggaran/Realisasi), gunakan jenis sebagai group_dim
+        # Ini lebih penting daripada region karena biasanya user ingin membandingkan anggaran vs realisasi
+        if multi_jenis and primary_dim == ctx.time_dim:
+            group_dim = ctx.jenis_dim  # "jenis"
+        elif multi_jenis and primary_dim == ctx.region_dim:
+            group_dim = ctx.jenis_dim  # "jenis"
+        # Prioritas 2: Jika tidak ada multi_jenis, gunakan region sebagai group_dim (jika ada multiple regions)
+        elif ctx.time_dim and ctx.region_dim and ctx.n_regions > 1:
             if primary_dim == ctx.time_dim:
                 group_dim = ctx.region_dim
             elif primary_dim == ctx.region_dim:
                 group_dim = ctx.time_dim
-
-        # kalau hanya satu dimensi utama tersedia
-        if not group_dim and multi_jenis:
-            # jenis sering dipakai series kalau datanya punya Anggaran+Realisasi
-            if primary_dim == ctx.time_dim:
-                group_dim = "jenis"
-            elif primary_dim == ctx.region_dim:
-                group_dim = "jenis"
 
         # Kalau sudah ada group_dim dan masih ada jenis ganda → jenis bisa jadi facet
         if group_dim and multi_jenis and "jenis" not in {primary_dim, group_dim}:

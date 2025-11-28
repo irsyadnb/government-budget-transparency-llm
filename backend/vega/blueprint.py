@@ -56,6 +56,43 @@ def _build_mark(chart_type: str) -> Any:
     return {"type": "bar"}
 
 
+def _resolve_dim_to_field(
+    abstract_dim: Optional[str],
+    meta: Dict[str, Any],
+) -> Optional[str]:
+    """
+    Map abstract dimension name (year/region/jenis/measure) ke actual field name dari meta.
+    
+    Contoh:
+      abstract_dim="year"   → meta.get("time_dim")   → "tahun"
+      abstract_dim="region" → meta.get("region_dim") → "namapemda_std"
+      abstract_dim="jenis"  → meta.get("jenis_dim")  → "jenis"
+      abstract_dim="measure"→ meta.get("measure_dim")→ "label_short"
+      
+    Jika meta tidak memiliki dimensi tersebut (None), kembalikan None.
+    Ini penting untuk kasus di mana data hanya memiliki satu nilai untuk dimensi tersebut
+    (mis. hanya satu region), sehingga dimensi tersebut tidak ada di data.
+    """
+    if not abstract_dim:
+        return None
+    
+    mapping = {
+        "year": meta.get("time_dim"),
+        "region": meta.get("region_dim"),
+        "jenis": meta.get("jenis_dim"),
+        "measure": meta.get("measure_dim"),
+    }
+    
+    # Jika abstract_dim ada di mapping, kembalikan nilai mapping-nya
+    # (bisa None jika dimensi tidak ada di data)
+    if abstract_dim in mapping:
+        return mapping[abstract_dim]
+    
+    # Fallback: mungkin sudah berupa nama field asli (dari rule-based planner)
+    # Tapi harus cek apakah field ini benar-benar ada di data
+    return abstract_dim
+
+
 def build_blueprint(chart_intent: ChartIntent) -> ChartBlueprint:
     """
     Ubah ChartIntent → chart_blueprint yang nyaris Vega-Lite:
@@ -75,6 +112,12 @@ def build_blueprint(chart_intent: ChartIntent) -> ChartBlueprint:
             "y": "Nilai (dalam Miliar Rupiah)",
             "legend": "Provinsi",
             "facet": "Jenis",
+          },
+          "meta": {
+            "time_dim": "tahun",          # actual field name for year
+            "region_dim": "namapemda_std", # actual field name for region
+            "jenis_dim": "jenis",         # actual field name for jenis
+            "measure_dim": "label_short", # actual field name for measure
           }
         }
 
@@ -91,12 +134,21 @@ def build_blueprint(chart_intent: ChartIntent) -> ChartBlueprint:
         }
     """
     chart_type: str = chart_intent.get("chart_type", "bar")
-    primary_dim: Optional[str] = chart_intent.get("primary_dim")
-    group_dim: Optional[str] = chart_intent.get("group_dim")
-    facet_dim: Optional[str] = chart_intent.get("facet_dim")
     metric_field: str = chart_intent.get("metric_field", "value")
     value_unit: str = chart_intent.get("value_unit", "idr_raw")
     labels: Dict[str, Any] = chart_intent.get("labels") or {}
+    meta: Dict[str, Any] = chart_intent.get("meta") or {}
+    
+    # Resolve abstract dimension names to actual field names
+    primary_dim: Optional[str] = _resolve_dim_to_field(
+        chart_intent.get("primary_dim"), meta
+    )
+    # LLM might return series_dim instead of group_dim
+    group_dim_abstract = chart_intent.get("group_dim") or chart_intent.get("series_dim")
+    group_dim: Optional[str] = _resolve_dim_to_field(group_dim_abstract, meta)
+    facet_dim: Optional[str] = _resolve_dim_to_field(
+        chart_intent.get("facet_dim"), meta
+    )
 
     # ------------------------------------------------------------------
     # Mark

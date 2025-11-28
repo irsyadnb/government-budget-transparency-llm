@@ -482,10 +482,14 @@ class Orchestrator:
 
             print("Ringkasan eksekusi awal (tanpa LLM):")
             initial_has_error = False
+            initial_has_zero_rows = False
             for key, res in initial_results.items():
                 err = res.get("error")
+                row_count = res.get("row_count") or 0
                 if err:
                     initial_has_error = True
+                if row_count == 0 and not err:
+                    initial_has_zero_rows = True
                 print(
                     f"- Query #{key}: error={repr(err)}, "
                     f"row_count={res.get('row_count')}, "
@@ -502,9 +506,13 @@ class Orchestrator:
             llm_repair = None
             fixed_results: Dict[str, Dict[str, Any]] = {}
 
-            # Panggil LLM REPAIR HANYA jika ada error di eksekusi awal
-            if initial_has_error:
-                print("Beberapa kueri gagal, mencoba LLM repair...")
+            # Panggil LLM REPAIR jika ada error ATAU row_count == 0 di eksekusi awal
+            needs_repair = initial_has_error or initial_has_zero_rows
+            if needs_repair:
+                if initial_has_error:
+                    print("Beberapa kueri gagal, mencoba LLM repair...")
+                else:
+                    print("Beberapa kueri mengembalikan 0 baris, mencoba LLM repair...")
                 con = _open_duckdb_connection(self.duckdb_path)
                 try:
                     exec_bundle = execute_with_llm_repair(
@@ -562,13 +570,13 @@ class Orchestrator:
                     print(f"[FILE] Hasil eksekusi perbaikan ke    : {exec_fixed_path}")
                     print()
             else:
-                print("Semua kueri sukses tanpa error; LLM repair tidak dipanggil.")
+                print("Semua kueri sukses dan mengembalikan data; LLM repair tidak dipanggil.")
                 print()
                 if self.save_debug_files:
                     exec_repair_path = self.temp_dir / "sql_execution_llm_repair.txt"
                     exec_fixed_path = self.temp_dir / "sql_execution_fixed.txt"
-                    _save_text(exec_repair_path, "// LLM repair tidak dipanggil; semua kueri sukses.\n")
-                    _save_text(exec_fixed_path, "// Tidak ada eksekusi perbaikan; semua kueri sukses.\n")
+                    _save_text(exec_repair_path, "// LLM repair tidak dipanggil; semua kueri sukses dengan data.\n")
+                    _save_text(exec_fixed_path, "// Tidak ada eksekusi perbaikan; semua kueri sukses dengan data.\n")
                     print(f"[FILE] LLM repair tidak dipanggil, catatan ke : {exec_repair_path}")
                     print(f"[FILE] SQL execution fixed kosong ke        : {exec_fixed_path}")
                     print()

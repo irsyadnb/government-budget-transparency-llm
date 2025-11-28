@@ -370,13 +370,13 @@ TUGAS:
     untuk visualisasi yang dimaksud di selection.query_normalized.
 - Jika SEMUA kueri sudah:
   - bebas error, dan
-  - mengembalikan data yang masuk akal,
+  - mengembalikan data yang masuk akal (row_count > 0),
   maka:
     - set "should_retry" = false,
     - "fixed_sql" = [],
     - "notes" jelaskan bahwa kueri sudah cukup baik.
 
-- Jika ada kueri yang bermasalah:
+- Jika ada kueri yang bermasalah (termasuk row_count == 0):
   - pikirkan bagaimana memperbaiki kueri tersebut dengan:
     - tetap menggunakan skema tabel yang ada,
     - tetap **read-only SELECT** (tanpa INSERT/UPDATE/DELETE/DDL),
@@ -386,6 +386,28 @@ TUGAS:
     - menambahkan join ringan ke dim_account/dim_region bila benar-benar perlu,
     - memecah kueri besar menjadi beberapa kueri mentah yang lebih sederhana.
   - Usulkan 1..N kueri pengganti pada field "fixed_sql".
+
+PENYEBAB UMUM row_count == 0 DAN CARA MEMPERBAIKINYA:
+1. Filter account_key terlalu spesifik / typo:
+   - Cek apakah account_key yang difilter memang ada di data.
+   - Gunakan LIKE '%keyword%' atau ILIKE untuk pencarian lebih fleksibel.
+   - Atau hilangkan filter account_key sama sekali dan andalkan filter lain.
+
+2. Filter wilayah tidak cocok dengan data:
+   - Nama provinsi harus diawali "Provinsi " (mis. "Provinsi Jawa Tengah").
+   - Nama pemda harus sesuai format: "Kab. X" atau "Kota X" atau "Provinsi X".
+   - Gunakan ILIKE untuk case-insensitive matching.
+
+3. Filter tahun di luar range data:
+   - Data APBD umumnya tersedia 2019-2024.
+   - Pastikan filter tahun dalam range yang valid.
+
+4. Filter jenis salah:
+   - Hanya ada dua nilai: 'Anggaran' atau 'Realisasi' (case-sensitive).
+
+5. Kombinasi filter terlalu ketat:
+   - Coba longgarkan satu atau lebih filter.
+   - Prioritaskan filter yang paling penting untuk intent pengguna.
 
 BATASAN:
 - Semua kueri harus kompatibel dengan DuckDB.
