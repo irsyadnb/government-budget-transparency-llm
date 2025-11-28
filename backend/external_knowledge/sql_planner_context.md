@@ -877,3 +877,168 @@ Catatan untuk planner:
   sesuai aturan 8.1 (tidak perlu join `dim_account`).
 
 ```
+
+### 10.7 Golden Query 7 — Tren Pajak Daerah Jawa Barat 2010–2024 (User Task 1)
+
+Selection (ringkas):
+
+* `selected_accounts`
+
+  * `account_level = 3`, `nilai_di_basis_data = "411. Pajak Daerah"`
+* `regions`
+
+  * `level = "provinsi"`
+  * `include_provinsi = ["Provinsi Jawa Barat"]`
+* `time`
+
+  * `from_year = 2010`, `to_year = 2024`
+* `constraints.jenis = null` (user tidak menyebut “Anggaran”/“Realisasi”)
+
+SQL yang diharapkan:
+
+```sql
+SELECT f.*
+FROM fact_apbd AS f
+WHERE f.tahun BETWEEN 2010 AND 2024
+  AND f.namapemda_std = 'Provinsi Jawa Barat'
+  AND f.account_key = '411. Pajak Daerah'
+```
+
+---
+
+### 10.8 Golden Query 8 — Compare Belanja Pegawai antar Provinsi di Pulau Jawa, 2022 (User Task 2)
+
+Selection (ringkas):
+
+* `selected_accounts`
+
+  * `account_level = 3`, `nilai_di_basis_data = "511. Belanja Pegawai"`
+* `regions`
+
+  * `level = "pulau"`
+  * `include_pulau = ["Jawa"]`
+  * `exclude_provinsi = []`, `exclude_namapemda = []`
+* `time`
+
+  * `from_year = 2022`, `to_year = 2022`
+* `constraints.jenis = null`
+
+SQL yang diharapkan:
+
+```sql
+SELECT f.*
+FROM fact_apbd AS f
+WHERE f.tahun = 2022
+  AND f.pulau = 'Jawa'
+  AND f.account_key = '511. Belanja Pegawai'
+```
+
+---
+
+### 10.9 Golden Query 9 — Porsi Belanja Modal terhadap Total Belanja, Jawa Tengah 2021 (User Task 3)
+
+Untuk operasi “share” ini, planner **mengambil semua baris belanja** yang relevan agar lapisan analitik dapat menghitung:
+
+> share = (∑ Belanja Modal) / (∑ seluruh Belanja)
+
+Selection (ringkas):
+
+* `selected_accounts` (dari Intent / AccountSelector)
+
+  * numerator: `account_level = 2`, `nilai_di_basis_data = "52. Belanja Modal"`
+  * denominator (default total belanja): `account_level = 1`, `nilai_di_basis_data = "5. Belanja"`
+* `regions`
+
+  * `level = "provinsi"`
+  * `include_provinsi = ["Provinsi Jawa Tengah"]`
+* `time`
+
+  * `from_year = 2021`, `to_year = 2021`
+* `constraints.jenis = null`
+
+SQL yang diharapkan (mengambil semua baris Belanja yang diperlukan, bukan langsung menghitung rasio):
+
+```sql
+SELECT f.*
+FROM fact_apbd AS f
+JOIN dim_account AS a
+  ON f.account_key = a.account_key
+WHERE (
+        a.level1 IN ('5. Belanja')           -- seluruh belanja (denominator)
+     OR a.level2a IN ('52. Belanja Modal')   -- belanja modal (numerator)
+      )
+  AND f.namapemda_std = 'Provinsi Jawa Tengah'
+  AND f.tahun = 2021
+```
+
+Lapisan analitik berikutnya:
+
+* menyaring subset `Belanja Modal` (level2a = 52) sebagai numerator,
+* seluruh baris dengan `level1 = '5. Belanja'` sebagai denominator,
+* menghitung share tanpa mengubah SQL planner.
+
+---
+
+### 10.10 Golden Query 10 — Compare PAD vs Pajak Daerah Secara Nasional 2015–2020 (User Task 4)
+
+Selection (ringkas):
+
+* `selected_accounts`
+
+  * PAD: `account_level = 2`, `nilai_di_basis_data = "41. Pendapatan Asli Daerah"`
+  * Pajak Daerah: `account_level = 3`, `nilai_di_basis_data = "411. Pajak Daerah"`
+* `regions`
+
+  * tidak ada filter wilayah eksplisit (“secara nasional” → seluruh baris Indonesia, di-agregasi di tahap berikutnya)
+* `time`
+
+  * `from_year = 2015`, `to_year = 2020`
+* `constraints.jenis = null`
+
+Pola yang diharapkan: planner mengambil semua baris yang relevan untuk **dua kelompok akun** ini, lalu tren + perbandingan antar akun dihitung di lapisan analitik.
+
+SQL yang diharapkan (satu query yang meng-cover keduanya):
+
+```sql
+SELECT f.*
+FROM fact_apbd AS f
+JOIN dim_account AS a
+  ON f.account_key = a.account_key
+WHERE (
+        a.level2a IN ('41. Pendapatan Asli Daerah')   -- PAD (level 2)
+     OR f.account_key IN ('411. Pajak Daerah')        -- Pajak Daerah (level 3)
+      )
+  AND f.tahun BETWEEN 2015 AND 2020
+```
+
+Jika diinginkan, planner juga boleh memecah menjadi **dua query terpisah** (satu untuk PAD, satu untuk Pajak Daerah) selama kedua query mematuhi aturan yang sama soal tahun & ketiadaan filter wilayah.
+
+---
+
+### 10.11 Golden Query 11 — Growth Pajak Daerah Bali 2005–2024 (User Task 5)
+
+Selection (ringkas):
+
+* `selected_accounts`
+
+  * `account_level = 3`, `nilai_di_basis_data = "411. Pajak Daerah"`
+* `regions`
+
+  * `level = "provinsi"`
+  * `include_provinsi = ["Provinsi Bali"]`
+* `time`
+
+  * `from_year = 2005`, `to_year = 2024`
+* `constraints.jenis = null`
+
+SQL yang diharapkan:
+
+```sql
+SELECT f.*
+FROM fact_apbd AS f
+WHERE f.account_key = '411. Pajak Daerah'
+  AND f.namapemda_std = 'Provinsi Bali'
+  AND f.tahun BETWEEN 2005 AND 2024
+```
+
+Pertumbuhan (growth / growth_pct) dihitung di lapisan analitik berdasarkan deret waktu `value_idr` per tahun yang dihasilkan dari query ini, bukan di level SQL planner.
