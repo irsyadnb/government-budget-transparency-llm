@@ -55,8 +55,7 @@
     ]
   },
   "operations": [
-    "compare_groups",
-    "share"
+    "compare_groups"
   ],
   "top_n": {
     "n": null,
@@ -67,11 +66,10 @@
   },
   "visualization_hint": {
     "preferred": [
-      "bar",
       "grouped_bar"
     ],
-    "comment": "User specified comparison and multiple measures implies grouped bar or standard bar chart is appropriate."
+    "comment": ""
   },
-  "notes_for_sql_planner": "The query asks for a comparison between specific measures ('gaji PNS', 'pendapatan sawit', 'pajak bangunan') across different regions. The regions are defined as 'Pulau Jawa' excluding 'DKI Jakarta' and 'DI Yogyakarta', compared against 'Provinsi Bali' and 'Provinsi Aceh'. The 'share' operation might imply a share of these measures within their respective categories (e.g., share of 'gaji PNS' within total 'belanja' in Jawa excluding DKI/DIY). The 'compare_groups' operation is explicit.",
-  "retrieval_embedding_text": "gaji PNS; pendapatan sawit; pajak bangunan"
+  "notes_for_sql_planner": "Kueri ini meminta perbandingan antara beberapa kelompok wilayah. Kelompok pertama adalah 'Jawa' (kecuali DKI dan Jogja) untuk beberapa akun, dan kelompok kedua adalah 'Bali' dan 'Aceh' untuk akun yang sama. Ini dapat direpresentasikan sebagai beberapa seri perbandingan: 1. Gaji PNS di Jawa vs Bali vs Aceh, 2. Pendapatan Sawit di Jawa vs Bali vs Aceh, 3. Pajak Bangunan di Jawa vs Bali vs Aceh. Atau, dapat diproses sebagai 'Jawa' (agregat) dibandingkan dengan 'Bali' dan 'Aceh' (secara terpisah). Konteks 'kecuali dki dan jogja' dari Jawa perlu ditangani secara spesifik.",
+  "retrieval_embedding_text": "gaji pns; pendapatan sawit; pajak bangunan"
 }

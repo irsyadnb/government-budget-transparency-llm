@@ -79,27 +79,87 @@ VegaSpec = Dict[str, Any]
 
 def _dump_vega_debug(name: str, payload: Any) -> None:
     """
-    Menyimpan payload ke file JSON di ./temp/vega/<name>.json relatif ke root project.
+    Menyimpan payload ke file JSON debug.
+
+    - Menulis ke 2 lokasi:
+      1) <project_root>/temp/vega/<name>.json   (berbasis lokasi file ini)
+      2) <cwd>/temp/vega/<name>.json            (berbasis working dir saat proses jalan)
 
     - Tidak melempar error kalau gagal; error hanya di-print ke stdout.
-    - Tujuan murni untuk debugging dan inspeksi pipeline Vega.
     """
+
+    def _json_default(obj: Any):
+        from pathlib import Path as _Path
+
+        # Koleksi → list
+        if isinstance(obj, (set, tuple)):
+            return list(obj)
+
+        # Path → string
+        if isinstance(obj, _Path):
+            return str(obj)
+
+        # Optional: pandas / numpy kalau kebetulan ada
+        try:
+            import pandas as pd  # type: ignore
+
+            if isinstance(obj, pd.DataFrame):
+                return {
+                    "__type__": "DataFrame",
+                    "data": obj.to_dict(orient="records"),
+                }
+            if isinstance(obj, pd.Series):
+                return {
+                    "__type__": "Series",
+                    "data": obj.to_dict(),
+                }
+        except Exception:
+            pass
+
+        try:
+            import numpy as np  # type: ignore
+
+            if isinstance(obj, (np.integer,)):
+                return int(obj)
+            if isinstance(obj, (np.floating,)):
+                return float(obj)
+            if isinstance(obj, (np.ndarray,)):
+                return obj.tolist()
+        except Exception:
+            pass
+
+        # Fallback: tetap bisa di-JSON-kan via repr
+        return repr(obj)
+
+    def _write_one(base_dir: Path) -> None:
+        try:
+            debug_dir = base_dir / "backend" / "temp" / "vega"
+            debug_dir.mkdir(parents=True, exist_ok=True)
+            path = debug_dir / f"{name}.json"
+            with path.open("w", encoding="utf-8") as f:
+                json.dump(
+                    payload,
+                    f,
+                    ensure_ascii=False,
+                    indent=2,
+                    default=_json_default,
+                )
+            print(f"[VEGA DEBUG] Dumped '{name}' to {path}")
+        except Exception as e:
+            print(f"[WARN] Gagal dump debug Vega '{name}' ke {base_dir}: {e}")
+
     try:
         this_file = Path(__file__).resolve()
-        # Asumsi struktur:
-        #   <root>/
-        #     backend/vega_schema_planner.py   (file ini)
-        #     temp/vega/                      (folder debug)
-        project_root = this_file.parent.parent
-        debug_dir = project_root / "temp" / "vega"
-        debug_dir.mkdir(parents=True, exist_ok=True)
+        project_root = this_file.parent  # .../backend/.. = root
 
-        path = debug_dir / f"{name}.json"
-        with path.open("w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
+        # 1) Relatif ke root project
+        _write_one(project_root)
+
+        # 2) Relatif ke current working directory
+        _write_one(Path.cwd())
+
     except Exception as e:
-        # Jangan sampai debug ngejatuhin pipeline utama
-        print(f"[WARN] Gagal dump debug Vega '{name}': {e}")
+        print(f"[WARN] Gagal inisialisasi dump debug Vega '{name}': {e}")
 
 
 # Import modul-modul baru di ./backend/vega/*

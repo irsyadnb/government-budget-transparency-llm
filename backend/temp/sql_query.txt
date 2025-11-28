@@ -3,8 +3,8 @@
     "SELECT f.* FROM fact_apbd AS f WHERE f.jenis = 'Realisasi' AND ( (f.pulau = 'Jawa' AND f.namapemda_std NOT IN ('Provinsi DKI Jakarta', 'Provinsi DI Yogyakarta')) OR f.namapemda_std IN ('Provinsi Bali', 'Provinsi Aceh') ) AND f.account_key IN ('511. Belanja Pegawai', '411. Pajak Daerah', '433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan')"
   ],
   "comments": [
-    "Query 0: mengambil baris realisasi belanja pegawai, pajak daerah, dan pendapatan lain-lain di daerah Jawa (kecuali DKI & DIY) serta Provinsi Bali dan Aceh."
+    "Query 0: mengambil baris realisasi belanja pegawai, pajak daerah, dan pendapatan lain-lain di Jawa (kecuali DKI & DIY) serta Provinsi Bali & Aceh."
   ],
-  "notes_for_visualizer": "Dataset ini berisi baris mentah untuk Belanja Pegawai (511), Pajak Daerah (411), dan Pendapatan Lain-lain (433) di wilayah yang ditentukan. Visualizer dapat mengagregasi 'value_idr' berdasarkan 'tahun', 'pulau', 'provinsi', atau 'namapemda_std' untuk perbandingan. Perlu diperhatikan bahwa '411. Pajak Daerah' dan '433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan' dipilih sebagai representasi 'pendapatan sawit' dan 'pajak bangunan', yang mungkin memerlukan penyesuaian atau klarifikasi lebih lanjut di sisi visualisasi.",
-  "notes_for_evaluator": "Periksa bahwa filter 'jenis' adalah 'Realisasi'. Verifikasi filter wilayah: mencakup 'Jawa' (kecuali DKI & DIY) DAN Provinsi Bali/Aceh. Pastikan 'account_key' hanya berisi '511. Belanja Pegawai', '411. Pajak Daerah', dan '433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan'."
+  "notes_for_visualizer": "Dataset ini berisi baris mentah untuk perbandingan antara wilayah Jawa (dengan pengecualian DKI & DIY) dan wilayah Provinsi Bali & Aceh. Visualizer dapat mengagregasi data ini berdasarkan 'pulau' dan 'namapemda_std' untuk membuat perbandingan.",
+  "notes_for_evaluator": "Periksa bahwa filter 'jenis' adalah 'Realisasi', filter wilayah mencakup Jawa (kecuali DKI & DIY) dan Provinsi Bali & Aceh, serta filter account_key mencakup '511. Belanja Pegawai', '411. Pajak Daerah', dan '433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan'."
 }

@@ -33,8 +33,7 @@
     "region_level": null
   },
   "operations": [
-    "compare_groups",
-    "share"
+    "compare_groups"
   ],
   "top_n": {
     "n": null,
@@ -42,10 +41,9 @@
   },
   "visualization_hint": {
     "preferred": [
-      "bar",
       "grouped_bar"
     ],
-    "comment": "User specified comparison and multiple measures implies grouped bar or standard bar chart is appropriate."
+    "comment": ""
   },
   "selection_strategy": "strict",
   "selected_accounts": [
@@ -58,7 +56,7 @@
       "jalur": "5 Belanja › 51 Belanja Pegawai",
       "nilai_di_basis_data": "511. Belanja Pegawai",
       "role": "primary",
-      "reason": "Akun ini secara spesifik mencakup 'Belanja Gaji PNS' yang diminta dalam intent."
+      "reason": "Akun ini merepresentasikan 'Gaji PNS' yang merupakan salah satu dari tiga item yang diminta pengguna."
     },
     {
       "base_id": "APBD:2025:4.41.411",
@@ -69,7 +67,7 @@
       "jalur": "4 Pendapatan › 41 PAD",
       "nilai_di_basis_data": "411. Pajak Daerah",
       "role": "primary",
-      "reason": "Akun ini mencakup 'Pajak Daerah' yang salah satunya adalah 'Pajak Bangunan' seperti yang diminta."
+      "reason": "Akun ini cocok untuk 'Pajak Bangunan'. Meskipun tidak secara eksplisit menyebut 'Bangunan', 'Pajak Daerah' adalah kategori yang paling relevan untuk berbagai jenis pajak daerah termasuk pajak bangunan."
     },
     {
       "base_id": "APBD:2025:4.43.433",
@@ -80,8 +78,8 @@
       "jalur": "4 Pendapatan › 43 Pendapatan Lainnya",
       "nilai_di_basis_data": "433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
       "role": "primary",
-      "reason": "Akun ini dapat mencakup 'Pendapatan Sawit' sebagai bagian dari pendapatan lain-lain yang sesuai ketentuan, berdasarkan deskripsi dokumen yang menyebutkan potensi daerah/komoditas spesifik."
+      "reason": "Dokumentasi akun ini menyebutkan 'pendapatan khusus seperti ... bagi hasil IUPK (porsi ke daerah), bonus produksi panas bumi, dan penerimaan khusus seperti lumpsum PKP2B Generasi 1 dan dividen hasil divestasi saham IUP/IUPK sesuai ketentuan. Beberapa butir bersifat daerah/komoditas-spesifik (mis. Bali, Aceh, panas bumi)'. Ini adalah akun yang paling mendekati untuk 'Pendapatan Sawit' karena sawit merupakan komoditas spesifik daerah yang penerimaannya dapat dikategorikan sebagai pendapatan lain-lain sesuai ketentuan."
     }
   ],
-  "notes_for_sql_planner": "Tidak ada akun spesifik yang terdeteksi untuk 'Pendapatan Sawit'. Akun '433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan' dipilih sebagai potensi penampung pendapatan sawit, namun disarankan untuk diverifikasi lebih lanjut."
+  "notes_for_sql_planner": "Kueri ini meminta perbandingan antara wilayah 'Jawa (kecuali DKI dan Jogja)' dengan 'Bali dan Aceh' untuk tiga jenis akun: Gaji PNS, Pendapatan Sawit, dan Pajak Bangunan. Kueri ini dapat dipecah menjadi beberapa perbandingan terpisah, misalnya: (1) Gaji PNS di Jawa vs Bali vs Aceh; (2) Pendapatan Sawit di Jawa vs Bali vs Aceh; (3) Pajak Bangunan di Jawa vs Bali vs Aceh. Perlu dipastikan bahwa dalam perhitungan untuk 'Jawa', wilayah DKI Jakarta dan DI Yogyakarta tidak termasuk."
 }
