@@ -442,7 +442,7 @@ Model **selalu** harus mengembalikan **satu** objek JSON (bukan array) dengan st
   ],
 
   "regions": {
-    "level": "pulau",                    // "pulau" | "provinsi" | "kabkota" | "mixed" | "unknown"
+    "level": "pulau",                    // "nasional" | "pulau" | "provinsi" | "kabkota" | "mixed" | "unknown"
 
     "include_pulau": [                   // nama pulau yang dikenali, dari daftar referensi
       "Jawa",
@@ -489,6 +489,94 @@ Model **selalu** harus mengembalikan **satu** objek JSON (bukan array) dengan st
   "retrieval_embedding_text": "belanja pegawai; belanja modal; PAD"  // frasa akun, dipisah titik koma
 }
 ```
+
+### 5.0.1 Aturan penting untuk field `regions.level`
+
+Field `regions.level` menentukan **unit analisis utama** yang diminta pengguna. Aturan penentuan:
+
+#### Kapan `level = "nasional"`
+
+Gunakan `level = "nasional"` jika:
+
+* Kueri menyebut frasa **"secara nasional"**, **"nasional"**, **"seluruh Indonesia"**, **"Indonesia"**, atau **"semua daerah"**.
+* Kueri tidak menyebut wilayah spesifik (pulau/provinsi/kabkota) sama sekali dan konteksnya jelas agregasi seluruh negara.
+
+Contoh kueri → `level = "nasional"`:
+* "Bandingkan PAD dan pajak daerah **secara nasional** dari 2015 sampai 2020."
+* "Tren belanja pegawai **nasional** 2010-2024."
+* "Total pendapatan **seluruh Indonesia** tahun 2023."
+
+```jsonc
+// Contoh output untuk "Bandingkan PAD dan pajak daerah secara nasional dari 2015 sampai 2020."
+"regions": {
+  "level": "nasional",
+  "include_pulau": [],
+  "include_provinsi": [],
+  "include_namapemda": [],
+  "exclude_pulau": [],
+  "exclude_provinsi": [],
+  "exclude_namapemda": []
+}
+```
+
+#### Kapan `level = "provinsi"` (meskipun pulau disebutkan)
+
+Gunakan `level = "provinsi"` jika:
+
+* Kueri secara eksplisit menyebut **"provinsi-provinsi"**, **"antar provinsi"**, **"per provinsi"**, atau **"masing-masing provinsi"**.
+* Pulau yang disebutkan berfungsi sebagai **filter/scope**, bukan sebagai unit analisis.
+
+Contoh kueri → `level = "provinsi"`:
+* "Bandingkan belanja pegawai **provinsi-provinsi** di Pulau Jawa tahun 2022."
+* "PAD **per provinsi** di Sumatera tahun 2020."
+* "Tren belanja modal **antar provinsi** di Kalimantan 2015-2024."
+
+```jsonc
+// Contoh output untuk "Bandingkan belanja pegawai provinsi-provinsi di Pulau Jawa tahun 2022."
+"regions": {
+  "level": "provinsi",           // BUKAN "pulau"! Karena user ingin membandingkan provinsi-provinsi
+  "include_pulau": ["Jawa"],     // Pulau Jawa sebagai filter/scope
+  "include_provinsi": [],        // Kosong karena semua provinsi di Jawa akan diambil
+  "include_namapemda": [],
+  "exclude_pulau": [],
+  "exclude_provinsi": [],
+  "exclude_namapemda": []
+}
+```
+
+#### Kapan `level = "pulau"`
+
+Gunakan `level = "pulau"` **hanya** jika:
+
+* Kueri ingin membandingkan atau mengagregasi **antar pulau** (bukan antar provinsi dalam satu pulau).
+* Tidak ada indikasi bahwa unit analisis adalah provinsi.
+
+Contoh kueri → `level = "pulau"`:
+* "Bandingkan total belanja **Pulau Jawa vs Pulau Sumatera** tahun 2022."
+* "Tren PAD **per pulau** di Indonesia 2015-2024."
+
+```jsonc
+// Contoh output untuk "Bandingkan total belanja Pulau Jawa vs Pulau Sumatera tahun 2022."
+"regions": {
+  "level": "pulau",
+  "include_pulau": ["Jawa", "Sumatera"],
+  "include_provinsi": [],
+  "include_namapemda": [],
+  "exclude_pulau": [],
+  "exclude_provinsi": [],
+  "exclude_namapemda": []
+}
+```
+
+#### Ringkasan prioritas penentuan `level`
+
+1. Jika ada frasa "secara nasional" / "nasional" / "seluruh Indonesia" → `level = "nasional"`
+2. Jika ada frasa "provinsi-provinsi" / "antar provinsi" / "per provinsi" → `level = "provinsi"`
+3. Jika ada frasa "kabupaten-kabupaten" / "antar kabupaten" / "per kabkota" → `level = "kabkota"`
+4. Jika membandingkan pulau vs pulau → `level = "pulau"`
+5. Jika tidak ada indikasi jelas dan hanya menyebut satu provinsi → `level = "provinsi"`
+6. Jika tidak ada indikasi jelas dan hanya menyebut pulau → `level = "pulau"`
+7. Default jika benar-benar tidak bisa disimpulkan → `level = "unknown"`
 
 Aturan umum:
 
