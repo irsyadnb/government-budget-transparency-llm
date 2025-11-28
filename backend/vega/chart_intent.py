@@ -51,12 +51,11 @@ def _dim_values(dataset: AnalyticDataset, dim: str) -> List[Any]:
             vals.add(r[dim])
     return list(vals)
 
-
-def _dim_cardinality(dataset: AnalyticDataset, dim: Optional[str]) -> int:
-    if not dim:
+def _dim_cardinality(dataset, dim_name: str) -> int:
+    if not dim_name:
         return 0
-    return len(_dim_values(dataset, dim))
-
+    vals = {r.get(dim_name) for r in dataset.get("rows", [])}
+    return len([v for v in vals if v is not None])
 
 def _distinct_jenis(dataset: AnalyticDataset) -> List[Any]:
     if dataset.get("jenis_dim") != "jenis":
@@ -226,14 +225,16 @@ def _plan_chart_core(selection: Dict[str, Any], dataset: AnalyticDataset) -> Cha
     ctx = _build_chart_context(selection, dataset)
     ops_set = set(ctx.operations)
 
-    # 1) Tentukan metric_field dan value_unit
+    # ------------------------------------------------------------------
+    # 1) Status dimensi & metric
+    # ------------------------------------------------------------------
     metric_field = ctx.value_field
     value_unit = ctx.value_unit
 
-    # 2) Tentukan primary_dim (sumbu-x), group_dim (warna), facet_dim
-    primary_dim: Optional[str] = None
-    group_dim: Optional[str] = None
-    facet_dim: Optional[str] = None
+    has_time = bool(ctx.time_dim and ctx.n_years > 1)
+    has_region = bool(ctx.region_dim and ctx.n_regions > 1)
+    has_jenis = bool(ctx.jenis_dim and ctx.n_jenis > 1)
+    has_measure = bool(ctx.measure_dim and ctx.n_measures > 1)
 
     has_trend = "trend" in ops_set
     has_compare = ("compare_groups" in ops_set) or ("compare_regions" in ops_set)
@@ -242,112 +243,133 @@ def _plan_chart_core(selection: Dict[str, Any], dataset: AnalyticDataset) -> Cha
     has_top_n = "top_n" in ops_set
     has_growth = "growth" in ops_set or "growth_pct" in ops_set
 
-    # Heuristik: baseline primary_dim
-    if has_trend and ctx.time_dim:
+    # ------------------------------------------------------------------
+    # 2) Tentukan primary_dim (sumbu-x) berbasis dimensi, bukan hanya ops
+    # ------------------------------------------------------------------
+    primary_dim: Optional[str] = None
+    group_dim: Optional[str] = None
+    facet_dim: Optional[str] = None
+
+    # Prioritas dimensi:
+    #   1) waktu kalau ada → biasanya jadi tren
+    #   2) region/region_group kalau tidak ada waktu
+    #   3) measure kalau keduanya tidak ada
+    if has_time:
         primary_dim = ctx.time_dim
-    elif has_compare and ctx.region_dim:
+    elif has_region:
         primary_dim = ctx.region_dim
-    elif ctx.time_dim:
-        primary_dim = ctx.time_dim
-    elif ctx.region_dim:
-        primary_dim = ctx.region_dim
-    elif ctx.measure_dim and ctx.n_measures > 1:
+    elif has_measure:
         primary_dim = ctx.measure_dim
+    else:
+        # fallback: pakai dimensi apa pun yang tersedia di context
+        primary_dim = ctx.region_dim or ctx.measure_dim or ctx.time_dim
 
-    # 3) Tentukan chart_type dasar
-    chart_type: str
-
+    # ------------------------------------------------------------------
+    # 3) Tentukan chart_type (masih heuristik tapi lebih stabil)
+    # ------------------------------------------------------------------
     if has_distribution and not primary_dim:
-        # Distribusi murni satu variabel
         chart_type = "histogram"
-        primary_dim = None  # histogram tidak butuh dimensi kategorikal
-    elif has_trend and ctx.time_dim and metric_field:
-        # Tren waktu
-        chart_type = "line"
-        primary_dim = ctx.time_dim
-    elif has_share and ctx.region_dim and metric_field:
-        # Komposisi / share per region
+        primary_dim = None  # histogram murni hanya pakai metric
+    elif has_share:
+        # share → stacked_bar by default
         chart_type = "stacked_bar"
+    elif has_trend or has_time:
+        # Kalau banyak tahun → line, kalau sedikit tahun bisa grouped_bar
+        if ctx.n_years >= 5:
+            chart_type = "line"
+        else:
+            chart_type = "grouped_bar"
+    elif has_top_n and has_region:
+        chart_type = "bar"
         primary_dim = ctx.region_dim
-    elif has_compare and ctx.time_dim and ctx.region_dim and metric_field:
-        # Perbandingan antar region sepanjang waktu
-        # Pilih line multi-series atau grouped_bar tergantung ratio tahun vs region
+    elif has_compare and has_region and has_time:
+        # compare region sepanjang waktu
         if ctx.n_years >= 4 or ctx.n_regions <= 6:
             chart_type = "line"
             primary_dim = ctx.time_dim
         else:
             chart_type = "grouped_bar"
             primary_dim = ctx.time_dim
-    elif has_compare and ctx.region_dim and metric_field:
-        # Perbandingan antar region tanpa waktu
-        chart_type = "bar"
-        primary_dim = ctx.region_dim
-    elif has_top_n and ctx.region_dim and metric_field:
-        chart_type = "bar"
-        primary_dim = ctx.region_dim
-    elif ctx.time_dim and metric_field:
-        chart_type = "line"
-        primary_dim = ctx.time_dim
-    elif ctx.region_dim and metric_field:
+    elif has_region and metric_field:
         chart_type = "bar"
         primary_dim = ctx.region_dim
     elif metric_field and not primary_dim:
-        # Tidak ada dimensi jelas → histogram nilai
         chart_type = "histogram"
         primary_dim = None
     else:
         chart_type = "bar"
 
-    # 4) Tentukan group_dim & facet_dim (multi-series + panel), terutama untuk jenis + region
-    multi_jenis = ctx.jenis_dim == "jenis" and ctx.n_jenis > 1
+    # ------------------------------------------------------------------
+    # 4) Pastikan kelompok wilayah, jenis, dan akun TIDAK tergabung
+    #    → beri channel visual sendiri (color / facet)
+    # ------------------------------------------------------------------
 
-    # Base: kalau ada compare dan dua dimensi terlibat, pilih salah satu sebagai primary_dim, satu lagi group_dim
-    if chart_type in {"line", "grouped_bar", "bar"}:
-        # Prioritas 1: Jika ada multi_jenis (Anggaran/Realisasi), gunakan jenis sebagai group_dim
-        # Ini lebih penting daripada region karena biasanya user ingin membandingkan anggaran vs realisasi
-        if multi_jenis and primary_dim == ctx.time_dim:
-            group_dim = ctx.jenis_dim  # "jenis"
-        elif multi_jenis and primary_dim == ctx.region_dim:
-            group_dim = ctx.jenis_dim  # "jenis"
-        # Prioritas 2: Jika tidak ada multi_jenis, gunakan region sebagai group_dim (jika ada multiple regions)
-        elif ctx.time_dim and ctx.region_dim and ctx.n_regions > 1:
+    # multi_jenis artinya ada Anggaran & Realisasi (atau lebih) → harus beda
+    multi_jenis = bool(ctx.jenis_dim == "jenis" and has_jenis)
+
+    if chart_type in {"line", "grouped_bar", "bar", "stacked_bar"}:
+        # 4a. Region / region_group
+        #    Kalau ada banyak region_group/region → usahakan selalu jadi series (warna)
+        if has_region:
             if primary_dim == ctx.time_dim:
+                # waktu di X, region di color
                 group_dim = ctx.region_dim
             elif primary_dim == ctx.region_dim:
-                group_dim = ctx.time_dim
-
-        # Kalau sudah ada group_dim dan masih ada jenis ganda → jenis bisa jadi facet
-        if group_dim and multi_jenis and "jenis" not in {primary_dim, group_dim}:
-            facet_dim = "jenis"
-
-    if chart_type == "stacked_bar":
-        # Untuk share: stacked by group_dim, kalau belum ada, gunakan jenis atau measure
-        if not group_dim:
-            if multi_jenis:
-                group_dim = "jenis"
-            elif ctx.measure_dim and ctx.n_measures > 1:
-                group_dim = "measure"
-            elif ctx.region_dim and primary_dim != ctx.region_dim:
+                # region di X, kalau ada waktu bisa dipindah ke facet nanti
+                group_dim = None  # biarkan dulu, jenis/measure akan isi color
+            else:
+                # fallback: kalau primary bukan region/time, jadikan region group_dim
                 group_dim = ctx.region_dim
 
+        # 4b. Jenis (Anggaran/Realisasi) harus beda channel kalau >1
+        if multi_jenis:
+            if group_dim is None:
+                # belum ada group_dim → jadikan warna
+                group_dim = ctx.jenis_dim
+            else:
+                # sudah ada group_dim (misal region) → facet
+                if facet_dim is None:
+                    facet_dim = ctx.jenis_dim
+
+        # 4c. Measure (akun) juga jangan disatukan kalau >1
+        if has_measure:
+            # Kalau value_unit = "percent" dan kita lagi lihat share,
+            # biasanya measure sudah dikodekan di dim lain (mis. share antar region),
+            # jadi lebih hati-hati. Tapi default: treat measure as series/facet.
+            if group_dim is None:
+                group_dim = ctx.measure_dim
+            elif facet_dim is None and ctx.measure_dim not in {primary_dim, group_dim}:
+                facet_dim = ctx.measure_dim
+
+        # 4d. Untuk stacked_bar (share), pastikan group_dim benar
+        if chart_type == "stacked_bar":
+            if group_dim is None:
+                # Prioritas stack:
+                #   1) measure kalau >1
+                #   2) jenis kalau >1
+                #   3) region kalau >1
+                if has_measure:
+                    group_dim = ctx.measure_dim
+                elif multi_jenis:
+                    group_dim = ctx.jenis_dim
+                elif has_region:
+                    group_dim = ctx.region_dim
+
+    # ------------------------------------------------------------------
     # 5) Finalisasi label
+    # ------------------------------------------------------------------
     x_label = _label_for_dim(primary_dim, selection) if primary_dim else ""
     y_label = _label_for_value(value_unit)
-    legend_label = ""
-    facet_label = ""
-
-    if group_dim:
-        legend_label = _label_for_dim(group_dim, selection)
-    if facet_dim:
-        facet_label = _label_for_dim(facet_dim, selection)
+    legend_label = _label_for_dim(group_dim, selection) if group_dim else ""
+    facet_label = _label_for_dim(facet_dim, selection) if facet_dim else ""
 
     title = _build_generic_title(selection, ctx.operations)
 
     chart_intent: ChartIntent = {
         "chart_type": chart_type,
-        "primary_dim": primary_dim,   # nanti biasanya jadi sumbu-x
+        "primary_dim": primary_dim,   # biasanya jadi sumbu-x
         "group_dim": group_dim,       # biasanya jadi warna/series
-        "facet_dim": facet_dim,       # biasanya jadi column facet
+        "facet_dim": facet_dim,       # biasanya jadi column/row facet
         "metric_field": metric_field,
         "value_unit": value_unit,
         "operations": ctx.operations,
@@ -358,7 +380,6 @@ def _plan_chart_core(selection: Dict[str, Any], dataset: AnalyticDataset) -> Cha
             "legend": legend_label,
             "facet": facet_label,
         },
-        # meta tambahan agar blueprint/renderer bisa paham konteks
         "meta": {
             "n_years": ctx.n_years,
             "n_regions": ctx.n_regions,

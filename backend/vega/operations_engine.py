@@ -296,52 +296,113 @@ def _op_aggregate(dataset: AnalyticDataset, step: Dict[str, Any]) -> AnalyticDat
     {
       "op": "aggregate",
       "group_by": ["year", "region_group", "jenis"],
-      "agg": "sum",
-      "value_field": "value"
+      "agg": "sum",              // "sum" | "avg" | "mean" | "min" | "max" | "count"
+      "value_field": "value",
+      "output_field": "value"    // opsional, default = value_field
     }
+
+    Catatan desain:
+    - HANYA meng-agregasi di atas `value_field` (atau `output_field` jika disediakan).
+    - Semua dimensi di luar group_by sengaja di-aggregate-away (hilang).
+    - Jika ada kombinasi group_by yang tidak punya nilai numerik → kombinasi itu di-skip.
     """
     group_by = step.get("group_by") or []
-    agg = step.get("agg", "sum")
+    agg = (step.get("agg") or "sum").lower()
     value_field = _get_value_field(dataset, step)
-
-    if agg != "sum":
-        # Versi awal hanya dukung SUM
-        return dataset
+    output_field = step.get("output_field") or value_field
 
     if not group_by:
-        # Tidak ada group_by → tetap dataset asli
+        # Tidak ada group_by → tidak jelas mau aggregate apa → no-op
         return dataset
 
-    aggregator: Dict[Tuple[Any, ...], float] = {}
+    supported_aggs = {"sum", "avg", "mean", "min", "max", "count"}
+    if agg not in supported_aggs:
+        # Untuk sekarang cuma support set di atas; selain itu → no-op aman
+        print(f"[WARN] aggregate: agg='{agg}' belum didukung, dataset dikembalikan apa adanya.")
+        return dataset
 
-    for r in dataset["rows"]:
+    rows = dataset.get("rows") or []
+    if not isinstance(rows, list) or not rows:
+        return dataset
+
+    # ------------------------------------------------------------------
+    # Kumpulkan nilai per key group_by
+    # ------------------------------------------------------------------
+    buckets: Dict[Tuple[Any, ...], List[float]] = {}
+
+    for r in rows:
         key = tuple(r.get(dim) for dim in group_by)
         v = r.get(value_field)
+
+        if agg == "count":
+            # untuk count, kita tidak butuh nilai numerik,
+            # cukup hitung jumlah baris per key.
+            buckets.setdefault(key, []).append(1.0)
+            continue
+
         if isinstance(v, (int, float)):
-            aggregator[key] = aggregator.get(key, 0.0) + float(v)
+            buckets.setdefault(key, []).append(float(v))
+
+    # ------------------------------------------------------------------
+    # Hitung agregat per bucket
+    # ------------------------------------------------------------------
+    def _reduce(vals: List[float]) -> Optional[float]:
+        if not vals:
+            return None
+        if agg == "sum":
+            return sum(vals)
+        if agg in ("avg", "mean"):
+            return sum(vals) / len(vals)
+        if agg == "min":
+            return min(vals)
+        if agg == "max":
+            return max(vals)
+        if agg == "count":
+            return float(len(vals))
+        return None  # fallback (harusnya tidak sampai sini)
 
     rows_new: List[Dict[str, Any]] = []
 
-    for key, total in aggregator.items():
+    for key, vals in buckets.items():
+        agg_val = _reduce(vals)
+        if agg_val is None:
+            # tidak ada nilai valid untuk kombinasi ini → skip
+            continue
+
         row_out: Dict[str, Any] = {}
+
+        # isi dimensi group_by sesuai urutan
         for i, dim in enumerate(group_by):
             row_out[dim] = key[i]
-        row_out[value_field] = total
+
+        # isi nilai agregat
+        row_out[output_field] = agg_val
         rows_new.append(row_out)
 
+    # ------------------------------------------------------------------
+    # Bangun dataset baru
+    # ------------------------------------------------------------------
     ds = _clone_dataset(dataset)
     ds["rows"] = rows_new
 
     # grain baru: berdasarkan group_by
     ds["grain"] = "_".join(group_by)
-    ds["value_field"] = value_field
+
+    # update value_field ke output_field (supaya downstream konsisten)
+    ds["value_field"] = output_field
+
+    # metadata agregasi
     ds["meta"]["last_aggregate"] = {
         "group_by": group_by,
         "agg": agg,
         "value_field": value_field,
+        "output_field": output_field,
+        "rows_before": len(rows),
+        "rows_after": len(rows_new),
     }
 
     return ds
+
 
 
 def _op_compute_share_of_total(dataset: AnalyticDataset, step: Dict[str, Any]) -> AnalyticDataset:
