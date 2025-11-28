@@ -133,7 +133,7 @@ def _dump_vega_debug(name: str, payload: Any) -> None:
 
     def _write_one(base_dir: Path) -> None:
         try:
-            debug_dir = base_dir / "backend" / "temp" / "vega"
+            debug_dir = base_dir / "temp" / "vega"
             debug_dir.mkdir(parents=True, exist_ok=True)
             path = debug_dir / f"{name}.json"
             with path.open("w", encoding="utf-8") as f:
