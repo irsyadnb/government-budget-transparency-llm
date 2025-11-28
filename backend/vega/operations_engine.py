@@ -273,6 +273,13 @@ def _op_define_region_groups(dataset: AnalyticDataset, step: Dict[str, Any]) -> 
         "origin": "define_region_groups",
     }
 
+    # Kalau ini memang “pengganti” dimensi wilayah utama,
+    # set region_dim ke new_dim supaya chart planner pakai itu.
+    # Default region_dim di AnalyticDataset = "region".
+    current_region_dim = dataset.get("region_dim") or "region"
+    if source_dim == current_region_dim:
+        ds["region_dim"] = new_dim
+
     # Perluas grain kalau belum ada
     grain = ds.get("grain") or ""
     parts = [p for p in grain.split("_") if p] if grain else []
@@ -281,6 +288,7 @@ def _op_define_region_groups(dataset: AnalyticDataset, step: Dict[str, Any]) -> 
         ds["grain"] = "_".join(parts)
 
     return ds
+
 
 
 def _op_aggregate(dataset: AnalyticDataset, step: Dict[str, Any]) -> AnalyticDataset:

@@ -104,18 +104,18 @@ def _dump_vega_debug(name: str, payload: Any) -> None:
 
 # Import modul-modul baru di ./backend/vega/*
 try:
-    from .vega.build_analytic_dataset import build_analytic_dataset
-    from .vega.operations_engine import apply_operations
-    from .vega.chart_intent import plan_chart
-    from .vega.blueprint import build_blueprint
-    from .vega.renderer import render_spec
-    from .vega.summary_stats import (
+    from vega.build_analytic_dataset import build_analytic_dataset
+    from vega.operations_engine import apply_operations
+    from vega.chart_intent import plan_chart
+    from vega.blueprint import build_blueprint
+    from vega.renderer import render_spec
+    from vega.summary_stats import (
         build_summary_stats,
         build_analytic_schema_summary,
     )
-    from .vega.analytic_op_planner_llm import plan_analytic_operations
-    from .vega.narrative_llm import NarrativeGenerator
-    from .vega.chart_intent_llm import ChartIntentLLMEnricher
+    from vega.analytic_op_planner_llm import plan_analytic_operations
+    from vega.narrative_llm import NarrativeGenerator
+    from vega.chart_intent_llm import ChartIntentLLMEnricher
 except ImportError as e:
     # Supaya error-nya eksplisit kalau modul pendukung belum dibuat.
     raise ImportError(
@@ -226,16 +226,18 @@ class VegaSchemaPlanner:
         _dump_vega_debug("03_op_plan", op_plan)
 
         # 4) Terapkan operasi analitik deterministik (trend/share/top_n/growth, dll.)
+        # 4) Terapkan operasi analitik deterministik (trend/share/top_n/growth, dll.)
         analytic_dataset_after_ops: AnalyticDataset = apply_operations(
-            selection=selection,
+            intent=selection,
             dataset=analytic_dataset,
-            op_plan=op_plan,
+            analytic_op_plan=op_plan,
         )
+
         _dump_vega_debug("04_dataset_after_ops", analytic_dataset_after_ops)
 
         # 5) Rencanakan bentuk chart (ChartIntent) berdasarkan selection + dataset
         chart_intent: ChartIntent = plan_chart(
-            selection=selection,
+            intent=selection,
             dataset=analytic_dataset_after_ops,
             use_llm=True,
             llm_enricher=self._chart_intent_enricher.enrich,
@@ -265,7 +267,7 @@ class VegaSchemaPlanner:
 
         # 9) Narasi & insight (LLM)
         narrative_bundle: Dict[str, Any] = self._narrative_generator.generate(
-            selection=selection,
+            intent=selection,
             chart_intent=chart_intent,
             summary_stats=summary_stats,
         )

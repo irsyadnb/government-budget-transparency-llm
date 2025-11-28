@@ -1,0 +1,29 @@
+{
+  "chart_type": "grouped_bar",
+  "primary_dim": "measure",
+  "group_dim": "measure",
+  "facet_dim": null,
+  "metric_field": "value",
+  "value_unit": "idr_raw",
+  "operations": [
+    "compare_groups",
+    "share"
+  ],
+  "labels": {
+    "title": "Perbandingan Realisasi Pendapatan dan Belanja per Wilayah",
+    "x": "Jenis Pendapatan/Belanja",
+    "y": "Nilai (dalam Rupiah)",
+    "legend": "Wilayah",
+    "facet": ""
+  },
+  "meta": {
+    "n_years": 20,
+    "n_regions": 1,
+    "n_jenis": 0,
+    "n_measures": 3,
+    "time_dim": "year",
+    "region_dim": "region_group",
+    "jenis_dim": "jenis",
+    "measure_dim": "measure"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "grain": "year_region_measure",
+  "row_count": 5776,
+  "dims": {
+    "time": {
+      "name": "year",
+      "cardinality": 20,
+      "values": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "region": {
+      "name": "region",
+      "cardinality": 50,
+      "values": [
+        "Kab. Bandung",
+        "Kab. Banjarnegara",
+        "Kab. Bantul",
+        "Kab. Banyumas",
+        "Kab. Batang",
+        "Kab. Bekasi",
+        "Kab. Blora",
+        "Kab. Bogor",
+        "Kab. Boyolali",
+        "Kab. Brebes",
+        "Kab. Ciamis",
+        "Kab. Cianjur",
+        "Kab. Cilacap",
+        "Kab. Cirebon",
+        "Kab. Demak",
+        "Kab. Grobogan",
+        "Kab. Gunung Kidul",
+        "Kab. Indramayu",
+        "Kab. Jepara",
+        "Kab. Karanganyar",
+        "Kab. Karawang",
+        "Kab. Kebumen",
+        "Kab. Kulon Progo",
+        "Kab. Kuningan",
+        "Kab. Lebak",
+        "Kab. Majalengka",
+        "Kab. Pandeglang",
+        "Kab. Purwakarta",
+        "Kab. Serang",
+        "Kab. Sleman",
+        "Kab. Subang",
+        "Kab. Sumedang",
+        "Kab. Tangerang",
+        "Kab. Tasikmalaya",
+        "Kota Bandung",
+        "Kota Banjar",
+        "Kota Bekasi",
+        "Kota Bogor",
+        "Kota Cilegon",
+        "Kota Cimahi",
+        "Kota Cirebon",
+        "Kota Depok",
+        "Kota Sukabumi",
+        "Kota Tangerang",
+        "Kota Tasikmalaya",
+        "Kota Yogyakarta",
+        "Provinsi Aceh",
+        "Provinsi Bali",
+        "Provinsi Banten",
+        "Provinsi Jawa Barat"
+      ]
+    },
+    "jenis": {
+      "name": "jenis",
+      "cardinality": 1,
+      "values": [
+        "Realisasi"
+      ]
+    },
+    "measure": {
+      "name": "measure",
+      "cardinality": 3,
+      "values": [
+        "411. Pajak Daerah",
+        "433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+        "511. Belanja Pegawai"
+      ]
+    }
+  },
+  "metric": {
+    "name": "value",
+    "unit": "idr_raw",
+    "min": 0.0,
+    "max": 750844668289140.0,
+    "count_non_null": 5776
+  },
+  "flags": {
+    "has_time": true,
+    "has_region": true,
+    "has_multi_jenis": false,
+    "has_multi_measure": true
+  },
+  "meta": {
+    "value_unit": "idr_raw",
+    "source_query_key": "0",
+    "row_count_before_agg": 5776,
+    "row_count_after_agg": 5776,
+    "selection_summary": {
+      "query_original": "realisasi gaji pns,  paendapatan sawit, dan pajak bangunan di daerah jawa (kecuali dki dan jogja) dibandingkan dengan provinsi bali dan aceh",
+      "query_normalized": "realisasi gaji PNS, pendapatan sawit, dan pajak bangunan di daerah Jawa (kecuali DKI dan Jogja) dibandingkan dengan Provinsi Bali dan Aceh",
+      "operations": [
+        "compare_groups",
+        "share"
+      ],
+      "time": {
+        "from_year": null,
+        "to_year": null,
+        "raw": ""
+      },
+      "regions": {
+        "level": "mixed",
+        "include_pulau": [
+          "Jawa"
+        ],
+        "include_provinsi": [
+          "Provinsi Bali",
+          "Provinsi Aceh"
+        ],
+        "include_namapemda": [
+          "Provinsi Bali",
+          "Provinsi Aceh"
+        ],
+        "exclude_pulau": [],
+        "exclude_provinsi": [
+          "Provinsi DKI Jakarta",
+          "Provinsi DI Yogyakarta"
+        ],
+        "exclude_namapemda": [
+          "Provinsi DKI Jakarta",
+          "Provinsi DI Yogyakarta"
+        ]
+      },
+      "constraints": {
+        "jenis": "Realisasi"
+      },
+      "selection_strategy": null,
+      "selected_accounts_count": 0
+    }
+  }
+}

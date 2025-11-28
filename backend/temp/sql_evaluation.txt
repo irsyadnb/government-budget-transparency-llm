@@ -1,15 +1,1 @@
-{
-  "sql_queries_ok": [
-    true
-  ],
-  "comments_ok": [
-    "Kueri sudah sesuai dengan niat pengguna dan planner. Filter wilayah dan akun sudah tepat."
-  ],
-  "notes_for_visualizer": "Data yang diambil mencakup realisasi belanja pegawai, pajak daerah, dan pendapatan lain-lain untuk wilayah Pulau Jawa (kecuali DKI Jakarta dan DI Yogyakarta), Provinsi Bali, dan Provinsi Aceh. Visualizer perlu mengagregasi data berdasarkan tahun, akun, dan nama pemda untuk perbandingan.",
-  "fixed": {
-    "sql_queries": null,
-    "comments": null,
-    "notes_for_visualizer": null,
-    "notes_for_evaluator": null
-  }
-}
+// Evaluator tidak dipanggil; semua kueri OK atau sudah berhasil diperbaiki.

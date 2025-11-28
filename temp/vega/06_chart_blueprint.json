@@ -1,0 +1,43 @@
+{
+  "chart_type": "grouped_bar",
+  "mark": {
+    "type": "bar"
+  },
+  "encoding": {
+    "x": {
+      "field": "measure",
+      "type": "nominal",
+      "axis": {
+        "title": "Jenis Pendapatan/Belanja"
+      }
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "axis": {
+        "title": "Nilai (dalam Rupiah)"
+      }
+    },
+    "color": {
+      "field": "measure",
+      "type": "nominal",
+      "legend": {
+        "title": "Wilayah"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "measure",
+        "type": "nominal"
+      },
+      {
+        "field": "value",
+        "type": "quantitative"
+      }
+    ]
+  },
+  "transform": [],
+  "title": "Perbandingan Realisasi Pendapatan dan Belanja per Wilayah",
+  "value_unit": "idr_raw",
+  "metric_field": "value"
+}

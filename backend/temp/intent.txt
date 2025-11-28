@@ -1,6 +1,6 @@
 {
   "query_original": "realisasi gaji pns,  paendapatan sawit, dan pajak bangunan di daerah jawa (kecuali dki dan jogja) dibandingkan dengan provinsi bali dan aceh",
-  "query_normalized": "Realisasi gaji PNS, pendapatan sawit, dan pajak bangunan di Pulau Jawa (kecuali Provinsi DKI Jakarta dan Provinsi DI Yogyakarta) dibandingkan dengan Provinsi Bali dan Provinsi Aceh",
+  "query_normalized": "realisasi gaji PNS, pendapatan sawit, dan pajak bangunan di daerah Jawa (kecuali DKI dan Jogja) dibandingkan dengan Provinsi Bali dan Aceh",
   "feasible": true,
   "reason_if_rejected": "",
   "time": {
@@ -55,7 +55,8 @@
     ]
   },
   "operations": [
-    "compare_groups"
+    "compare_groups",
+    "share"
   ],
   "top_n": {
     "n": null,
@@ -65,9 +66,12 @@
     "jenis": "Realisasi"
   },
   "visualization_hint": {
-    "preferred": [],
-    "comment": ""
+    "preferred": [
+      "bar",
+      "grouped_bar"
+    ],
+    "comment": "User specified comparison and multiple measures implies grouped bar or standard bar chart is appropriate."
   },
-  "notes_for_sql_planner": "",
-  "retrieval_embedding_text": "gaji pns; pendapatan sawit; pajak bangunan"
+  "notes_for_sql_planner": "The query asks for a comparison between specific measures ('gaji PNS', 'pendapatan sawit', 'pajak bangunan') across different regions. The regions are defined as 'Pulau Jawa' excluding 'DKI Jakarta' and 'DI Yogyakarta', compared against 'Provinsi Bali' and 'Provinsi Aceh'. The 'share' operation might imply a share of these measures within their respective categories (e.g., share of 'gaji PNS' within total 'belanja' in Jawa excluding DKI/DIY). The 'compare_groups' operation is explicit.",
+  "retrieval_embedding_text": "gaji PNS; pendapatan sawit; pajak bangunan"
 }

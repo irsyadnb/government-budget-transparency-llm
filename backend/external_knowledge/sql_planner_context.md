@@ -425,35 +425,85 @@ Jika tidak perlu menyaring `jenis`, **jangan** tulis klausa `f.jenis`.
 
 ### 5A.3 Filter wilayah (`regions`)
 
-* Jika **semua** `include_pulau`, `include_provinsi`, dan `include_namapemda` kosong:
+1. Jika **semua** `include_pulau`, `include_provinsi`, dan `include_namapemda` kosong:
 
-  * **JANGAN** menambah filter wilayah (artinya seluruh Indonesia).
+   * **JANGAN** menambah filter wilayah (artinya seluruh Indonesia).
 
-* Jika **minimal satu** dari `include_pulau`, `include_provinsi`, `include_namapemda` TIDAK kosong, maka:
+2. Jika **minimal satu** dari `include_pulau`, `include_provinsi`, `include_namapemda` TIDAK kosong, maka
+   setiap elemen `sql_queries[i]` **WAJIB** mengandung **SATU blok filter wilayah utama** dengan bentuk:
 
-  *Setiap elemen `sql_queries[i]` **WAJIB** mengandung **minimal satu** klausa filter wilayah* menggunakan:
+   ```sql
+   AND (
+        [blok_pulau_jika_ada]
+        [OR blok_namapemda_jika_ada]
+   )
+```
 
-  * `f.pulau` → untuk semua nilai di `selection.regions.include_pulau`,
-  * `f.namapemda_std` → untuk semua nama di `selection.regions.include_provinsi`
-    dan/atau `selection.regions.include_namapemda`.
+di mana:
 
-* Nama wilayah di `WHERE` harus **persis sama** dengan string di `selection.regions` (lihat aturan kolom wilayah).
-
-Contoh pola sah ketika:
-
-* `include_pulau = ["Jawa"]`
-* `include_provinsi = ["Provinsi DKI Jakarta", "Provinsi DI Yogyakarta"]`
-* `include_namapemda = []`
-
-maka salah satu pola filter wilayah yang benar adalah:
+*Blok pulau* hanya ada jika `include_pulau` TIDAK kosong:
 
 ```sql
-WHERE
-  (
-    f.pulau = 'Jawa'
-    OR f.namapemda_std IN ('Provinsi DKI Jakarta', 'Provinsi DI Yogyakarta')
-  )
+(f.pulau IN (<daftar include_pulau>)
+ [AND f.namapemda_std NOT IN (<daftar exclude_provinsi + exclude_namapemda>)]
+)
 ```
+
+Keterangan:
+
+* Semua nilai `include_pulau` dipetakan apa adanya ke `f.pulau`.
+* Semua nilai di `exclude_provinsi` dan `exclude_namapemda` selalu digabung dan
+  dipetakan ke `f.namapemda_std NOT IN (...)` sebagai pengecualian level pemda/provinsi.
+
+*Blok pemda/provinsi* hanya ada jika `include_provinsi` atau `include_namapemda` TIDAK kosong:
+
+```sql
+f.namapemda_std IN (<daftar include_provinsi + include_namapemda>)
+```
+
+Keterangan:
+
+* Semua nilai `include_provinsi` dan `include_namapemda` digabung ke satu daftar
+  dan dipetakan apa adanya ke `f.namapemda_std IN (...)`.
+
+3. Jika **hanya** `include_pulau` yang terisi (tanpa include/exclude lain):
+
+   * Blok wilayah cukup:
+
+     ```sql
+     AND f.pulau IN (<daftar include_pulau>)
+     ```
+
+   * Dalam kasus ini, diperbolehkan tidak membungkus dengan tanda kurung tambahan.
+
+4. **DILARANG** membangun kombinasi wilayah yang secara logika mustahil, misalnya:
+
+   ```sql
+   -- TIDAK BOLEH:
+   f.pulau = 'Jawa'
+   AND f.namapemda_std IN ('Provinsi Bali', 'Provinsi Aceh')
+   ```
+
+   Pola yang benar untuk kasus:
+
+   * `include_pulau = ['Jawa']`
+   * `include_provinsi = ['Provinsi Bali', 'Provinsi Aceh']`
+   * `exclude_provinsi = ['Provinsi DKI Jakarta', 'Provinsi DI Yogyakarta']`
+
+   adalah:
+
+   ```sql
+   AND (
+        (f.pulau = 'Jawa'
+         AND f.namapemda_std NOT IN ('Provinsi DKI Jakarta', 'Provinsi DI Yogyakarta')
+        )
+        OR f.namapemda_std IN ('Provinsi Bali', 'Provinsi Aceh')
+   )
+   ```
+
+5. Nama wilayah di `WHERE` harus **persis sama** dengan string di `selection.regions`
+   (lihat aturan kolom wilayah di bagian 4). SQL planner **hanya** boleh meneruskan
+   string tersebut tanpa mengubah ejaan atau menambah nama baru.
 
 ---
 
@@ -745,5 +795,85 @@ Kedua pendekatan (satu query dengan `IN (...)` atau dua query terpisah seperti d
 * Semua filter mengikuti isi `selection`.
 * Tidak ada filter tambahan di luar yang tersirat di `selection`.
 * Setiap query mematuhi aturan `jenis`, `time`, dan `regions`.
+
+```
+
+### 10.6 Golden Query 6 — Pulau + pengecualian + dua provinsi pembanding
+
+Intent (ringkas):
+
+> "realisasi gaji pns, pendapatan sawit, dan pajak bangunan di daerah Jawa  
+> (kecuali Provinsi DKI Jakarta dan Provinsi DI Yogyakarta)  
+> dibandingkan dengan Provinsi Bali dan Provinsi Aceh"
+
+Asumsi mapping `selection` (disederhanakan):
+
+```jsonc
+{
+  "constraints": {
+    "jenis": "Realisasi"
+  },
+  "regions": {
+    "level": "mixed",
+    "include_pulau": ["Jawa"],
+    "include_provinsi": ["Provinsi Bali", "Provinsi Aceh"],
+    "include_namapemda": [],
+    "exclude_pulau": [],
+    "exclude_provinsi": ["Provinsi DKI Jakarta", "Provinsi DI Yogyakarta"],
+    "exclude_namapemda": []
+  },
+  "selected_accounts": [
+    {
+      "measure_label": "Belanja Pegawai (gaji PNS)",
+      "measure_type": "belanja",
+      "nilai_di_basis_data": "511. Belanja Pegawai",
+      "account_level": 3
+    },
+    {
+      "measure_label": "Pendapatan sawit",
+      "measure_type": "pendapatan",
+      "nilai_di_basis_data": "411. Pajak Daerah",
+      "account_level": 3
+    },
+    {
+      "measure_label": "Pajak bangunan",
+      "measure_type": "pendapatan",
+      "nilai_di_basis_data": "433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+      "account_level": 3
+    }
+  ]
+}
+````
+
+SQL yang diharapkan:
+
+```sql
+SELECT f.*
+FROM fact_apbd AS f
+WHERE f.jenis = 'Realisasi'
+  AND (
+        (f.pulau = 'Jawa'
+         AND f.namapemda_std NOT IN ('Provinsi DKI Jakarta', 'Provinsi DI Yogyakarta')
+        )
+        OR f.namapemda_std IN ('Provinsi Bali', 'Provinsi Aceh')
+      )
+  AND f.account_key IN (
+        '511. Belanja Pegawai',
+        '411. Pajak Daerah',
+        '433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan'
+      )
+```
+
+Catatan untuk planner:
+
+* Blok wilayah dibangun persis mengikuti algoritma di 5A.3:
+
+  * `include_pulau = ['Jawa']` + `exclude_provinsi = [DKI, DIY]` →
+    `(f.pulau = 'Jawa' AND f.namapemda_std NOT IN (...))`
+  * `include_provinsi = ['Provinsi Bali', 'Provinsi Aceh']` →
+    `f.namapemda_std IN ('Provinsi Bali', 'Provinsi Aceh')`
+  * Keduanya digabung dengan `OR` di dalam satu pasangan tanda kurung.
+* Semua akun level 3 digabung dalam satu klausa `f.account_key IN (...)`
+  sesuai aturan 8.1 (tidak perlu join `dim_account`).
 
 ```

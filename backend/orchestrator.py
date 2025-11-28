@@ -204,7 +204,7 @@ class Orchestrator:
 
     def __init__(
         self,
-        model_name: str = "gemini-2.5-flash-lite",
+        model_name: str = "gemini-2.5-flash",
         db_path: str | None = None,  # disimpan untuk kompatibilitas, retrieve_accounts pakai default internal
         duckdb_path: str | None = None,
         top_k_retrieval: int = 8,

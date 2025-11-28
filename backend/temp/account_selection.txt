@@ -1,5 +1,5 @@
 {
-  "query_normalized": "Realisasi gaji PNS, pendapatan sawit, dan pajak bangunan di Pulau Jawa (kecuali Provinsi DKI Jakarta dan Provinsi DI Yogyakarta) dibandingkan dengan Provinsi Bali dan Provinsi Aceh",
+  "query_normalized": "realisasi gaji PNS, pendapatan sawit, dan pajak bangunan di daerah Jawa (kecuali DKI dan Jogja) dibandingkan dengan Provinsi Bali dan Aceh",
   "time": {
     "from_year": null,
     "to_year": null,
@@ -33,15 +33,19 @@
     "region_level": null
   },
   "operations": [
-    "compare_groups"
+    "compare_groups",
+    "share"
   ],
   "top_n": {
     "n": null,
     "dimension": null
   },
   "visualization_hint": {
-    "preferred": [],
-    "comment": ""
+    "preferred": [
+      "bar",
+      "grouped_bar"
+    ],
+    "comment": "User specified comparison and multiple measures implies grouped bar or standard bar chart is appropriate."
   },
   "selection_strategy": "strict",
   "selected_accounts": [
@@ -54,7 +58,7 @@
       "jalur": "5 Belanja › 51 Belanja Pegawai",
       "nilai_di_basis_data": "511. Belanja Pegawai",
       "role": "primary",
-      "reason": "Akun ini paling spesifik untuk 'Gaji PNS' karena berada di level 3 dalam hierarki belanja."
+      "reason": "Akun ini secara spesifik mencakup 'Belanja Gaji PNS' yang diminta dalam intent."
     },
     {
       "base_id": "APBD:2025:4.41.411",
@@ -65,7 +69,7 @@
       "jalur": "4 Pendapatan › 41 PAD",
       "nilai_di_basis_data": "411. Pajak Daerah",
       "role": "primary",
-      "reason": "Akun ini paling spesifik untuk 'Pajak Bangunan' karena merupakan bagian dari PAD (Pajak Daerah) di level 3."
+      "reason": "Akun ini mencakup 'Pajak Daerah' yang salah satunya adalah 'Pajak Bangunan' seperti yang diminta."
     },
     {
       "base_id": "APBD:2025:4.43.433",
@@ -76,8 +80,8 @@
       "jalur": "4 Pendapatan › 43 Pendapatan Lainnya",
       "nilai_di_basis_data": "433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
       "role": "primary",
-      "reason": "Dokumentasi akun ini menyebutkan 'pendapatan khusus seperti bonus produksi panas bumi, bagi hasil IUPK', yang merupakan contoh pendanaan spesifik dan paling mendekati 'Pendapatan Sawit' jika diasumsikan sawit adalah komoditas spesifik yang menghasilkan pendapatan daerah."
+      "reason": "Akun ini dapat mencakup 'Pendapatan Sawit' sebagai bagian dari pendapatan lain-lain yang sesuai ketentuan, berdasarkan deskripsi dokumen yang menyebutkan potensi daerah/komoditas spesifik."
     }
   ],
-  "notes_for_sql_planner": "Region filtering will be handled by the SQL planner. The accounts selected are the most specific ones available for each measure in the intent. The 'Pendapatan Sawit' is mapped to 'Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-undangan' due to the lack of a direct match for 'sawit' and the document's mention of commodity-specific revenues."
+  "notes_for_sql_planner": "Tidak ada akun spesifik yang terdeteksi untuk 'Pendapatan Sawit'. Akun '433. Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan' dipilih sebagai potensi penampung pendapatan sawit, namun disarankan untuk diverifikasi lebih lanjut."
 }
