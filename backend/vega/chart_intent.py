@@ -273,6 +273,16 @@ def _plan_chart_core(selection: Dict[str, Any], dataset: AnalyticDataset) -> Cha
     elif has_share:
         # share → stacked_bar by default
         chart_type = "stacked_bar"
+        
+        # # SPECIAL CASE: Share dengan 1 region, 1 tahun, banyak measures
+        # # → Ini adalah "porsi akun" dalam satu titik data
+        # # → Gunakan horizontal stacked bar atau bar chart biasa
+        # if not has_time and not has_region and has_measure:
+        #     # Hanya ada 1 region & 1 tahun, tapi banyak akun
+        #     # Buat bar chart horizontal dengan measure di Y, value di X
+        #     chart_type = "bar"
+        #     primary_dim = ctx.measure_dim
+        #     # group_dim akan diisi None nanti, karena tidak perlu color encoding terpisah
     elif has_trend or has_time:
         # Kalau banyak tahun → line, kalau sedikit tahun bisa grouped_bar
         if ctx.n_years >= 5:
@@ -336,7 +346,8 @@ def _plan_chart_core(selection: Dict[str, Any], dataset: AnalyticDataset) -> Cha
             # Kalau value_unit = "percent" dan kita lagi lihat share,
             # biasanya measure sudah dikodekan di dim lain (mis. share antar region),
             # jadi lebih hati-hati. Tapi default: treat measure as series/facet.
-            if group_dim is None:
+            # PENTING: jangan set group_dim = measure_dim jika primary_dim sudah measure_dim
+            if group_dim is None and primary_dim != ctx.measure_dim:
                 group_dim = ctx.measure_dim
             elif facet_dim is None and ctx.measure_dim not in {primary_dim, group_dim}:
                 facet_dim = ctx.measure_dim

@@ -1,0 +1,61 @@
+Level 1 — Foundations
+ 
+FTQ-01: "Anggaran APBD Jawa Barat tahun 2020."
+FTQ-02: "Realisasi APBD DKI Jakarta."
+FTQ-03: "Belanja pegawai Provinsi Bali."
+
+Level 2 — Low Complexity
+ 
+FTQ-04: "Tren pajak daerah di Jawa Tengah 2010–2020."
+FTQ-05: "Bandingkan realisasi pajak daerah dan retribusi di Jawa Timur."
+FTQ-06: "Porsi belanja pegawai untuk Sumatera tahun 2022."
+FTQ-07: "Total pendapatan Sulawesi Tengah 2023."
+FTQ-08: "Anggaran belanja Gorontalo."
+FTQ-09: "Belanja barang dan jasa Jawa Timur 2021."
+FTQ-10: "TKDD Kepulauan Riau tahun 2022."
+FTQ-11: "Pajak daerah Bengkulu."
+FTQ-12: "Total belanja Jawa Barat 2023"
+FTQ-13: "Pendapatan PAD Sumatera Utara tahun 2022"
+FTQ-14: "Belanja modal DKI Jakarta 2021"
+FTQ-15: "Retribusi daerah Bali 2020"
+FTQ-16: "Realisasi pendapatan transfer Sulawesi Selatan 2023"
+FTQ-17: "Belanja pegawai Kalimantan Timur tahun 2024"
+FTQ-18: "Total pendapatan Nusa Tenggara Barat 2020"
+FTQ-19: "Anggaran belanja hibah Papua 2022"
+FTQ-20: "SiLPA Provinsi Riau 2023"
+FTQ-21: "Belanja barang dan jasa Lampung"
+
+Level 3 — Medium Complexity
+ 
+FTQ-22: "Perbandingan belanja modal antar provinsi di Pulau Kalimantan."
+FTQ-23: "Pendapatan PAD di seluruh provinsi Jawa selama 2015–2020."
+FTQ-24: "Top 5 provinsi dengan pajak daerah tertinggi tahun 2021."
+FTQ-25: "Bagaimana pertumbuhan pajak daerah Jawa Barat dari 2010 sampai 2024?"
+FTQ-26: "Bandingkan belanja pegawai vs modal di Surabaya"
+FTQ-27: "Tren pendapatan hibah Kalimantan Barat 2015-2023"
+FTQ-28: "Porsi belanja bantuan sosial terhadap total belanja Papua Barat 2022"
+FTQ-29: "Perbandingan pajak daerah dan retribusi Jawa Tengah vs Jawa Timur 2023"
+FTQ-30: "Pertumbuhan belanja modal Sulawesi Utara 2018-2024"
+FTQ-31: "Top 3 provinsi dengan PAD tertinggi tahun 2023"
+FTQ-32: "Distribusi belanja pegawai di provinsi Sumatera 2022"
+FTQ-33: "Bandingkan realisasi vs anggaran pendapatan transfer Maluku 2020-2023"
+FTQ-34: "Kontribusi belanja modal terhadap total belanja di Kalimantan 2023"
+FTQ-35: "Tren belanja subsidi dan belanja hibah Jawa Barat 2010-2024"
+
+Level 4 — High Complexity
+ 
+FTQ-36: "Bandingkan realisasi APBD provinsi di Jawa dengan provinsi di Sulawesi tahun 2020."
+FTQ-37: "Belanja pegawai dan belanja modal di Sumatera vs Kalimantan 2010–2024."
+FTQ-38: "Rasio belanja pegawai terhadap total belanja di Jawa Barat sepanjang 2005–2024."
+FTQ-39: "Analisis kontribusi pajak daerah tiap provinsi di Indonesia untuk tahun 2022."
+FTQ-40: "Tren pendapatan selain pajak di provinsi Jawa, Bali, dan NTT, dibandingkan realisasi anggarannya."
+FTQ-41: "Analisis tren 5 tahun (2019-2023) belanja pegawai vs belanja modal untuk semua provinsi Jawa"
+FTQ-42: "Bandingkan kontribusi PAD antar pulau (Jawa, Sumatera, Kalimantan, Sulawesi, Papua) tahun 2022"
+FTQ-43: "Rasio belanja modal terhadap total belanja di provinsi Kalimantan dan Sulawesi, 2015-2024"
+FTQ-44: "Top 10 provinsi dengan pertumbuhan pajak daerah tertinggi periode 2018-2023"
+FTQ-45: "Perbandingan realisasi vs anggaran untuk belanja pegawai, modal, dan barang jasa di Jawa Barat, Jawa Tengah, dan Jawa Timur 2020-2024"
+FTQ-46: "Analisis distribusi pendapatan transfer pemerintah pusat vs transfer antar daerah untuk seluruh provinsi Indonesia 2023"
+FTQ-47: "Tren porsi belanja pegawai terhadap total belanja di provinsi Sumatera dan Kalimantan selama 2010-2024"
+FTQ-48: "Bagaimana volatilitas belanja tidak terduga di provinsi Papua, Papua Barat, dan Papua Tengah dalam 10 tahun terakhir?"
+FTQ-49: "Bandingkan komposisi pendapatan (PAD vs TKDD vs Lainnya) antar provinsi di Pulau Jawa dan Sulawesi tahun 2020-2023"
+FTQ-50: "Analisis korelasi antara pertumbuhan PAD dan belanja modal untuk 20 provinsi teratas berdasarkan APBD 2015-2023"

@@ -154,6 +154,18 @@ def build_blueprint(chart_intent: ChartIntent) -> ChartBlueprint:
         y_field_for_encoding = scaled_field
         metric_axis_title = labels.get("y") or "Nilai (dalam Miliar Rupiah)"
 
+    # elif value_unit == "idr_raw" or value_unit == "idr":
+    #     # Nilai di DB = rupiah penuh → bagi 1e12 untuk Triliun
+    #     scaled_field = f"{metric_field}_tril"
+    #     transforms.append(
+    #         {
+    #             "calculate": f"datum['{metric_field}'] / 1000000000000",
+    #             "as": scaled_field,
+    #         }
+    #     )
+    #     y_field_for_encoding = scaled_field
+    #     metric_axis_title = labels.get("y") or "Nilai (dalam Triliun Rupiah)"
+
     else:
         metric_axis_title = labels.get("y") or metric_field
 
