@@ -42,12 +42,14 @@ def test_orchestrator_with_real_llm_runs_first_queries(request):
     command line. If `--llm-model` is provided, its value will be passed to
     `Orchestrator(model_name=...)`; otherwise Orchestrator's default is used.
     """
+    print("Checking if --run-llm-tests was provided...")
     if not request.config.getoption("--run-llm-tests"):
         pytest.skip("Enable with --run-llm-tests to run LLM integration tests")
 
     # Run fully-functional integration test: call the real pipeline without mocks.
     # This will exercise IntentNormalizer, AccountSelector, SQLPlanner, etc.
     # The test is only executed if --run-llm-tests is provided.
+    print("Running Orchestrator LLM integration test...")
     queries = _parse_ftq_entries()
     assert queries, "No queries found to run integration test against"
 
@@ -59,11 +61,12 @@ def test_orchestrator_with_real_llm_runs_first_queries(request):
 
     # Run ALL queries with a short wait between them to avoid hitting model rate limits.
     for idx, q in enumerate(queries, start=1):
-        res = orch.run_pipeline(user_query=q, skip_visualization=True)
+        print(f"Running LLM integration test for FTQ-{idx:02d}")
+        res = orch.run_pipeline(user_query=q)
         assert isinstance(res, dict)
         assert "status" in res
         # Accept success variants or no_data (no rows) as valid outcomes
-        assert res.get("status") in ("success", "success_no_viz", "no_data", "rejected")
+        assert res.get("status") in ("success", "no_data", "rejected")
         if idx < len(queries):
             # wait to reduce risk of quota/rate-limit errors
             time.sleep(10)

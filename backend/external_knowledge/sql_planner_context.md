@@ -347,11 +347,34 @@ FROM read_csv_auto('dim_region.csv', HEADER=TRUE);
 2. **Tidak ada agregasi di SQL**
 
    * Dilarang: `SUM`, `COUNT`, `AVG`, `MIN`, `MAX`, `GROUP BY`, `HAVING`, `DISTINCT`, dan sejenisnya.
-   * Output = baris mentah, misalnya:
+   * **PENGECUALIAN PENTING**: Ketika melakukan JOIN dengan `dim_account` untuk filter berbasis hierarki (level1/level2a),
+     gunakan **subquery deduplikasi** untuk menghindari duplikasi baris akibat data quality issue di `dim_account`.
+   * Pattern yang BENAR:
 
      ```sql
      SELECT f.*
      FROM fact_apbd AS f
+     WHERE f.account_key IN (
+         SELECT DISTINCT account_key 
+         FROM dim_account 
+         WHERE level1 IN (...) OR level2a IN (...)
+     )
+     AND ...
+     ```
+     
+     Pattern yang SALAH (jangan digunakan):
+     
+     ```sql
+     -- SALAH: bisa membuat duplikasi
+     SELECT f.*
+     FROM fact_apbd AS f
+     JOIN dim_account AS a ON f.account_key = a.account_key
+     WHERE a.level1 IN (...) OR a.level2a IN (...)
+     
+     -- SALAH: menghilangkan baris yang seharusnya berbeda
+     SELECT DISTINCT f.*
+     FROM fact_apbd AS f
+     JOIN dim_account AS a ON f.account_key = a.account_key
      WHERE ...
      ```
 
@@ -555,31 +578,44 @@ WHERE f.account_key IN ('511. Belanja Pegawai', '520. Belanja Modal')
 
 Dalam kasus ini, join ke `dim_account` **opsional**.
 
-### 8.2 Kombinasi level 1 / 2 / 3 (perlu join)
+### 8.2 Kombinasi level 1 / 2 / 3 (perlu subquery)
 
-Jika ada akun level 1 dan/atau 2 di `selected_accounts`, gunakan join:
+Jika ada akun level 1 dan/atau 2 di `selected_accounts`, gunakan **subquery dengan WHERE IN**
+untuk menghindari duplikasi baris akibat data quality issue di `dim_account`:
 
-* `account_level == 1` → `nilai_di_basis_data` cocok dengan `a.level1`.
-* `account_level == 2` → `nilai_di_basis_data` cocok dengan `a.level2a`.
-* `account_level == 3` → `nilai_di_basis_data` cocok dengan `f.account_key`
-  (dan juga `a.account_key` jika di-join).
+* `account_level == 1` → `nilai_di_basis_data` cocok dengan `level1`.
+* `account_level == 2` → `nilai_di_basis_data` cocok dengan `level2a`.
+* `account_level == 3` → `nilai_di_basis_data` cocok dengan `account_key`.
 
-Pola:
+**Pola yang BENAR** (menggunakan subquery):
 
 ```sql
 SELECT f.*
 FROM fact_apbd AS f
-JOIN dim_account AS a
-  ON f.account_key = a.account_key
-WHERE (
-        a.level1 IN ('5. Belanja')                 -- akun level 1
-     OR a.level2a IN ('51. Belanja Pegawai')       -- akun level 2
-     OR f.account_key IN ('511. Belanja Pegawai')  -- akun level 3
-      )
+WHERE f.account_key IN (
+    SELECT DISTINCT account_key
+    FROM dim_account
+    WHERE level1 IN ('5. Belanja')                 -- akun level 1
+       OR level2a IN ('51. Belanja Pegawai')       -- akun level 2
+       OR account_key IN ('511. Belanja Pegawai')  -- akun level 3
+)
   -- + filter jenis/tahun/wilayah bila ada
 ```
 
-Jika hanya ada akun level 3, gunakan pola **8.1** (join tidak wajib).
+**PENTING**: Gunakan `SELECT DISTINCT account_key` di dalam subquery untuk menghindari
+duplikasi yang disebabkan oleh akun yang sama muncul dengan hierarki berbeda di `dim_account`.
+
+**Pola yang SALAH** (JANGAN gunakan JOIN langsung):
+
+```sql
+-- SALAH: bisa membuat duplikasi
+SELECT f.*
+FROM fact_apbd AS f
+JOIN dim_account AS a ON f.account_key = a.account_key
+WHERE (a.level1 IN (...) OR a.level2a IN (...))
+```
+
+Jika hanya ada akun level 3, gunakan pola **8.1** (filter langsung tanpa subquery).
 
 ---
 
@@ -665,7 +701,7 @@ WHERE f.jenis = 'Realisasi'
 
 ---
 
-### 10.2 Golden Query 2 — Kombinasi level 1/2/3 (join `dim_account`) di level provinsi
+### 10.2 Golden Query 2 — Kombinasi level 1/2/3 (subquery `dim_account`) di level provinsi
 
 Selection (ringkas):
 
@@ -690,13 +726,13 @@ SQL yang diharapkan:
 ```sql
 SELECT f.*
 FROM fact_apbd AS f
-JOIN dim_account AS a
-  ON f.account_key = a.account_key
-WHERE (
-        a.level1 IN ('5. Belanja')                -- akun level 1
-     OR a.level2a IN ('51. Belanja Pegawai')      -- akun level 2
-     OR f.account_key IN ('511. Belanja Pegawai') -- akun level 3
-      )
+WHERE f.account_key IN (
+    SELECT DISTINCT account_key
+    FROM dim_account
+    WHERE level1 IN ('5. Belanja')                -- akun level 1
+       OR level2a IN ('51. Belanja Pegawai')      -- akun level 2
+       OR account_key IN ('511. Belanja Pegawai') -- akun level 3
+)
   AND f.namapemda_std IN ('Provinsi Jawa Barat', 'Provinsi Jawa Tengah')
   AND f.jenis = 'Realisasi'
   AND f.tahun BETWEEN 2010 AND 2020

@@ -34,3 +34,9 @@ def pytest_addoption(parser):
         help=("Optional LLM model name to pass to Orchestrator; if omitted, "
               "Orchestrator's default model is used."),
     )
+    parser.addoption(
+        "--run-real-pipeline",
+        action="store_true",
+        default=False,
+        help="Enable running the full Orchestrator pipeline (real components) in tests.",
+    )

@@ -103,7 +103,9 @@ Berdasarkan selection JSON di atas dan aturan di dokumen konteks:
 
 1. Rencanakan kueri SELECT DuckDB yang:
    - HANYA membaca data (read-only SELECT),
-   - MENGEMBALIKAN baris mentah (tanpa agregasi SUM/COUNT/AVG/MIN/MAX/GROUP BY/DISTINCT),
+   - MENGEMBALIKAN baris mentah (tanpa agregasi SUM/COUNT/AVG/MIN/MAX/GROUP BY/HAVING/DISTINCT),
+   - Ketika perlu filter hierarki akun (level1/level2a), gunakan subquery IN dengan SELECT DISTINCT,
+     JANGAN gunakan JOIN langsung dengan dim_account untuk menghindari duplikasi,
    - Menggunakan field dan tabel yang ada di skema fact_apbd, dim_account, dim_region,
    - Mengikuti aturan deterministik di dokumen konteks:
      * DEFAULT: hanya SATU query yang mencakup semua akun dan wilayah.
